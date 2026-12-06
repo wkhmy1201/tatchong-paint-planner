@@ -125,6 +125,15 @@ function coloursForProduct(productId) {
   return state.colours.filter((c) => (c.products || []).includes(productId));
 }
 
+/** Colours are identified by brand + code — codes repeat across brands. */
+function colourKey(colour) {
+  return `${colour.brand}|${colour.code}`;
+}
+
+function findColour(key) {
+  return state.colours.find((c) => colourKey(c) === key) || null;
+}
+
 /** Unique id for one of a room's fields, used for label[for] wiring. */
 function fieldId(room, key) {
   return `room-${room.seq}-${key}`;
@@ -147,8 +156,8 @@ function renderRoom(room) {
     const options = ['<option value="">No colour chosen</option>'].concat(
       list.map(
         (c) =>
-          `<option value="${c.code}" ${c.code === room.colourCode ? "selected" : ""}>` +
-          `${c.name} (${c.code})</option>`,
+          `<option value="${colourKey(c)}" ${colourKey(c) === room.colourCode ? "selected" : ""}>` +
+          `${c.name} — ${c.brand} (${c.code})</option>`,
       ),
     );
     return options.join("");
@@ -158,7 +167,7 @@ function renderRoom(room) {
   el.innerHTML = `
     <div class="room-head">
       <h3 class="room-title" id="${id("title")}">${room.title}</h3>
-      <button type="button" class="btn btn-small" data-action="remove" aria-labelledby="${id("title")}">Remove</button>
+      <button type="button" class="btn btn-small" data-action="remove" aria-label="Remove ${room.title}">Remove</button>
     </div>
 
     <div class="field">
@@ -207,6 +216,7 @@ function renderRoom(room) {
         <input type="checkbox" id="${id("includeCeiling")}" data-field="includeCeiling" ${room.includeCeiling ? "checked" : ""} />
         <span>Include ceiling</span>
       </label>
+      <p class="exterior-hint" data-role="exterior-hint" hidden>No ceiling for exterior walls</p>
     </div>
 
     <div class="field">
@@ -236,6 +246,7 @@ function renderRoom(room) {
     <p class="room-warning" data-role="warning" hidden></p>
   `;
   wireRoomEvents(room);
+  applyCeilingAvailability(room);
   updateRoomDerived(room);
 }
 
@@ -263,6 +274,7 @@ function wireRoomEvents(room) {
       productSelect.value = recommended;
       refreshColourOptions(room);
     }
+    applyCeilingAvailability(room);
     updateRoomDerived(room);
     recalculate();
   });
@@ -312,7 +324,7 @@ function refreshColourOptions(room) {
   const select = room.el.querySelector('[data-field="colour"]');
   const list = coloursForProduct(room.productId);
   const options = ['<option value="">No colour chosen</option>'].concat(
-    list.map((c) => `<option value="${c.code}">${c.name} (${c.code})</option>`),
+    list.map((c) => `<option value="${colourKey(c)}">${c.name} — ${c.brand} (${c.code})</option>`),
   );
   select.innerHTML = options.join("");
   room.colourCode = "";
@@ -321,8 +333,23 @@ function refreshColourOptions(room) {
 
 function updateSwatch(room) {
   const swatch = room.el.querySelector('[data-role="swatch"]');
-  const colour = state.colours.find((c) => c.code === room.colourCode);
+  const colour = findColour(room.colourCode);
   swatch.style.backgroundColor = colour ? colour.hex : "transparent";
+}
+
+/** Exterior walls have no ceiling to paint: force the toggle off. */
+function applyCeilingAvailability(room) {
+  const checkbox = room.el.querySelector('[data-field="includeCeiling"]');
+  const hint = room.el.querySelector('[data-role="exterior-hint"]');
+  if (room.type === "exterior") {
+    room.includeCeiling = false;
+    checkbox.checked = false;
+    checkbox.disabled = true;
+    hint.hidden = false;
+  } else {
+    checkbox.disabled = false;
+    hint.hidden = true;
+  }
 }
 
 function updateRoomDerived(room) {
@@ -399,12 +426,11 @@ function recalculate() {
   const plan = planProject(validRooms, state.products, state.config);
 
   // Rooms still missing values stay out of the plan; say so under the card.
-  const incomplete = state.rooms
-    .filter((room) => !room.valid)
-    .map((room) => room.title)
-    .join(", ");
-  const incompleteNote = incomplete
-    ? `<p class="incomplete-note">${incomplete} is incomplete and not included.</p>`
+  const incompleteRooms = state.rooms.filter((room) => !room.valid);
+  const incompleteNote = incompleteRooms.length
+    ? `<p class="incomplete-note">${
+        incompleteRooms.map((room) => room.title).join(" and ")
+      } ${incompleteRooms.length === 1 ? "is" : "are"} incomplete and not included.</p>`
     : "";
 
   resultSection.hidden = false;
@@ -415,10 +441,10 @@ function renderPlan(plan) {
   const rows = plan.lines
     .map((line) => {
       const primerTag = line.finish === "primer" ? `<span class="primer-tag">Primer</span>` : "";
-      const colourEntry = state.colours.find((c) => c.code === line.colourCode);
+      const colourEntry = findColour(line.colourCode);
       const colour = colourEntry
         ? ` · <span class="colour-chip"><span class="swatch swatch-small" style="background-color:${colourEntry.hex}" aria-hidden="true"></span>` +
-          `<span class="mono">${line.colourCode}</span> ${colourEntry.name}</span>`
+          `<span class="mono">${colourEntry.brand} (${colourEntry.code})</span> ${colourEntry.name}</span>`
         : "";
       const coatsLabel = line.coats === "mixed" ? "mixed coats" : `${line.coats} coat${line.coats > 1 ? "s" : ""}`;
       const saving =
@@ -467,6 +493,7 @@ async function init() {
     ]);
     $("#shop-name").textContent = state.config.shop_name || "Tatchong Hardware";
     document.title = `${state.config.shop_name || "Tatchong Hardware"} — Paint Planner`;
+    $("#sample-note").hidden = state.config.prices_are_sample !== true;
   } catch (error) {
     console.error("Could not load shop data:", error);
     const main = document.querySelector("main");

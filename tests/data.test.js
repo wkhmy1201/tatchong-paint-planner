@@ -53,6 +53,11 @@ check("every colour has code, name, hex, products", colours.every((c) =>
   Array.isArray(c.products) &&
   c.products.length > 0,
 ));
+check("every colour has a brand string", colours.every((c) => typeof c.brand === "string" && c.brand.trim() !== ""));
+check("brand + code pairs are unique", (() => {
+  const keys = colours.map((c) => `${c.brand}|${c.code}`);
+  return new Set(keys).size === keys.length;
+})());
 const productIds = new Set(products.map((p) => p.id));
 check("colour product references all exist", colours.every((c) =>
   c.products.every((id) => productIds.has(id)),

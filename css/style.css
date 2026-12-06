@@ -222,6 +222,12 @@ main {
   cursor: pointer;
 }
 
+.exterior-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
 .check-label input[type="checkbox"] {
   width: 1.5rem;
   height: 1.5rem;
