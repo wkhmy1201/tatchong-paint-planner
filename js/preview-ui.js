@@ -1,0 +1,454 @@
+// F5 — wall colour preview UI. All work happens in the browser on canvas;
+// the photo is never uploaded, fetched, or stored.
+//
+// Rendering model: two stacked canvases inside a wrapper. The bottom canvas
+// shows the original photo; the top canvas shows the recoloured result and
+// is revealed via CSS clip-path, so dragging the divider never recomputes
+// pixels. Pointer listeners attach to the wrapper (clip-path also clips
+// hit-testing on the canvases themselves).
+
+import { createColourPicker, colourKey } from "./colour-picker.js";
+import { hexToLab } from "./colour.js";
+import {
+  loadImageDownscaled,
+  buildLabBuffer,
+  buildEdgeMap,
+  floodFillMask,
+  cleanMask,
+  recolourMasked,
+  paintBrush,
+  rebuildMask,
+} from "./preview.js";
+
+const DEFAULT_TOLERANCE = 12;
+const TAP_SLOP_PX = 10; // pointer must move less than this to count as a tap
+
+export function initWallPreview({ colours }) {
+  const section = document.getElementById("wall-preview");
+  if (!section) return;
+
+  const els = {
+    status: section.querySelector("[data-role='preview-status']"),
+    message: section.querySelector("[data-role='preview-message']"),
+    privacy: section.querySelector("[data-role='preview-privacy']"),
+    wrapper: section.querySelector("[data-role='canvas-wrapper']"),
+    canvasBase: section.querySelector("[data-role='canvas-base']"),
+    canvasTop: section.querySelector("[data-role='canvas-top']"),
+    divider: section.querySelector("[data-role='divider']"),
+    dividerHandle: section.querySelector("[data-role='divider-handle']"),
+    holdOriginal: section.querySelector("[data-role='hold-original']"),
+    takePhoto: section.querySelector("[data-role='take-photo']"),
+    pickPhoto: section.querySelector("[data-role='pick-photo']"),
+    fileCamera: section.querySelector("[data-role='file-camera']"),
+    fileGallery: section.querySelector("[data-role='file-gallery']"),
+    pickerHost: section.querySelector("[data-role='preview-picker']"),
+    modeTap: section.querySelector("[data-role='mode-tap']"),
+    modeBrush: section.querySelector("[data-role='mode-brush']"),
+    modeEraser: section.querySelector("[data-role='mode-eraser']"),
+    brushSize: section.querySelector("[data-role='brush-size']"),
+    brushRow: section.querySelector("[data-role='brush-row']"),
+    tolerance: section.querySelector("[data-role='tolerance']"),
+    toleranceValue: section.querySelector("[data-role='tolerance-value']"),
+    undo: section.querySelector("[data-role='undo']"),
+    clear: section.querySelector("[data-role='clear']"),
+    save: section.querySelector("[data-role='save']"),
+  };
+
+  const state = {
+    photo: null, // { width, height, data }
+    labBuffer: null,
+    edgeMap: null,
+    edits: [], // ordered: taps {type,x,y} and strokes {type,points,radius,value}
+    mask: null,
+    target: null, // colour object
+    targetLab: null,
+    tolerance: DEFAULT_TOLERANCE,
+    mode: "tap",
+    brushRadius: 24,
+    resultData: null, // Uint8ClampedArray of the recoloured image
+    dividerX: 0, // 0..1, 0 = full result
+    holdTimer: null,
+    messageTimer: null,
+    toleranceTimer: null,
+    rafPending: false,
+  };
+
+  let picker = null;
+
+  // ---------- messages / status ----------
+
+  function showMessage(text, durationMs = 0) {
+    els.message.textContent = text;
+    els.message.hidden = false;
+    if (state.messageTimer) clearTimeout(state.messageTimer);
+    if (durationMs > 0) {
+      state.messageTimer = setTimeout(() => {
+        els.message.hidden = true;
+      }, durationMs);
+    }
+  }
+
+  function hideMessage() {
+    if (state.messageTimer) clearTimeout(state.messageTimer);
+    els.message.hidden = true;
+  }
+
+  // ---------- photo loading ----------
+
+  async function loadPhoto(file) {
+    if (!file || !file.type.startsWith("image/")) {
+      showMessage("That file is not an image. Please choose a photo.");
+      return;
+    }
+    els.status.hidden = false;
+    els.status.textContent = "Loading photo…";
+    hideMessage();
+    try {
+      const photo = await loadImageDownscaled(file);
+      state.photo = photo;
+      state.labBuffer = buildLabBuffer(photo);
+      state.edgeMap = buildEdgeMap(photo);
+      state.edits = [];
+      state.mask = new Uint8Array(photo.width * photo.height);
+      state.resultData = new Uint8ClampedArray(photo.data);
+      setupCanvases();
+      resetDivider();
+      drawResult();
+      els.status.hidden = true;
+      showMessage("Tap the wall you want to paint.", 4000);
+    } catch (error) {
+      els.status.hidden = true;
+      showMessage("Could not load this photo. Please try another one.");
+    }
+  }
+
+  function setupCanvases() {
+    const { width, height } = state.photo;
+    for (const canvas of [els.canvasBase, els.canvasTop]) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    const baseCtx = els.canvasBase.getContext("2d");
+    baseCtx.putImageData(new ImageData(new Uint8ClampedArray(state.photo.data), width, height), 0, 0);
+    // Canvas display: width 100%, max-height 70vh, aspect preserved.
+    const aspect = width / height;
+    els.wrapper.style.aspectRatio = `${width} / ${height}`;
+  }
+
+  // ---------- mask pipeline ----------
+
+  function drawResult() {
+    if (!state.photo) return;
+    if (!state.target || !state.targetLab) {
+      // No colour chosen yet: the "result" equals the original.
+      state.resultData = new Uint8ClampedArray(state.photo.data);
+    } else {
+      state.resultData = new Uint8ClampedArray(state.photo.data);
+      recolourMasked(state.photo, state.labBuffer, state.mask, state.targetLab, state.resultData);
+    }
+    const ctx = els.canvasTop.getContext("2d");
+    ctx.putImageData(new ImageData(state.resultData, state.photo.width, state.photo.height), 0, 0);
+  }
+
+  function replayEdits() {
+    if (!state.photo) return;
+    const { mask } = rebuildMask(state.photo, state.labBuffer, state.edgeMap, state.edits, state.tolerance);
+    state.mask = mask;
+    drawResult();
+  }
+
+  // ---------- pointer handling (on the wrapper) ----------
+
+  function pointerToCanvas(e) {
+    const rect = els.wrapper.getBoundingClientRect();
+    const scaleX = (els.canvasTop.width / rect.width) || 1;
+    const scaleY = (els.canvasTop.height / rect.height) || 1;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
+  }
+
+  let drawing = false;
+  let strokePoints = null;
+  let downPoint = null;
+  let cancelled = false;
+
+  els.wrapper.addEventListener("pointerdown", (e) => {
+    if (!state.photo) return;
+    if (e.target.closest('[data-role="divider"]')) return; // handle drag, never a tap
+    const p = pointerToCanvas(e);
+    downPoint = { ...p, clientX: e.clientX, clientY: e.clientY };
+    cancelled = false;
+
+    if (state.mode === "tap") {
+      // Nothing yet — the tap registers on pointerup if it didn't move.
+      return;
+    }
+    // Brush / eraser.
+    e.preventDefault();
+    els.wrapper.setPointerCapture(e.pointerId);
+    drawing = true;
+    strokePoints = [p];
+    if (!state.target) return;
+    const value = state.mode === "brush" ? 1 : 0;
+    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, state.brushRadius, value);
+    scheduleDrawResult();
+  });
+
+  els.wrapper.addEventListener("pointermove", (e) => {
+    if (!drawing || !state.photo) return;
+    const p = pointerToCanvas(e);
+    strokePoints.push(p);
+    const value = state.mode === "brush" ? 1 : 0;
+    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, state.brushRadius, value);
+    scheduleDrawResult();
+  });
+
+  function finishStroke(e) {
+    if (!drawing) return;
+    drawing = false;
+    strokePoints = null;
+    try {
+      els.wrapper.releasePointerCapture(e.pointerId);
+    } catch { /* already released */ }
+  }
+
+  els.wrapper.addEventListener("pointerup", (e) => {
+    finishStroke(e);
+    if (!state.photo || cancelled || !downPoint) return;
+
+    if (state.mode === "tap") {
+      const moved = Math.hypot(e.clientX - downPoint.clientX, e.clientY - downPoint.clientY);
+      if (moved >= TAP_SLOP_PX) return; // a drag, not a tap
+      const p = pointerToCanvas(e);
+      handleTap(p.x, p.y);
+    }
+    downPoint = null;
+  });
+
+  els.wrapper.addEventListener("pointercancel", (e) => {
+    cancelled = true;
+    finishStroke(e);
+    downPoint = null;
+  });
+
+  function handleTap(x, y) {
+    const before = Uint8Array.from(state.mask);
+    const result = floodFillMask(state.labBuffer, state.edgeMap, state.photo.width, state.photo.height, x, y, state.tolerance, state.mask);
+    if (result === null) {
+      showMessage("Tap a bit further from the edge", 3000);
+      return;
+    }
+    const indices = [];
+    for (let i = 0; i < state.mask.length; i++) {
+      if (state.mask[i] && !before[i]) indices.push(i);
+    }
+    cleanMask(state.mask, state.edgeMap, state.photo.width, state.photo.height, indices);
+    state.edits.push({ type: "tap", x, y });
+    drawResult();
+  }
+
+  // rAF-throttled redraw while brushing.
+  function scheduleDrawResult() {
+    if (state.rafPending) return;
+    state.rafPending = true;
+    requestAnimationFrame(() => {
+      state.rafPending = false;
+      drawResult();
+    });
+  }
+
+  // ---------- divider (before/after) ----------
+
+  function resetDivider() {
+    setDivider(0);
+  }
+
+  function setDivider(fraction) {
+    state.dividerX = Math.min(1, Math.max(0, fraction));
+    // Reveal the result from the left up to the divider.
+    els.canvasTop.style.clipPath = `inset(0 ${(1 - state.dividerX) * 100}% 0 0)`;
+    positionHandle();
+  }
+
+  function positionHandle() {
+    // Keep the handle's touch area ≥ 24 px from the wrapper's edges so the
+    // iOS edge-swipe back gesture is never triggered.
+    const rect = els.wrapper.getBoundingClientRect();
+    if (rect.width === 0) return;
+    const handleWidth = 44;
+    const margin = 24;
+    const minLeft = margin;
+    const maxLeft = rect.width - margin - handleWidth;
+    const raw = state.dividerX * (rect.width - handleWidth);
+    const left = Math.min(maxLeft, Math.max(minLeft, raw));
+    els.divider.style.left = `${left}px`;
+    // The visual line sits at the clip position; the handle is clamped.
+    els.divider.dataset.fraction = String(state.dividerX);
+  }
+
+  let draggingDivider = false;
+
+  els.dividerHandle.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    draggingDivider = true;
+    els.dividerHandle.setPointerCapture(e.pointerId);
+  });
+
+  els.dividerHandle.addEventListener("pointermove", (e) => {
+    if (!draggingDivider) return;
+    const rect = els.wrapper.getBoundingClientRect();
+    const fraction = (e.clientX - rect.left) / rect.width;
+    setDivider(fraction);
+  });
+
+  const endDividerDrag = (e) => {
+    if (!draggingDivider) return;
+    draggingDivider = false;
+    try {
+      els.dividerHandle.releasePointerCapture(e.pointerId);
+    } catch { /* already released */ }
+  };
+  els.dividerHandle.addEventListener("pointerup", endDividerDrag);
+  els.dividerHandle.addEventListener("pointercancel", endDividerDrag);
+
+  // Hold to see original: hide the top canvas while held.
+  const showOriginal = (show) => {
+    els.canvasTop.style.visibility = show ? "hidden" : "visible";
+  };
+  els.holdOriginal.addEventListener("pointerdown", () => showOriginal(true));
+  els.holdOriginal.addEventListener("pointerup", () => showOriginal(false));
+  els.holdOriginal.addEventListener("pointercancel", () => showOriginal(false));
+  els.holdOriginal.addEventListener("pointerleave", () => showOriginal(false));
+  els.holdOriginal.addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") showOriginal(true);
+  });
+  els.holdOriginal.addEventListener("keyup", () => showOriginal(false));
+
+  // ---------- photo inputs ----------
+
+  els.fileCamera.addEventListener("change", (e) => {
+    loadPhoto(e.target.files[0]);
+    e.target.value = ""; // same photo can be picked again
+  });
+  els.fileGallery.addEventListener("change", (e) => {
+    loadPhoto(e.target.files[0]);
+    e.target.value = "";
+  });
+  els.takePhoto.addEventListener("click", () => els.fileCamera.click());
+  els.pickPhoto.addEventListener("click", () => els.fileGallery.click());
+
+  // ---------- colour picker (all colours) ----------
+
+  picker = createColourPicker(els.pickerHost, {
+    allColours: colours,
+    scope: "all",
+    selected: "",
+    onSelect: (colour) => {
+      state.target = colour;
+      state.targetLab = colour ? hexToLab(colour.hex) : null;
+      drawResult();
+    },
+  });
+
+  // ---------- modes ----------
+
+  function setMode(mode) {
+    state.mode = mode;
+    els.modeTap.setAttribute("aria-pressed", mode === "tap" ? "true" : "false");
+    els.modeBrush.setAttribute("aria-pressed", mode === "brush" ? "true" : "false");
+    els.modeEraser.setAttribute("aria-pressed", mode === "eraser" ? "true" : "false");
+    // Tap mode keeps vertical page scrolling; brush modes capture the touch.
+    els.wrapper.style.touchAction = mode === "tap" ? "pan-y" : "none";
+    els.brushRow.hidden = mode === "tap";
+  }
+
+  els.modeTap.addEventListener("click", () => setMode("tap"));
+  els.modeBrush.addEventListener("click", () => setMode("brush"));
+  els.modeEraser.addEventListener("click", () => setMode("eraser"));
+  setMode("tap");
+
+  els.brushSize.addEventListener("input", (e) => {
+    state.brushRadius = Number(e.target.value);
+  });
+
+  // ---------- tolerance (debounced replay) ----------
+
+  els.tolerance.addEventListener("input", (e) => {
+    state.tolerance = Number(e.target.value);
+    els.toleranceValue.textContent = String(state.tolerance);
+    if (state.toleranceTimer) clearTimeout(state.toleranceTimer);
+    state.toleranceTimer = setTimeout(() => {
+      if (state.photo && state.edits.length > 0) replayEdits();
+    }, 150);
+  });
+  els.tolerance.addEventListener("change", (e) => {
+    if (state.toleranceTimer) clearTimeout(state.toleranceTimer);
+    state.tolerance = Number(e.target.value);
+    if (state.photo && state.edits.length > 0) replayEdits();
+  });
+  els.toleranceValue.textContent = String(DEFAULT_TOLERANCE);
+
+  // ---------- undo / clear ----------
+
+  els.undo.addEventListener("click", () => {
+    if (state.edits.length === 0 || !state.photo) return;
+    state.edits.pop();
+    replayEdits();
+  });
+
+  els.clear.addEventListener("click", () => {
+    if (!state.photo) return;
+    state.edits = [];
+    state.mask = new Uint8Array(state.photo.width * state.photo.height);
+    drawResult();
+  });
+
+  // ---------- save (full recoloured image) ----------
+
+  els.save.addEventListener("click", () => {
+    if (!state.photo) return;
+    // Synchronous data URL → Blob (no fetch on the data URL, per iOS).
+    const dataUrl = els.canvasTop.toDataURL("image/jpeg", 0.9);
+    const comma = dataUrl.indexOf(",");
+    const binary = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: "image/jpeg" });
+
+    const isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    const fileName = `tatchong-preview-${state.target ? state.target.code.replace(/[^a-z0-9-]/gi, "-") : "wall"}.jpg`;
+
+    if (isTouchDevice && navigator.canShare && navigator.canShare({ files: [new File([blob], fileName, { type: "image/jpeg" })] })) {
+      const file = new File([blob], fileName, { type: "image/jpeg" });
+      navigator.share({ files: [file] }).catch(() => { /* user cancelled */ });
+      return;
+    }
+    // Desktop / share unavailable: download link.
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+
+  // Reposition the handle on resize/rotation (edits stay in canvas pixels).
+  window.addEventListener("resize", positionHandle);
+
+  // Initially there is no photo: hide the interaction area.
+  els.wrapper.closest("[data-role='preview-stage']").hidden = true;
+
+  // Exposed for tests.
+  return {
+    loadPhoto,
+    state,
+    setDivider,
+    replayEdits,
+    handleTap,
+  };
+}

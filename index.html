@@ -17,8 +17,9 @@
     <section class="intro">
       <p>
         Enter your rooms to get the paint quantity, the tins to buy at the
-        lowest total price, and the total cost. Everything is worked out right
-        here in your browser.
+        lowest total price, and the total cost. You can also
+        <a href="#wall-preview">preview a colour on your own wall</a>.
+        Everything is worked out right here in your browser.
       </p>
     </section>
 
@@ -29,6 +30,64 @@
       </div>
       <p id="rooms-empty" class="empty-note">No rooms yet — tap “Add room” to start.</p>
       <div id="room-list"></div>
+    </section>
+
+    <section aria-labelledby="preview-heading" id="wall-preview">
+      <h2 id="preview-heading">Preview a colour on your wall</h2>
+      <p class="preview-intro">Take a photo, tap your wall, and see the colour before you buy. <a href="#rooms">Need to work out how much paint? Start with the room calculator.</a></p>
+
+      <div class="preview-controls">
+        <button type="button" class="btn btn-primary" data-role="take-photo">Take a photo</button>
+        <button type="button" class="btn" data-role="pick-photo">Choose from gallery</button>
+        <input type="file" accept="image/*" capture="environment" data-role="file-camera" hidden />
+        <input type="file" accept="image/*" data-role="file-gallery" hidden />
+      </div>
+
+      <div data-role="preview-stage" hidden>
+        <p class="privacy-note" data-role="preview-privacy">🔒 Your photo never leaves your device.</p>
+
+        <div class="preview-picker-row">
+          <div data-role="preview-picker"></div>
+        </div>
+
+        <div class="preview-modes" role="group" aria-label="Editing mode">
+          <button type="button" class="btn btn-mode" data-role="mode-tap" aria-pressed="true">Tap wall</button>
+          <button type="button" class="btn btn-mode" data-role="mode-brush" aria-pressed="false">Brush</button>
+          <button type="button" class="btn btn-mode" data-role="mode-eraser" aria-pressed="false">Eraser</button>
+        </div>
+
+        <div class="field field-inline" data-role="brush-row" hidden>
+          <label class="check-label" for="brush-size">Brush size</label>
+          <input type="range" id="brush-size" data-role="brush-size" min="8" max="60" value="24" aria-describedby="brush-size-value" />
+          <span id="brush-size-value" aria-hidden="true">24</span>
+        </div>
+
+        <div class="field field-inline">
+          <label class="check-label" for="tolerance">How far the colour spreads</label>
+          <input type="range" id="tolerance" data-role="tolerance" min="4" max="30" value="12" aria-describedby="tolerance-value" />
+          <span id="tolerance-value" data-role="tolerance-value">12</span>
+        </div>
+
+        <p class="preview-status" data-role="preview-status" hidden></p>
+        <p class="preview-message" data-role="preview-message" role="status" aria-live="polite" hidden></p>
+
+        <div class="canvas-wrapper" data-role="canvas-wrapper">
+          <canvas data-role="canvas-base" aria-hidden="true"></canvas>
+          <canvas data-role="canvas-top" aria-label="Your wall with the chosen paint colour. Tap the wall to fill it; drag the divider to compare with the original."></canvas>
+          <div class="divider" data-role="divider" hidden>
+            <button type="button" class="divider-handle" data-role="divider-handle" aria-label="Drag to compare before and after" hidden></button>
+          </div>
+        </div>
+
+        <div class="preview-actions">
+          <button type="button" class="btn" data-role="hold-original">Hold to see original</button>
+          <button type="button" class="btn" data-role="undo">Undo last tap</button>
+          <button type="button" class="btn" data-role="clear">Clear</button>
+          <button type="button" class="btn btn-primary" data-role="save">Save image</button>
+        </div>
+
+        <p class="preview-note">Colours on screen are approximate — confirm with a physical colour card in store.</p>
+      </div>
     </section>
 
     <section aria-labelledby="result-heading" id="result" hidden>

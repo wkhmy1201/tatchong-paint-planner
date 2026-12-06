@@ -1,6 +1,7 @@
 import { fetchJson, $ } from "./ui.js";
 import { setFieldError, formatRm, formatLitres, formatM2, formatTins } from "./ui.js";
 import { createColourPicker, colourKey } from "./colour-picker.js";
+import { initWallPreview } from "./preview-ui.js";
 import {
   wallArea,
   ceilingArea,
@@ -475,6 +476,16 @@ async function init() {
 
   $("#add-room").addEventListener("click", addRoom);
   addRoom();
+
+  // The preview must never break the calculator: if it fails to start,
+  // hide only the preview section.
+  try {
+    initWallPreview({ colours: state.colours });
+  } catch (error) {
+    console.error("Wall preview failed to start:", error);
+    const previewSection = document.getElementById("wall-preview");
+    if (previewSection) previewSection.hidden = true;
+  }
 }
 
 init();

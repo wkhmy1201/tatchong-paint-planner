@@ -1,17 +1,29 @@
-// Colour maths: RGB → CIELAB, CIEDE2000, and LCh helpers.
+// Colour maths: RGB ↔ CIELAB, CIEDE2000, and lookup tables for speed.
 // Used by the wall preview (F5) recolour and tolerance logic.
 
-/** sRGB 0–255 → linear RGB 0–1. */
-export function srgbToLinear(c) {
-  const s = c / 255;
-  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+// 256-entry lookup table: sRGB 0–255 → linear RGB 0–1.
+const SRGB_TO_LINEAR = new Float64Array(256);
+for (let i = 0; i < 256; i++) {
+  const s = i / 255;
+  SRGB_TO_LINEAR[i] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
 }
 
-/** RGB (0–255) → CIELAB. */
+/** sRGB 0–255 → linear RGB 0–1 (table-backed). */
+export function srgbToLinear(c) {
+  return SRGB_TO_LINEAR[c];
+}
+
+/** Linear RGB 0–1 → sRGB 0–255. */
+export function linearToSrgb(c) {
+  const v = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  return Math.min(255, Math.max(0, Math.round(v * 255)));
+}
+
+/** RGB (0–255) → CIELAB (D65). */
 export function rgbToLab(r, g, b) {
-  const rl = srgbToLinear(r);
-  const gl = srgbToLinear(g);
-  const bl = srgbToLinear(b);
+  const rl = SRGB_TO_LINEAR[r];
+  const gl = SRGB_TO_LINEAR[g];
+  const bl = SRGB_TO_LINEAR[b];
 
   // Linear sRGB → XYZ (D65)
   const x = (rl * 0.4124 + gl * 0.3576 + bl * 0.1805) / 0.95047;
@@ -28,6 +40,49 @@ export function rgbToLab(r, g, b) {
     a: 500 * (fx - fy),
     b: 200 * (fy - fz),
   };
+}
+
+/** CIELAB (D65) → RGB (0–255), the inverse of rgbToLab; channels clamped. */
+export function labToRgb(L, a, b) {
+  const fy = (L + 16) / 116;
+  const fx = fy + a / 500;
+  const fz = fy - b / 200;
+
+  const finv = (t) => (t * t * t > 0.008856 ? t * t * t : (t - 16 / 116) / 7.787);
+  const x = finv(fx) * 0.95047;
+  const y = finv(fy);
+  const z = finv(fz) * 1.08883;
+
+  const rl = x * 3.2406 - y * 1.5372 - z * 0.4986;
+  const gl = -x * 0.9689 + y * 1.8758 + z * 0.0415;
+  const bl = x * 0.0557 - y * 0.2040 + z * 1.0570;
+
+  return { r: linearToSrgb(rl), g: linearToSrgb(gl), b: linearToSrgb(bl) };
+}
+
+/** "#RRGGBB" → CIELAB. */
+export function hexToLab(hex) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return rgbToLab(r, g, b);
+}
+
+/**
+ * Lookup table of L (0–100 in 0.25 steps) → packed RGB for one fixed
+ * (a, b). Recolouring a whole photo then costs one table lookup per pixel
+ * instead of a full labToRgb conversion.
+ * @returns {Uint8Array} length 3 × 401, rgb triples indexed by round(L × 4)
+ */
+export function buildLToRgbTable(a, b) {
+  const table = new Uint8Array(3 * 401);
+  for (let i = 0; i <= 400; i++) {
+    const { r, g, b: bb } = labToRgb(i / 4, a, b);
+    table[3 * i] = r;
+    table[3 * i + 1] = g;
+    table[3 * i + 2] = bb;
+  }
+  return table;
 }
 
 /** CIEDE2000 colour difference between two CIELAB colours. */

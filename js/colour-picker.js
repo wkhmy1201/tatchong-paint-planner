@@ -2,11 +2,14 @@
 // preview. Renders into a container, exposes open()/close(), and reports
 // selections through an onSelect callback.
 //
-// Colours are matched to a product by brand; an optional colour.products
-// array acts as an extra restriction.
+// scope: "product" (default) — colours filtered by the product's brand,
+//        with the colour's "products" array as an extra restriction.
+// scope: "all" — every colour, with brand filter chips instead.
 
 const PAGE_SIZE = 60;
 const FAMILIES = ["red", "orange", "yellow", "green", "blue", "violet", "neutral", "other"];
+const EMPTY_BRAND_MESSAGE =
+  "No colour list for this brand yet — ask our staff for the colour card.";
 
 export function colourKey(colour) {
   return `${colour.brand}|${colour.code}`;
@@ -15,6 +18,7 @@ export function colourKey(colour) {
 /**
  * A colour is available for a product when the brands match; a colour's
  * "products" array (when present) further restricts availability.
+ * Returns [] when product is null (no product chosen → no colours offered).
  */
 export function coloursForProduct(allColours, product) {
   if (!product) return [];
@@ -30,26 +34,28 @@ export function coloursForProduct(allColours, product) {
 /**
  * @param {HTMLElement} container element the picker renders into
  * @param {object} options
- *   colours   full colours array (already filtered to the product, or pass
- *             a filter each time via setProduct)
- *   product   the product the colour must suit (brand + optional restriction)
- *   selected  colour key of the current selection ("" = none)
- *   onSelect  callback(colour | null) fired on choose / clear
+ *   allColours  full colours array
+ *   product     the product the colour must suit (product scope only)
+ *   scope       "product" (default) or "all"
+ *   selected    colour key of the current selection ("" = none)
+ *   onSelect    callback(colour | null) fired on choose / clear
  */
-export function createColourPicker(container, { allColours, product, selected = "", onSelect = () => {} }) {
+export function createColourPicker(container, { allColours, product = null, scope = "product", selected = "", onSelect = () => {} }) {
   const state = {
     allColours,
     product,
+    scope,
     selected,
     query: "",
     family: "",
+    brand: "",
     shown: PAGE_SIZE,
     open: false,
   };
 
   container.classList.add("colour-picker");
   container.innerHTML = `
-    <button type="button" class="btn colour-picker-trigger" data-role="trigger" aria-haspopup="dialog">
+    <button type="button" class="btn colour-picker-trigger" data-role="trigger" aria-haspopup="dialog" aria-expanded="false">
       <span class="swatch swatch-small" data-role="trigger-swatch" aria-hidden="true"></span>
       <span data-role="trigger-label">Choose colour</span>
     </button>
@@ -57,8 +63,10 @@ export function createColourPicker(container, { allColours, product, selected = 
       <div class="colour-picker-search">
         <input type="search" data-role="search" placeholder="Search name or code" aria-label="Search colours by name or code" />
       </div>
+      <div class="family-chips" data-role="brands" role="group" aria-label="Filter by brand" hidden></div>
       <div class="family-chips" data-role="families" role="group" aria-label="Filter by colour family"></div>
-      <div class="colour-picker-grid" data-role="grid" role="listbox" aria-label="Colours"></div>
+      <div class="colour-picker-grid" data-role="grid"></div>
+      <p class="colour-picker-empty" data-role="empty" hidden></p>
       <div class="colour-picker-footer">
         <button type="button" class="btn btn-small" data-role="clear">Clear colour</button>
         <button type="button" class="btn btn-small" data-role="show-more" hidden>Show more</button>
@@ -73,20 +81,25 @@ export function createColourPicker(container, { allColours, product, selected = 
     triggerSwatch: container.querySelector('[data-role="trigger-swatch"]'),
     panel: container.querySelector('[data-role="panel"]'),
     search: container.querySelector('[data-role="search"]'),
+    brands: container.querySelector('[data-role="brands"]'),
     families: container.querySelector('[data-role="families"]'),
     grid: container.querySelector('[data-role="grid"]'),
+    empty: container.querySelector('[data-role="empty"]'),
     clear: container.querySelector('[data-role="clear"]'),
     showMore: container.querySelector('[data-role="show-more"]'),
     close: container.querySelector('[data-role="close"]'),
   };
 
   function availableColours() {
-    return coloursForProduct(state.allColours, state.product);
+    return state.scope === "all"
+      ? state.allColours
+      : coloursForProduct(state.allColours, state.product);
   }
 
   function filteredColours() {
     const needle = state.query.trim().toLowerCase();
     return availableColours().filter((c) => {
+      if (state.brand && c.brand !== state.brand) return false;
       if (state.family && c.family !== state.family) return false;
       if (!needle) return true;
       return (
@@ -94,6 +107,30 @@ export function createColourPicker(container, { allColours, product, selected = 
         c.code.toLowerCase().includes(needle)
       );
     });
+  }
+
+  function renderBrandChips() {
+    if (state.scope !== "all") {
+      els.brands.hidden = true;
+      return;
+    }
+    const present = new Set(state.allColours.map((c) => c.brand));
+    if (present.size < 2) {
+      els.brands.hidden = true;
+      return;
+    }
+    els.brands.hidden = false;
+    els.brands.innerHTML = [...present].sort().map((brand) => {
+      const pressed = state.brand === brand ? "true" : "false";
+      return `<button type="button" class="family-chip" data-brand="${brand}" aria-pressed="${pressed}">${brand}</button>`;
+    }).join("");
+    for (const chip of els.brands.querySelectorAll(".family-chip")) {
+      chip.addEventListener("click", () => {
+        state.brand = state.brand === chip.dataset.brand ? "" : chip.dataset.brand;
+        state.shown = PAGE_SIZE;
+        render();
+      });
+    }
   }
 
   function renderFamilies() {
@@ -113,6 +150,16 @@ export function createColourPicker(container, { allColours, product, selected = 
   }
 
   function renderGrid() {
+    const available = availableColours();
+    if (available.length === 0) {
+      els.grid.innerHTML = "";
+      els.showMore.hidden = true;
+      els.empty.hidden = false;
+      els.empty.textContent = EMPTY_BRAND_MESSAGE;
+      els.families.innerHTML = "";
+      return;
+    }
+    els.empty.hidden = true;
     const results = filteredColours();
     const slice = results.slice(0, state.shown);
     els.grid.innerHTML = slice
@@ -121,7 +168,7 @@ export function createColourPicker(container, { allColours, product, selected = 
         const pressed = key === state.selected ? "true" : "false";
         return (
           `<button type="button" class="colour-swatch-btn" data-key="${key}"` +
-          ` style="background-color:${c.hex}" role="option" aria-selected="${pressed}" aria-pressed="${pressed}"` +
+          ` style="background-color:${c.hex}" aria-pressed="${pressed}"` +
           ` title="${c.brand} ${c.code} ${c.name}" aria-label="${c.brand} ${c.code} ${c.name}"></button>`
         );
       })
@@ -130,12 +177,16 @@ export function createColourPicker(container, { allColours, product, selected = 
     for (const btn of els.grid.querySelectorAll(".colour-swatch-btn")) {
       btn.addEventListener("click", () => {
         const colour = state.allColours.find((c) => colourKey(c) === btn.dataset.key);
-        if (colour) onSelect(colour);
+        if (colour) {
+          onSelect(colour);
+          close();
+        }
       });
     }
   }
 
   function render() {
+    renderBrandChips();
     renderFamilies();
     renderGrid();
   }
@@ -157,6 +208,7 @@ export function createColourPicker(container, { allColours, product, selected = 
   function open() {
     state.open = true;
     els.panel.hidden = false;
+    els.trigger.setAttribute("aria-expanded", "true");
     render();
     els.search.focus();
   }
@@ -164,6 +216,7 @@ export function createColourPicker(container, { allColours, product, selected = 
   function close() {
     state.open = false;
     els.panel.hidden = true;
+    els.trigger.setAttribute("aria-expanded", "false");
     els.trigger.focus();
   }
 
