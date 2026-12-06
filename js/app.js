@@ -413,19 +413,29 @@ function recalculate() {
   const resultSection = $("#result");
   const resultBody = $("#result-body");
 
-  // Do not calculate while any field in any room is invalid — a plan that
-  // silently drops an unfinished room would show a misleading total.
-  const anyInvalid = state.rooms.some((room) => !validateRoom(room));
-  if (anyInvalid || state.rooms.length === 0) {
+  // Incomplete rooms are left out of the plan (with a note) instead of
+  // blanking the result while the user is still typing.
+  const validRooms = state.rooms
+    .map((room) => validateRoom(room))
+    .filter(Boolean);
+
+  if (validRooms.length === 0) {
     resultSection.hidden = true;
     resultBody.innerHTML = "";
     return;
   }
 
-  const validRooms = state.rooms.map((room) => validateRoom(room));
   const plan = planProject(validRooms, state.products, state.config);
+
+  const incompleteRooms = state.rooms.filter((room) => !room.valid);
+  const incompleteNote = incompleteRooms.length
+    ? `<p class="incomplete-note">${
+        incompleteRooms.map((room) => room.title).join(" and ")
+      } ${incompleteRooms.length === 1 ? "is" : "are"} incomplete and not included.</p>`
+    : "";
+
   resultSection.hidden = false;
-  resultBody.innerHTML = renderPlan(plan);
+  resultBody.innerHTML = renderPlan(plan) + incompleteNote;
 }
 
 function renderPlan(plan) {
