@@ -1,0 +1,10 @@
+{
+  "name": "tatchong-paint-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tatchong Hardware paint quantity planner and wall colour preview",
+  "scripts": {
+    "test": "node tests/data.test.js"
+  }
+}

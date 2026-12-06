@@ -1,0 +1,74 @@
+[
+  {
+    "id": "interior-matt-a",
+    "name": "Interior Matt (SAMPLE)",
+    "finish": "matt",
+    "use": ["living", "bedroom", "ceiling"],
+    "coverage_m2_per_litre_per_coat": 10,
+    "tins": [
+      { "litres": 1, "price_rm": 45 },
+      { "litres": 5, "price_rm": 180 },
+      { "litres": 18, "price_rm": 550 }
+    ]
+  },
+  {
+    "id": "interior-sheen-a",
+    "name": "Interior Sheen (SAMPLE)",
+    "finish": "sheen",
+    "use": ["kitchen", "bathroom"],
+    "coverage_m2_per_litre_per_coat": 11,
+    "tins": [
+      { "litres": 1, "price_rm": 48 },
+      { "litres": 5, "price_rm": 195 },
+      { "litres": 18, "price_rm": 600 }
+    ]
+  },
+  {
+    "id": "ceiling-matt-a",
+    "name": "Ceiling Matt (SAMPLE)",
+    "finish": "matt",
+    "use": ["ceiling"],
+    "coverage_m2_per_litre_per_coat": 12,
+    "tins": [
+      { "litres": 1, "price_rm": 42 },
+      { "litres": 5, "price_rm": 165 },
+      { "litres": 18, "price_rm": 500 }
+    ]
+  },
+  {
+    "id": "gloss-a",
+    "name": "Door & Frame Gloss (SAMPLE)",
+    "finish": "gloss",
+    "use": ["doors", "frames"],
+    "coverage_m2_per_litre_per_coat": 12,
+    "tins": [
+      { "litres": 1, "price_rm": 55 },
+      { "litres": 5, "price_rm": 220 },
+      { "litres": 18, "price_rm": 680 }
+    ]
+  },
+  {
+    "id": "exterior-a",
+    "name": "Exterior Weatherguard (SAMPLE)",
+    "finish": "exterior",
+    "use": ["exterior"],
+    "coverage_m2_per_litre_per_coat": 9,
+    "tins": [
+      { "litres": 1, "price_rm": 52 },
+      { "litres": 5, "price_rm": 210 },
+      { "litres": 18, "price_rm": 640 }
+    ]
+  },
+  {
+    "id": "primer-a",
+    "name": "Alkaline-Resisting Primer (SAMPLE)",
+    "finish": "primer",
+    "use": ["primer"],
+    "coverage_m2_per_litre_per_coat": 12,
+    "tins": [
+      { "litres": 1, "price_rm": 38 },
+      { "litres": 5, "price_rm": 150 },
+      { "litres": 18, "price_rm": 460 }
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "code": "1024",
+    "name": "Timeless",
+    "brand": "Jotun",
+    "hex": "#F0EDE4",
+    "products": ["interior-matt-a", "ceiling-matt-a"]
+  },
+  {
+    "code": "20176",
+    "name": "Classic White",
+    "brand": "Jotun",
+    "hex": "#F5F3EE",
+    "products": ["interior-matt-a", "interior-sheen-a", "ceiling-matt-a"]
+  },
+  {
+    "code": "10359",
+    "name": "Nordic Grey",
+    "brand": "Jotun",
+    "hex": "#CFCBC1",
+    "products": ["interior-matt-a"]
+  },
+  {
+    "code": "8272",
+    "name": "Gentle Beige",
+    "brand": "Jotun",
+    "hex": "#CCC8B8",
+    "products": ["interior-matt-a"]
+  },
+  {
+    "code": "1819",
+    "name": "Shore",
+    "brand": "Jotun",
+    "hex": "#ECE1C7",
+    "products": ["interior-matt-a", "interior-sheen-a"]
+  },
+  {
+    "code": "9918",
+    "name": "City Vision",
+    "brand": "Dulux",
+    "hex": "#F3EDE0",
+    "products": ["interior-matt-a", "ceiling-matt-a"]
+  },
+  {
+    "code": "30BB 72/003",
+    "name": "Touch of Grey",
+    "brand": "Dulux",
+    "hex": "#DADAD9",
+    "products": ["interior-matt-a"]
+  },
+  {
+    "code": "50RR 83/006",
+    "name": "Siberian",
+    "brand": "Dulux",
+    "hex": "#ECE9E7",
+    "products": ["interior-matt-a", "interior-sheen-a", "ceiling-matt-a"]
+  },
+  {
+    "code": "4964",
+    "name": "Brisk Blue",
+    "brand": "Jotun",
+    "hex": "#90BEE2",
+    "products": ["interior-matt-a", "interior-sheen-a"]
+  },
+  {
+    "code": "4096",
+    "name": "Bayside Blue",
+    "brand": "Jotun",
+    "hex": "#95B6CA",
+    "products": ["interior-matt-a", "interior-sheen-a"]
+  },
+  {
+    "code": "7236",
+    "name": "Chi",
+    "brand": "Jotun",
+    "hex": "#F3F4EE",
+    "products": ["exterior-a", "interior-matt-a"]
+  },
+  {
+    "code": "0117",
+    "name": "Dove Grey",
+    "brand": "Jotun",
+    "hex": "#3E604F",
+    "products": ["exterior-a", "interior-sheen-a"]
+  }
+]
