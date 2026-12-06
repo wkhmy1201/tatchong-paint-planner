@@ -85,30 +85,64 @@ console.log("bestTinCombination");
 }
 
 {
-  // Two sizes with the same price per tin: RM50 for 1 L or 5 L.
-  // Need 5 L: both 1×5 L and 5×1 L cost RM250, tie-break prefers least
-  // leftover (equal) then fewest tins → one 5 L tin.
-  const two = { ...product, tins: [{ litres: 1, price_rm: 50 }, { litres: 5, price_rm: 50 }] };
-  const r = bestTinCombination(two, 5);
-  check("equal price tie-break → fewest tins (1 × 5 L)", r.tins.length === 1 && r.tins[0].litres === 5, JSON.stringify(r.tins));
+  // Tie-break: same price, fewest tins, then MORE total litres.
+  // Sample matt product (1 L RM45, 5 L RM180, 18 L RM550), need 8.2 L:
+  // 2 × 5 L = RM360 (10 L) vs 1 × 5 L + 4 × 1 L = RM360 (9 L) — same price,
+  // 2 tins beats 5 tins.
+  const matt = {
+    ...product,
+    tins: [{ litres: 1, price_rm: 45 }, { litres: 5, price_rm: 180 }, { litres: 18, price_rm: 550 }],
+  };
+  const r = bestTinCombination(matt, 8.2);
+  const bySize = Object.fromEntries(r.tins.map((t) => [t.litres, t.count]));
+  check("8.2 L → 2 × 5 L, not 5 L + 4 × 1 L", bySize[5] === 2 && bySize[1] === undefined, JSON.stringify(r.tins));
+  check("8.2 L → price 360.00", approx(r.totalPriceRm, 360), `got ${r.totalPriceRm}`);
 }
 
 {
-  // Least-leftover tie-break: same price, need 6 L. 5+1 (2 tins, 0 leftover)
-  // vs 18 (1 tin, 12 L leftover) → 5+1 wins on price anyway? No: 5+1 costs
-  // 100, 18 costs 50 → 18 is cheapest. Use prices where both cost the same.
-  // 1 L RM10, 5 L RM50, 18 L RM100; need 6 L:
-  //   5+1 = 60; 18 = 100 → 5+1. To test leftover tie-break set all prices 10.
+  // Same-price tie prefers more total litres when the tin count also ties.
+  // 1 L RM10 and 2 L RM20 (same price-per-capacity, 1 tin each covers 3 L):
+  // need 2.2 L → 3 × 1 L (RM30) vs 2 × 2 L (RM40)? No — cheapest is 3×1.
+  // Use equal price per combination: 1 L RM20, 2 L RM10; need 2.2 L:
+  //   2 × 2 L = RM20 (4 L), 1 × 1 L + ... combos at RM20: 2×2L only vs 1×2L+1×1L
+  //   = RM30. So instead: 1 L RM10, 2 L RM20; need 2.2:
+  //   3 × 1 L = RM30 (3 L), 1 × 2 L + 1 × 1 L = RM30 (3 L) → tie on price and
+  //   litres → fewest tins? Both 3 tins? 1×2+1×1 = 2 tins, 3 L. 3×1 = 3 tins.
+  // For a pure more-litres tie: 1 L RM10, 3 L RM20; need 2.2 L:
+  //   3 × 1 L = RM30 (3 L, 3 tins), 1 × 3 L = RM20 → price decides. Use
+  //   1 L RM10, 3 L RM30; need 2.2: 3×1 = RM30 vs 1×3 = RM30 → 2 combos,
+  //   3 tins/3 L vs 1 tin/3 L → fewest tins wins (1 × 3 L).
+  const pair = { ...product, tins: [{ litres: 1, price_rm: 10 }, { litres: 3, price_rm: 30 }] };
+  const r = bestTinCombination(pair, 2.2);
+  check("same price + same litres → fewest tins (1 × 3 L)", r.tins.length === 1 && r.tins[0].litres === 3, JSON.stringify(r.tins));
+  // More litres at same price and same tin count: 1 L RM10, 3 L RM20;
+  // need 2.2 L: 3 × 1 L = RM30 (3 L) vs ... only. Try 2 L RM30 vs 3 L RM30
+  // with need 2.2: 1×3 (RM30, 1 tin, 3 L) vs 1×2+1×1 (RM40) → price. Use
+  // sizes 2 L RM30 and 3 L RM30, need 2.2: both single-tin RM30; 3 L gives
+  // more leftover → 3 L wins.
+  const more = { ...product, tins: [{ litres: 2, price_rm: 30 }, { litres: 3, price_rm: 30 }] };
+  const r2 = bestTinCombination(more, 2.2);
+  check("same price + same tin count → more litres (3 L beats 2 L)", r2.tins.length === 1 && r2.tins[0].litres === 3, JSON.stringify(r2.tins));
+}
+
+{
+  // Two sizes with the same price per tin: RM50 for 1 L or 5 L.
+  // Need 5 L: 1×5 L (RM50) is cheaper than 5×1 L (RM250) — price decides,
+  // which also means fewer tins.
+  const two = { ...product, tins: [{ litres: 1, price_rm: 50 }, { litres: 5, price_rm: 50 }] };
+  const r = bestTinCombination(two, 5);
+  check("cheapest single purchase wins (1 × 5 L)", r.tins.length === 1 && r.tins[0].litres === 5, JSON.stringify(r.tins));
+}
+
+{
+  // Least-leftover was the old rule; price now outranks every tie-break.
+  // 1 L RM10, 5 L RM10, 18 L RM10; need 6 L: one 18 L tin (RM10) is
+  // cheapest even though 5+1 wastes less — price must win.
   const flat = { ...product, tins: [{ litres: 1, price_rm: 10 }, { litres: 5, price_rm: 10 }, { litres: 18, price_rm: 10 }] };
-  // Need 6 L: cheapest is one 18 L tin (10 sen vs 5+1 = 20). Leftover never
-  // outranks price. But at need 6 with 18 L available at price 10, buying 18
-  // is both cheaper AND 1 tin — checks price beats leftover.
   const r = bestTinCombination(flat, 6);
   check("price outranks leftover (18 L tin wins)", r.tins.length === 1 && r.tins[0].litres === 18, JSON.stringify(r.tins));
-  // Now remove the 18 L tin; need 6 L from {1,5} at RM10 each: 5+1 = 20,
-  // 6×1 = 60 → 5+1. Need 6 from {1,5} where price ties at leftover 0 either
-  // way: 5+1 only. For a leftover tie-break with equal price and equal
-  // leftover, fewer tins must win: need 4 L from {1,4} at RM10 each → 1×4 L.
+  // Fewest-tins tie-break with equal price and equal litres:
+  // 1 L RM10, 4 L RM10; need 4 L → 1 × 4 L beats 4 × 1 L.
   const pair = { ...product, tins: [{ litres: 1, price_rm: 10 }, { litres: 4, price_rm: 10 }] };
   const r2 = bestTinCombination(pair, 4);
   check("fewest-tins tie-break (1 × 4 L beats 4 × 1 L)", r2.tins.length === 1 && r2.tins[0].litres === 4, JSON.stringify(r2.tins));
@@ -225,6 +259,37 @@ function baseRoom(overrides) {
   );
   check("same product different colours stay separate", plan.lines.length === 2, `${plan.lines.length} lines`);
   check("separate lines keep their colours", plan.lines.some((l) => l.colourCode === "A") && plan.lines.some((l) => l.colourCode === "B"));
+}
+
+{
+  // Mixed coats in one bucket: litres must come from the summed coat-area,
+  // not the first room's coats, so room order cannot change the result.
+  const roomA = baseRoom({ coats: 2 });
+  const roomB = baseRoom({ coats: 3, length: 5, width: 4 }); // 43.7 m²
+  const litresFor = (rooms) => planProject(rooms, products, config).lines[0].litres;
+  const l1 = litresFor([roomA, roomB]);
+  const l2 = litresFor([roomB, roomA]);
+  check("mixed coats → same litres in either room order", approx(l1, l2), `${l1} vs ${l2}`);
+  const expected = ((32.9 * 2 + 43.7 * 3) / 10) * 1.1;
+  check("mixed coats → litres from summed coat-area", approx(l1, expected), `got ${l1}, expected ${expected}`);
+  const line = planProject([roomA, roomB], products, config).lines[0];
+  check("mixed coats shown as \"mixed\"", line.coats === "mixed", `got ${JSON.stringify(line.coats)}`);
+  check("mixed coats → area still summed for display", approx(line.area_m2, 32.9 + 43.7), `got ${line.area_m2}`);
+}
+
+{
+  // Ceiling fallback: with no ceiling-capable matt product, the ceiling
+  // goes to the room's own wall product instead of being dropped.
+  const noCeiling = products.filter((p) => p.id !== "ceiling-matt-a");
+  const room = baseRoom({ includeCeiling: true, condition: "painted" });
+  const plan = planProject([room], noCeiling, config);
+  check("no ceiling product → ceiling on the wall product, one line", plan.lines.length === 1, `${plan.lines.length} lines`);
+  check("no ceiling product → line covers wall + ceiling area", approx(plan.lines[0].area_m2, 32.9 + 12), `got ${plan.lines[0].area_m2}`);
+  check(
+    "no ceiling product → litres from wall + ceiling coat-area",
+    approx(plan.lines[0].litres, ((32.9 + 12) * 2 / 10) * 1.1),
+    `got ${plan.lines[0].litres}`,
+  );
 }
 
 {

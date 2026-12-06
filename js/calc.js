@@ -54,7 +54,8 @@ function gcd(a, b) {
 
 /**
  * Cheapest combination of tin sizes whose total litres ≥ requiredLitres.
- * Tie-break: least leftover litres, then fewest tins.
+ * Tie-break: fewest tins, then MORE total litres (the customer gets extra
+ * paint for the same price).
  *
  * `naivePriceRm` is the cheapest way to buy using ONE tin size only: for each
  * tin size, ceil(need / size) tins at that size's price, then the minimum
@@ -89,42 +90,48 @@ export function bestTinCombination(product, requiredLitres) {
   const needMl = Math.ceil(requiredLitres * 1000 - 1e-6);
   const n = Math.ceil(needMl / unit); // multiples of `unit` cover ≥ needMl
 
-  // dp over "remaining need" in units; each state keeps the lexicographic
-  // best (price in sen, leftover in units, tin count). Lexicographic order is
-  // translation-invariant under component-wise addition, so DP minimisation
-  // is exact for the tie-break chain price → leftover → count.
+  // dp over "remaining need" in units. Each state keeps the lexicographic
+  // best (price in sen, tin count, −leftover in units): price first, then
+  // fewest tins, then most leftover (= most total paint at the same price).
+  // All three components are additive under extending a combination with a
+  // common tin, so the lexicographic order is preserved and DP minimisation
+  // is exact for the full tie-break chain.
   const price = new Float64Array(n + 1);
-  const left = new Int32Array(n + 1);
-  const count = new Int32Array(n + 1);
-  const prev = new Int32Array(n + 1);
-  const choice = new Int32Array(n + 1);
   price.fill(Infinity);
   price[0] = 0;
+  const count = new Int32Array(n + 1);
+  const left = new Int32Array(n + 1);
+  const prev = new Int32Array(n + 1);
+  const choice = new Int32Array(n + 1);
 
   for (let r = 1; r <= n; r++) {
-    let bestI = 0;
+    let bestI = -1;
     let bestPrev = 0;
     let bestP = Infinity;
-    let bestL = 0;
     let bestC = 0;
+    let bestL = 0;
     for (let i = 0; i < sizes.length; i++) {
       const s = sizes[i];
       const pr = s <= r ? r - s : 0;
+      if (price[pr] === Infinity) continue;
       const p = price[pr] + tinSpecs[i].sen;
-      if (p > bestP) continue;
-      const l = left[pr] + (s > r ? s - r : 0);
       const c = count[pr] + 1;
-      if (p < bestP || l < bestL || (l === bestL && c < bestC)) {
+      const l = left[pr] + (s > r ? s - r : 0);
+      if (
+        bestI === -1 ||
+        p < bestP ||
+        (p === bestP && (c < bestC || (c === bestC && l > bestL)))
+      ) {
         bestP = p;
-        bestL = l;
         bestC = c;
+        bestL = l;
         bestI = i;
         bestPrev = pr;
       }
     }
     price[r] = bestP;
-    left[r] = bestL;
     count[r] = bestC;
+    left[r] = bestL;
     prev[r] = bestPrev;
     choice[r] = bestI;
   }
@@ -168,9 +175,15 @@ export function bestTinCombination(product, requiredLitres) {
  * - Walls use the room's selected product and coats.
  * - If includeCeiling, the ceiling area becomes a separate line on the first
  *   product whose "use" includes "ceiling" and whose finish is "matt",
- *   with the same coats as the walls.
+ *   with the same coats as the walls. If no such product exists, the ceiling
+ *   falls back to the room's own wall product instead of being dropped.
  * - Wall condition "new" or "stains" adds a primer line (finish "primer")
  *   for the wall area plus the ceiling area if included, at 1 coat.
+ *
+ * Rooms merged into one line may use different coats, so the bucket
+ * accumulates coat-area (area × coats) and litres = coatArea ÷ coverage ×
+ * (1 + wastage). The line's `coats` is the shared coat count, or the string
+ * "mixed" when the rooms differ.
  *
  * @param rooms validated room values (numbers, not input strings)
  * @returns {{lines: object[], totalRm: number, totalSavingRm: number}}
@@ -183,11 +196,13 @@ export function planProject(rooms, products, config) {
   const wastage = config.wastage_percent ?? 10;
 
   const buckets = new Map();
-  const addArea = (product, colourCode, area, coats) => {
+  const addCoatArea = (product, colourCode, area, coats) => {
     if (!(area > 0)) return;
     const key = `${product.id}|${colourCode ?? ""}`;
-    const bucket = buckets.get(key) || { product, colourCode, coats, area: 0 };
+    const bucket = buckets.get(key) || { product, colourCode, area: 0, coatArea: 0, coatsSet: new Set() };
     bucket.area += area;
+    bucket.coatArea += area * coats;
+    bucket.coatsSet.add(coats);
     buckets.set(key, bucket);
   };
 
@@ -197,17 +212,18 @@ export function planProject(rooms, products, config) {
     const wall = wallArea(room, config);
     const ceiling = room.includeCeiling ? ceilingArea(room) : 0;
 
-    addArea(product, room.colourCode ?? null, wall, room.coats);
+    addCoatArea(product, room.colourCode ?? null, wall, room.coats);
 
-    if (room.includeCeiling && ceilingProduct) {
+    if (room.includeCeiling) {
+      const ceilingPaint = ceilingProduct || product;
       // The room's colour only carries over when the ceiling uses the very
       // same product; otherwise we cannot assume it is stocked in that colour.
-      const colour = ceilingProduct.id === product.id ? (room.colourCode ?? null) : null;
-      addArea(ceilingProduct, colour, ceiling, room.coats);
+      const colour = ceilingPaint.id === product.id ? (room.colourCode ?? null) : null;
+      addCoatArea(ceilingPaint, colour, ceiling, room.coats);
     }
 
     if ((room.condition === "new" || room.condition === "stains") && primerProduct) {
-      addArea(primerProduct, null, wall + ceiling, 1);
+      addCoatArea(primerProduct, null, wall + ceiling, 1);
     }
   }
 
@@ -216,14 +232,14 @@ export function planProject(rooms, products, config) {
   let totalRm = 0;
   let totalSavingRm = 0;
   for (const b of buckets.values()) {
-    const litres = litresNeeded(b.area, b.coats, b.product.coverage_m2_per_litre_per_coat, wastage);
+    const litres = (b.coatArea / b.product.coverage_m2_per_litre_per_coat) * (1 + wastage / 100);
     const combo = bestTinCombination(b.product, litres) || empty;
     lines.push({
       productId: b.product.id,
       productName: b.product.name,
       finish: b.product.finish,
       colourCode: b.colourCode,
-      coats: b.coats,
+      coats: b.coatsSet.size === 1 ? [...b.coatsSet][0] : "mixed",
       area_m2: b.area,
       litres,
       tins: combo.tins,

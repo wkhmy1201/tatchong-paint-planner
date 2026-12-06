@@ -62,6 +62,7 @@ console.log("config.json");
 check("has shop_name and whatsapp_number strings", typeof config.shop_name === "string" && typeof config.whatsapp_number === "string");
 check("has numeric wastage_percent and default_coats", typeof config.wastage_percent === "number" && typeof config.default_coats === "number");
 check("has door_area_m2 and window_area_m2", typeof config.door_area_m2 === "number" && typeof config.window_area_m2 === "number");
+check("prices_are_sample is a boolean", typeof config.prices_are_sample === "boolean");
 
 if (failures > 0) {
   console.error(`\n${failures} check(s) failed.`);

@@ -1,6 +1,7 @@
 {
   "shop_name": "Tatchong Hardware",
   "whatsapp_number": "",
+  "prices_are_sample": true,
   "wastage_percent": 10,
   "default_coats": 2,
   "door_area_m2": 1.9,

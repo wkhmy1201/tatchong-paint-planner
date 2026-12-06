@@ -57,12 +57,15 @@ function validateNumberField(input, { min, max, integer }) {
   return { value, message: "" };
 }
 
+/**
+ * Validate a room. Errors are only shown on fields the user has blurred or
+ * edited; untouched empty fields simply keep the room out of the result.
+ */
 function validateRoom(room) {
-  const fields = room.el.querySelectorAll("[data-validate]");
   let valid = true;
   const values = {};
 
-  for (const input of fields) {
+  for (const input of room.el.querySelectorAll("[data-validate]")) {
     const kind = input.dataset.validate;
     let result;
     if (kind === "doors" || kind === "windows") {
@@ -72,8 +75,12 @@ function validateRoom(room) {
     } else {
       continue;
     }
-    setFieldError(input, result.message);
-    if (result.message) valid = false;
+    if (result.message) {
+      valid = false;
+      if (room.touched.has(input)) setFieldError(input, result.message);
+    } else {
+      setFieldError(input, "");
+    }
     values[kind] = result.value;
   }
 
@@ -118,8 +125,14 @@ function coloursForProduct(productId) {
   return state.colours.filter((c) => (c.products || []).includes(productId));
 }
 
+/** Unique id for one of a room's fields, used for label[for] wiring. */
+function fieldId(room, key) {
+  return `room-${room.seq}-${key}`;
+}
+
 function renderRoom(room) {
   const el = room.el;
+  const id = (key) => fieldId(room, key);
   const typeOptions = ROOM_TYPES.map(
     (t) => `<option value="${t.value}" ${t.value === room.type ? "selected" : ""}>${t.label}</option>`,
   ).join("");
@@ -144,83 +157,83 @@ function renderRoom(room) {
   el.className = "room-card";
   el.innerHTML = `
     <div class="room-head">
-      <h3 class="room-title">${room.title}</h3>
-      <button type="button" class="btn btn-small" data-action="remove">Remove</button>
+      <h3 class="room-title" id="${id("title")}">${room.title}</h3>
+      <button type="button" class="btn btn-small" data-action="remove" aria-labelledby="${id("title")}">Remove</button>
     </div>
 
     <div class="field">
-      <label>Room name (optional)</label>
-      <input type="text" data-field="name" placeholder="e.g. Master bedroom" />
+      <label for="${id("name")}">Room name (optional)</label>
+      <input type="text" id="${id("name")}" data-field="name" placeholder="e.g. Master bedroom" />
     </div>
 
     <div class="field">
-      <label>Room type</label>
-      <select data-field="type">${typeOptions}</select>
+      <label for="${id("type")}">Room type</label>
+      <select id="${id("type")}" data-field="type">${typeOptions}</select>
     </div>
 
     <div class="grid-3">
       <div class="field">
-        <label>Length (m)</label>
-        <input type="text" inputmode="decimal" data-field="length" data-validate="length" value="${room.length}" />
-        <p class="field-error" role="alert"></p>
+        <label for="${id("length")}">Length (m)</label>
+        <input type="text" inputmode="decimal" id="${id("length")}" data-field="length" data-validate="length" value="${room.length}" aria-describedby="${id("length")}-error" />
+        <p class="field-error" id="${id("length")}-error" aria-live="polite"></p>
       </div>
       <div class="field">
-        <label>Width (m)</label>
-        <input type="text" inputmode="decimal" data-field="width" data-validate="width" value="${room.width}" />
-        <p class="field-error" role="alert"></p>
+        <label for="${id("width")}">Width (m)</label>
+        <input type="text" inputmode="decimal" id="${id("width")}" data-field="width" data-validate="width" value="${room.width}" aria-describedby="${id("width")}-error" />
+        <p class="field-error" id="${id("width")}-error" aria-live="polite"></p>
       </div>
       <div class="field">
-        <label>Height (m)</label>
-        <input type="text" inputmode="decimal" data-field="height" data-validate="height" value="${room.height}" />
-        <p class="field-error" role="alert"></p>
+        <label for="${id("height")}">Height (m)</label>
+        <input type="text" inputmode="decimal" id="${id("height")}" data-field="height" data-validate="height" value="${room.height}" aria-describedby="${id("height")}-error" />
+        <p class="field-error" id="${id("height")}-error" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="field">
-        <label>Doors</label>
-        <input type="text" inputmode="numeric" data-field="doors" data-validate="doors" value="${room.doors}" />
-        <p class="field-error" role="alert"></p>
+        <label for="${id("doors")}">Doors</label>
+        <input type="text" inputmode="numeric" id="${id("doors")}" data-field="doors" data-validate="doors" value="${room.doors}" aria-describedby="${id("doors")}-error" />
+        <p class="field-error" id="${id("doors")}-error" aria-live="polite"></p>
       </div>
       <div class="field">
-        <label>Windows</label>
-        <input type="text" inputmode="numeric" data-field="windows" data-validate="windows" value="${room.windows}" />
-        <p class="field-error" role="alert"></p>
+        <label for="${id("windows")}">Windows</label>
+        <input type="text" inputmode="numeric" id="${id("windows")}" data-field="windows" data-validate="windows" value="${room.windows}" aria-describedby="${id("windows")}-error" />
+        <p class="field-error" id="${id("windows")}-error" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="field field-inline">
-      <label class="check-label">
-        <input type="checkbox" data-field="includeCeiling" ${room.includeCeiling ? "checked" : ""} />
-        Include ceiling
+      <label class="check-label" for="${id("includeCeiling")}">
+        <input type="checkbox" id="${id("includeCeiling")}" data-field="includeCeiling" ${room.includeCeiling ? "checked" : ""} />
+        <span>Include ceiling</span>
       </label>
     </div>
 
     <div class="field">
-      <label>Wall condition</label>
-      <select data-field="condition">${conditionOptions}</select>
+      <label for="${id("condition")}">Wall condition</label>
+      <select id="${id("condition")}" data-field="condition">${conditionOptions}</select>
     </div>
 
     <div class="field">
-      <label>Coats</label>
-      <select data-field="coats">
+      <label for="${id("coats")}">Coats</label>
+      <select id="${id("coats")}" data-field="coats">
         ${[1, 2, 3].map((n) => `<option value="${n}" ${n === room.coats ? "selected" : ""}>${n} coat${n > 1 ? "s" : ""}</option>`).join("")}
       </select>
     </div>
 
     <div class="field">
-      <label>Product</label>
-      <select data-field="product">${productOptions}</select>
+      <label for="${id("product")}">Product</label>
+      <select id="${id("product")}" data-field="product">${productOptions}</select>
     </div>
 
     <div class="field">
-      <label>Colour (optional)</label>
-      <select data-field="colour">${colourOptions()}</select>
+      <label for="${id("colour")}">Colour (optional)</label>
+      <select id="${id("colour")}" data-field="colour">${colourOptions()}</select>
       <span class="swatch" data-role="swatch" aria-hidden="true"></span>
     </div>
 
     <p class="room-area" data-role="area"></p>
-    <p class="room-warning" data-role="warning" role="alert" hidden></p>
+    <p class="room-warning" data-role="warning" hidden></p>
   `;
   wireRoomEvents(room);
   updateRoomDerived(room);
@@ -250,10 +263,15 @@ function wireRoomEvents(room) {
       productSelect.value = recommended;
       refreshColourOptions(room);
     }
+    updateRoomDerived(room);
+    recalculate();
   });
 
   for (const input of el.querySelectorAll("[data-validate]")) {
+    const markTouched = () => room.touched.add(input);
+    input.addEventListener("blur", markTouched);
     input.addEventListener("input", () => {
+      markTouched();
       updateRoomDerived(room);
       recalculate();
     });
@@ -322,7 +340,11 @@ function updateRoomDerived(room) {
   const wall = wallArea(validated, state.config);
   const ceiling = validated.includeCeiling ? ceilingArea(validated) : 0;
   areaEl.textContent = `Wall area: ${formatM2(wall)}` + (validated.includeCeiling ? ` · Ceiling: ${formatM2(ceiling)}` : "");
-  warningEl.hidden = !openingsExceedWallArea(validated, state.config);
+  const exceeds = openingsExceedWallArea(validated, state.config);
+  warningEl.hidden = !exceeds;
+  warningEl.textContent = exceeds
+    ? "The doors and windows take up more area than the walls — please check your measurements."
+    : "";
 }
 
 function addRoom() {
@@ -332,6 +354,7 @@ function addRoom() {
   const type = "living";
   const room = {
     el,
+    seq: roomSeq,
     title: `Room ${roomSeq}`,
     name: "",
     type,
@@ -345,6 +368,7 @@ function addRoom() {
     coats: state.config.default_coats || 2,
     productId: recommendedProductId(type),
     colourCode: "",
+    touched: new Set(),
     valid: false,
   };
   state.rooms.push(room);
@@ -373,17 +397,30 @@ function recalculate() {
   }
 
   const plan = planProject(validRooms, state.products, state.config);
+
+  // Rooms still missing values stay out of the plan; say so under the card.
+  const incomplete = state.rooms
+    .filter((room) => !room.valid)
+    .map((room) => room.title)
+    .join(", ");
+  const incompleteNote = incomplete
+    ? `<p class="incomplete-note">${incomplete} is incomplete and not included.</p>`
+    : "";
+
   resultSection.hidden = false;
-  resultBody.innerHTML = renderPlan(plan);
+  resultBody.innerHTML = renderPlan(plan) + incompleteNote;
 }
 
 function renderPlan(plan) {
   const rows = plan.lines
     .map((line) => {
       const primerTag = line.finish === "primer" ? `<span class="primer-tag">Primer</span>` : "";
-      const colour = line.colourCode
-        ? ` · <span class="mono">${line.colourCode}</span>`
+      const colourEntry = state.colours.find((c) => c.code === line.colourCode);
+      const colour = colourEntry
+        ? ` · <span class="colour-chip"><span class="swatch swatch-small" style="background-color:${colourEntry.hex}" aria-hidden="true"></span>` +
+          `<span class="mono">${line.colourCode}</span> ${colourEntry.name}</span>`
         : "";
+      const coatsLabel = line.coats === "mixed" ? "mixed coats" : `${line.coats} coat${line.coats > 1 ? "s" : ""}`;
       const saving =
         line.savingRm > 0
           ? `<p class="saving">You save ${formatRm(line.savingRm)} vs buying one tin size only</p>`
@@ -392,7 +429,7 @@ function renderPlan(plan) {
       <div class="result-row">
         <div class="result-row-head">
           <span class="result-product">${line.productName}</span>${primerTag}
-          <span class="result-sub">${formatM2(line.area_m2)} · ${line.coats} coat${line.coats > 1 ? "s" : ""} · needs ${formatLitres(line.litres)}${colour}</span>
+          <span class="result-sub">${formatM2(line.area_m2)} · ${coatsLabel} · needs ${formatLitres(line.litres)}${colour}</span>
         </div>
         <div class="result-row-body">
           <span>Buy: <strong>${formatTins(line.tins)}</strong></span>
@@ -404,7 +441,14 @@ function renderPlan(plan) {
     })
     .join("");
 
+  // Driven only by the config flag — never by product-name text checks.
+  const sampleNotice =
+    state.config && state.config.prices_are_sample === true
+      ? `<div class="sample-price-notice" role="note">Sample prices – not real Tatchong Hardware prices yet.</div>`
+      : "";
+
   return `
+    ${sampleNotice}
     ${rows}
     <div class="result-total">
       <span>Total</span>
@@ -425,6 +469,8 @@ async function init() {
     document.title = `${state.config.shop_name || "Tatchong Hardware"} — Paint Planner`;
   } catch (error) {
     console.error("Could not load shop data:", error);
+    const main = document.querySelector("main");
+    main.innerHTML = `<p class="load-error" role="alert">Could not load shop data. Please refresh.</p>`;
     return;
   }
 
