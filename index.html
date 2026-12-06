@@ -16,29 +16,25 @@
   <main>
     <section class="intro">
       <p>
-        Plan your repaint room by room, get the exact number of tins to buy at the
-        lowest total price, and see how a colour looks on your own wall before
-        you pay. Everything is worked out right here in your browser.
+        Enter your rooms to get the paint quantity, the tins to buy at the
+        lowest total price, and the total cost. Everything is worked out right
+        here in your browser.
       </p>
     </section>
 
-    <nav class="cards" aria-label="Features">
-      <a class="card" href="#rooms" id="card-rooms">
-        <h2>Room calculator</h2>
-        <p>Enter your room sizes and get the paint quantity, tins, and cost.</p>
-        <span class="status">Coming soon</span>
-      </a>
-      <a class="card" href="#preview" id="card-preview">
-        <h2>Wall colour preview</h2>
-        <p>Take a photo of your wall and try colours on it.</p>
-        <span class="status">Coming soon</span>
-      </a>
-      <a class="card" href="#quote" id="card-quote">
-        <h2>Quote via WhatsApp</h2>
-        <p>Send the full shopping list to the shop in one tap.</p>
-        <span class="status">Coming soon</span>
-      </a>
-    </nav>
+    <section aria-labelledby="rooms-heading" id="rooms">
+      <div class="section-head">
+        <h2 id="rooms-heading">Your rooms</h2>
+        <button type="button" class="btn btn-primary" id="add-room">+ Add room</button>
+      </div>
+      <p id="rooms-empty" class="empty-note">No rooms yet — tap “Add room” to start.</p>
+      <div id="room-list"></div>
+    </section>
+
+    <section aria-labelledby="result-heading" id="result" hidden>
+      <h2 id="result-heading">Your paint plan</h2>
+      <div id="result-body"></div>
+    </section>
   </main>
 
   <footer class="site-footer">

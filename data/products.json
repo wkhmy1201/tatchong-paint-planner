@@ -3,7 +3,7 @@
     "id": "interior-matt-a",
     "name": "Interior Matt (SAMPLE)",
     "finish": "matt",
-    "use": ["living", "bedroom", "ceiling"],
+    "use": ["living", "bedroom"],
     "coverage_m2_per_litre_per_coat": 10,
     "tins": [
       { "litres": 1, "price_rm": 45 },
