@@ -85,44 +85,27 @@ console.log("bestTinCombination");
 }
 
 {
-  // Tie-break: same price, fewest tins, then MORE total litres.
-  // Sample matt product (1 L RM45, 5 L RM180, 18 L RM550), need 8.2 L:
-  // 2 × 5 L = RM360 (10 L) vs 1 × 5 L + 4 × 1 L = RM360 (9 L) — same price,
-  // 2 tins beats 5 tins.
+  // Tie-break: least leftover. Sample matt product, need 8.2 L:
+  // 1 × 5 L + 4 × 1 L = RM360 (9 L, 0.8 L left) vs 2 × 5 L = RM360 (10 L,
+  // 1.8 L left) — same price, so the smaller leftover wins even though it
+  // uses more tins.
   const matt = {
     ...product,
     tins: [{ litres: 1, price_rm: 45 }, { litres: 5, price_rm: 180 }, { litres: 18, price_rm: 550 }],
   };
   const r = bestTinCombination(matt, 8.2);
   const bySize = Object.fromEntries(r.tins.map((t) => [t.litres, t.count]));
-  check("8.2 L → 2 × 5 L, not 5 L + 4 × 1 L", bySize[5] === 2 && bySize[1] === undefined, JSON.stringify(r.tins));
+  check("8.2 L → 1 × 5 L + 4 × 1 L (least leftover at equal price)", bySize[5] === 1 && bySize[1] === 4, JSON.stringify(r.tins));
   check("8.2 L → price 360.00", approx(r.totalPriceRm, 360), `got ${r.totalPriceRm}`);
 }
 
 {
-  // Same-price tie prefers more total litres when the tin count also ties.
-  // 1 L RM10 and 2 L RM20 (same price-per-capacity, 1 tin each covers 3 L):
-  // need 2.2 L → 3 × 1 L (RM30) vs 2 × 2 L (RM40)? No — cheapest is 3×1.
-  // Use equal price per combination: 1 L RM20, 2 L RM10; need 2.2 L:
-  //   2 × 2 L = RM20 (4 L), 1 × 1 L + ... combos at RM20: 2×2L only vs 1×2L+1×1L
-  //   = RM30. So instead: 1 L RM10, 2 L RM20; need 2.2:
-  //   3 × 1 L = RM30 (3 L), 1 × 2 L + 1 × 1 L = RM30 (3 L) → tie on price and
-  //   litres → fewest tins? Both 3 tins? 1×2+1×1 = 2 tins, 3 L. 3×1 = 3 tins.
-  // For a pure more-litres tie: 1 L RM10, 3 L RM20; need 2.2 L:
-  //   3 × 1 L = RM30 (3 L, 3 tins), 1 × 3 L = RM20 → price decides. Use
-  //   1 L RM10, 3 L RM30; need 2.2: 3×1 = RM30 vs 1×3 = RM30 → 2 combos,
-  //   3 tins/3 L vs 1 tin/3 L → fewest tins wins (1 × 3 L).
+  // Tie-break after leftover: fewest tins. 1 L RM10 and 3 L RM30, need 2.2 L:
+  // 3 × 1 L = RM30 (0.8 L left, 3 tins) vs 1 × 3 L = RM30 (0.8 L left,
+  // 1 tin) — equal price and equal leftover, so the single tin wins.
   const pair = { ...product, tins: [{ litres: 1, price_rm: 10 }, { litres: 3, price_rm: 30 }] };
   const r = bestTinCombination(pair, 2.2);
-  check("same price + same litres → fewest tins (1 × 3 L)", r.tins.length === 1 && r.tins[0].litres === 3, JSON.stringify(r.tins));
-  // More litres at same price and same tin count: 1 L RM10, 3 L RM20;
-  // need 2.2 L: 3 × 1 L = RM30 (3 L) vs ... only. Try 2 L RM30 vs 3 L RM30
-  // with need 2.2: 1×3 (RM30, 1 tin, 3 L) vs 1×2+1×1 (RM40) → price. Use
-  // sizes 2 L RM30 and 3 L RM30, need 2.2: both single-tin RM30; 3 L gives
-  // more leftover → 3 L wins.
-  const more = { ...product, tins: [{ litres: 2, price_rm: 30 }, { litres: 3, price_rm: 30 }] };
-  const r2 = bestTinCombination(more, 2.2);
-  check("same price + same tin count → more litres (3 L beats 2 L)", r2.tins.length === 1 && r2.tins[0].litres === 3, JSON.stringify(r2.tins));
+  check("equal price + equal leftover → fewest tins (1 × 3 L)", r.tins.length === 1 && r.tins[0].litres === 3, JSON.stringify(r.tins));
 }
 
 {
@@ -135,9 +118,8 @@ console.log("bestTinCombination");
 }
 
 {
-  // Least-leftover was the old rule; price now outranks every tie-break.
-  // 1 L RM10, 5 L RM10, 18 L RM10; need 6 L: one 18 L tin (RM10) is
-  // cheapest even though 5+1 wastes less — price must win.
+  // Price outranks every tie-break: 1 L RM10, 5 L RM10, 18 L RM10; need 6 L:
+  // one 18 L tin (RM10) is cheapest even though 5+1 wastes less.
   const flat = { ...product, tins: [{ litres: 1, price_rm: 10 }, { litres: 5, price_rm: 10 }, { litres: 18, price_rm: 10 }] };
   const r = bestTinCombination(flat, 6);
   check("price outranks leftover (18 L tin wins)", r.tins.length === 1 && r.tins[0].litres === 18, JSON.stringify(r.tins));

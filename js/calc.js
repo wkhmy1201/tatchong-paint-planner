@@ -54,8 +54,7 @@ function gcd(a, b) {
 
 /**
  * Cheapest combination of tin sizes whose total litres ≥ requiredLitres.
- * Tie-break: fewest tins, then MORE total litres (the customer gets extra
- * paint for the same price).
+ * Tie-break: least leftover litres, then fewest tins.
  *
  * `naivePriceRm` is the cheapest way to buy using ONE tin size only: for each
  * tin size, ceil(need / size) tins at that size's price, then the minimum
@@ -91,16 +90,15 @@ export function bestTinCombination(product, requiredLitres) {
   const n = Math.ceil(needMl / unit); // multiples of `unit` cover ≥ needMl
 
   // dp over "remaining need" in units. Each state keeps the lexicographic
-  // best (price in sen, tin count, −leftover in units): price first, then
-  // fewest tins, then most leftover (= most total paint at the same price).
-  // All three components are additive under extending a combination with a
-  // common tin, so the lexicographic order is preserved and DP minimisation
-  // is exact for the full tie-break chain.
+  // best (price in sen, leftover in units, tin count). Leftover and count are
+  // additive under extending a combination with a common tin; the first entry
+  // (price) dominates, so DP minimisation is exact for the tie-break chain
+  // price → leftover → count.
   const price = new Float64Array(n + 1);
   price.fill(Infinity);
   price[0] = 0;
-  const count = new Int32Array(n + 1);
   const left = new Int32Array(n + 1);
+  const count = new Int32Array(n + 1);
   const prev = new Int32Array(n + 1);
   const choice = new Int32Array(n + 1);
 
@@ -108,30 +106,31 @@ export function bestTinCombination(product, requiredLitres) {
     let bestI = -1;
     let bestPrev = 0;
     let bestP = Infinity;
-    let bestC = 0;
     let bestL = 0;
+    let bestC = 0;
     for (let i = 0; i < sizes.length; i++) {
       const s = sizes[i];
       const pr = s <= r ? r - s : 0;
       if (price[pr] === Infinity) continue;
       const p = price[pr] + tinSpecs[i].sen;
-      const c = count[pr] + 1;
+      if (p > bestP) continue;
       const l = left[pr] + (s > r ? s - r : 0);
+      const c = count[pr] + 1;
       if (
         bestI === -1 ||
         p < bestP ||
-        (p === bestP && (c < bestC || (c === bestC && l > bestL)))
+        (p === bestP && (l < bestL || (l === bestL && c < bestC)))
       ) {
         bestP = p;
-        bestC = c;
         bestL = l;
+        bestC = c;
         bestI = i;
         bestPrev = pr;
       }
     }
     price[r] = bestP;
-    count[r] = bestC;
     left[r] = bestL;
+    count[r] = bestC;
     prev[r] = bestPrev;
     choice[r] = bestI;
   }
