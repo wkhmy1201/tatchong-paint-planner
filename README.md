@@ -26,6 +26,18 @@ Wall photos are processed **only in the browser** (canvas). Photos are never upl
 
 All product names, prices, and colour availability in `/data/*.json` are **SAMPLE placeholders** — the shop owner replaces them with real label data. The WhatsApp number comes from `data/config.json` and is never hard-coded in the JS.
 
+### Data sources
+
+Colour names, codes and approximate hex values in `data/colours.json` come from the public **Dulux Malaysia** and **Jotun Malaysia** colour pages. On-screen colours are approximate — screens and phone cameras render colour differently. Customers should confirm their final choice with a physical colour card in store.
+
+To refresh the colour list from the reference dataset:
+
+```sh
+node scripts/import-colours.js <path-to-malaysia-colors.public.json>
+```
+
+The source file stays outside this repo.
+
 ## Tests
 
 ```sh

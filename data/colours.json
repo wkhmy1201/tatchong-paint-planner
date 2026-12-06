@@ -1,86 +1,10481 @@
 [
   {
-    "code": "1024",
-    "name": "Timeless",
-    "brand": "Jotun",
-    "hex": "#F0EDE4",
-    "products": ["interior-matt-a", "ceiling-matt-a"]
-  },
-  {
-    "code": "20176",
-    "name": "Classic White",
-    "brand": "Jotun",
-    "hex": "#F5F3EE",
-    "products": ["interior-matt-a", "interior-sheen-a", "ceiling-matt-a"]
-  },
-  {
-    "code": "10359",
-    "name": "Nordic Grey",
-    "brand": "Jotun",
-    "hex": "#CFCBC1",
-    "products": ["interior-matt-a"]
-  },
-  {
-    "code": "8272",
-    "name": "Gentle Beige",
-    "brand": "Jotun",
-    "hex": "#CCC8B8",
-    "products": ["interior-matt-a"]
-  },
-  {
-    "code": "1819",
-    "name": "Shore",
-    "brand": "Jotun",
-    "hex": "#ECE1C7",
-    "products": ["interior-matt-a", "interior-sheen-a"]
-  },
-  {
-    "code": "9918",
-    "name": "City Vision",
     "brand": "Dulux",
-    "hex": "#F3EDE0",
-    "products": ["interior-matt-a", "ceiling-matt-a"]
+    "name": "Hot Hibiscus",
+    "code": "00YR 18/531",
+    "family": "red",
+    "hex": "#C23F4B"
   },
   {
-    "code": "30BB 72/003",
+    "brand": "Dulux",
+    "name": "Brown Study",
+    "code": "00YY 12/173",
+    "family": "orange",
+    "hex": "#70563E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Creme Brulee",
+    "code": "00YY 26/220",
+    "family": "orange",
+    "hex": "#A38061"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Country Curry",
+    "code": "00YY 49/387",
+    "family": "orange",
+    "hex": "#E6A96F"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Indian Painting",
+    "code": "00YY 50/091",
+    "family": "orange",
+    "hex": "#C5B5A7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Renoir Bisque",
+    "code": "00YY 65/060",
+    "family": "orange",
+    "hex": "#D9CEC4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Enlightened Peach",
+    "code": "00YY 83/046",
+    "family": "orange",
+    "hex": "#EFE5DC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "White Wallwash",
+    "code": "01YY 86/034",
+    "family": "orange",
+    "hex": "#F2ECE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ski Adventure",
+    "code": "02BB 81/030",
+    "family": "blue",
+    "hex": "#E1E7EA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Crimson Sunbird",
+    "code": "02YR 09/373",
+    "family": "red",
+    "hex": "#862A2E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Cable",
+    "code": "03BB 17/015",
+    "family": "blue",
+    "hex": "#676A6B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Blue Moment",
+    "code": "04BB 34/244",
+    "family": "blue",
+    "hex": "#67A0C1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Groovy Grey",
+    "code": "04BB 75/027",
+    "family": "blue",
+    "hex": "#DAE0E2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Elegant Cotton",
+    "code": "04GY 87/028",
+    "family": "green",
+    "hex": "#EEEFE8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Aubergine Swing",
+    "code": "04RR 14/085",
+    "family": "violet",
+    "hex": "#705F68"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sheer Sensation",
+    "code": "04YR 82/010",
+    "family": "red",
+    "hex": "#EAE8E5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Intense Maroon",
+    "code": "05YR 08/272",
+    "family": "red",
+    "hex": "#722F2E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gas Flame",
+    "code": "05YY 52/658",
+    "family": "orange",
+    "hex": "#FEA93A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Green",
+    "code": "07GG 08/244",
+    "family": "green",
+    "hex": "#19563E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Blackforest Gateau",
+    "code": "07RB 07/079",
+    "family": "violet",
+    "hex": "#3C3A48"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rapture",
+    "code": "07YR 10/489",
+    "family": "red",
+    "hex": "#99282C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Marvelous Coral",
+    "code": "07YR 21/415",
+    "family": "red",
+    "hex": "#BE5B59"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Clouds",
+    "code": "08GG 72/006",
+    "family": "violet",
+    "hex": "#D9DAD8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cabin Green",
+    "code": "08GY 26/190",
+    "family": "green",
+    "hex": "#838A65"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Spacious Feeling",
+    "code": "08YR 70/012",
+    "family": "red",
+    "hex": "#DBD7D5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ivory Flash",
+    "code": "08YY 72/077",
+    "family": "orange",
+    "hex": "#E6D9CC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Skylight Darkness",
+    "code": "09BB 07/008",
+    "family": "blue",
+    "hex": "#3C3E3E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Midnight Glow",
+    "code": "09RB 12/102",
+    "family": "violet",
+    "hex": "#585568"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Purple Clay",
+    "code": "09RR 21/078",
+    "family": "violet",
+    "hex": "#84747C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Caramel Cookie",
+    "code": "09YY 59/325",
+    "family": "orange",
+    "hex": "#EEBF8B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Arctic Night",
+    "code": "10BB 07/150",
+    "family": "blue",
+    "hex": "#25485C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Blue Bolt",
+    "code": "10BB 09/250",
+    "family": "blue",
+    "hex": "#005476"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mouse Morning",
+    "code": "10BB 39/100",
+    "family": "blue",
+    "hex": "#95A7B4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Faded Denim",
+    "code": "10BB 55/065",
+    "family": "blue",
+    "hex": "#B8C4CC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Horizons",
+    "code": "10BB 73/039",
+    "family": "blue",
+    "hex": "#D7DDE1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Atmosphere",
+    "code": "10BB 83/006",
+    "family": "blue",
+    "hex": "#E8EAE9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Drifting Snow",
+    "code": "10BB 83/014",
+    "family": "blue",
+    "hex": "#E8EAE9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Vista Marine",
+    "code": "10BG 39/244",
+    "family": "blue",
+    "hex": "#63B3B9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Bonar Blue",
+    "code": "10BG 54/199",
+    "family": "blue",
+    "hex": "#90CCD0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lake Blue",
+    "code": "10BG 63/143",
+    "family": "blue",
+    "hex": "#ACD6D8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Summer Showers",
+    "code": "10BG 72/092",
+    "family": "blue",
+    "hex": "#C6E1E1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Diamond Blue",
+    "code": "10BG 83/061",
+    "family": "blue",
+    "hex": "#DCEDEC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pepper Tree",
+    "code": "10GG 38/038",
+    "family": "green",
+    "hex": "#9DA5A0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Trinidad",
+    "code": "10GG 39/152",
+    "family": "blue",
+    "hex": "#8CAC9B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chelsea Fog",
+    "code": "10GG 72/022",
+    "family": "green",
+    "hex": "#D5DAD5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Snowbank",
+    "code": "10GG 83/018",
+    "family": "green",
+    "hex": "#E6EAE4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Guild Green",
+    "code": "10GY 20/179",
+    "family": "green",
+    "hex": "#777B5B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Precious Jasper",
+    "code": "10GY 40/296",
+    "family": "green",
+    "hex": "#A3AC74"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Springwater",
+    "code": "10GY 83/100",
+    "family": "green",
+    "hex": "#E7E7D1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Meadow Mist",
+    "code": "10GY 83/150",
+    "family": "green",
+    "hex": "#E6EACB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pinot Noir",
+    "code": "10RB 17/122",
+    "family": "violet",
+    "hex": "#6F6C81"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Vogue Violet",
+    "code": "10RB 65/042",
+    "family": "violet",
+    "hex": "#D1D1D6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mystic Purple",
+    "code": "10RB 74/038",
+    "family": "violet",
+    "hex": "#DFDDE2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Renaissance Tapestry",
+    "code": "10RR 08/100",
+    "family": "violet",
+    "hex": "#54414C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Wings of a Dove",
+    "code": "10RR 73/016",
+    "family": "violet",
+    "hex": "#DFDBDA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pictured Rocks",
+    "code": "10YR 28/072",
+    "family": "red",
+    "hex": "#9B8987"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Coral Beach",
+    "code": "10YR 38/318",
+    "family": "red",
+    "hex": "#DE8E89"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pelican Bluff",
+    "code": "10YR 55/037",
+    "family": "red",
+    "hex": "#C9BFBD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Copperleaf",
+    "code": "10YY 30/560",
+    "family": "orange",
+    "hex": "#C88626"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Winter Squash",
+    "code": "10YY 40/608",
+    "family": "orange",
+    "hex": "#E39931"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Naturally Calm",
+    "code": "10YY 44/215",
+    "family": "orange",
+    "hex": "#C9A887"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dapper Tan",
+    "code": "10YY 55/163",
+    "family": "orange",
+    "hex": "#D7BEA3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ivory Beige",
+    "code": "10YY 68/110",
+    "family": "orange",
+    "hex": "#E3D1BF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Autumnal Equinox",
+    "code": "10YY 73/042",
+    "family": "orange",
+    "hex": "#E3DCD4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pea Wall",
+    "code": "11GG 26/195",
+    "family": "blue",
+    "hex": "#64907A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gorgeous Olive",
+    "code": "11GY 12/072",
+    "family": "green",
+    "hex": "#575A4C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dewdrop Grey",
+    "code": "11GY 85/016",
+    "family": "green",
+    "hex": "#ECEDE7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Clay Touch",
+    "code": "11RR 29/068",
+    "family": "violet",
+    "hex": "#9A8B92"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Clever Clay",
+    "code": "11YY 68/269",
+    "family": "orange",
+    "hex": "#F6CEA2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Caramel Hint",
+    "code": "11YY 78/136",
+    "family": "orange",
+    "hex": "#F6E0C9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Exciting Summer",
+    "code": "12BG 79/065",
+    "family": "blue",
+    "hex": "#D6E8E8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Forest",
+    "code": "12GY 10/087",
+    "family": "green",
+    "hex": "#4F5342"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sheer Stone",
+    "code": "12GY 39/101",
+    "family": "green",
+    "hex": "#A3A793"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tropical Mango",
+    "code": "12YY 61/523",
+    "family": "orange",
+    "hex": "#FDBA61"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Babbitt Brown",
+    "code": "13YR 07/157",
+    "family": "red",
+    "hex": "#5A3732"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Peach Whitening",
+    "code": "13YR 80/033",
+    "family": "red",
+    "hex": "#EDE4E2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lush Morning",
+    "code": "14YY 83/075",
+    "family": "orange",
+    "hex": "#F4E8DA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Marshmallow Touch",
+    "code": "14YY 88/041",
+    "family": "orange",
+    "hex": "#F5EEE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Icelandic Waters",
+    "code": "15BB 19/227",
+    "family": "blue",
+    "hex": "#457697"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Flush",
+    "code": "15GG 53/086",
+    "family": "blue",
+    "hex": "#AFC3B9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dark Storm",
+    "code": "16BB 25/001",
+    "family": "violet",
+    "hex": "#858585"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Energetic Watertide",
+    "code": "16BB 27/091",
+    "family": "blue",
+    "hex": "#7E8D99"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Intense Caribbean",
+    "code": "16BG 13/282",
+    "family": "blue",
+    "hex": "#006872"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Marine Miracle",
+    "code": "16BG 27/325",
+    "family": "blue",
+    "hex": "#0098A4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Public Park",
+    "code": "16GY 66/078",
+    "family": "green",
+    "hex": "#D0D4C3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Frosty Mist",
+    "code": "17BB 79/028",
+    "family": "blue",
+    "hex": "#E0E4E8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Fantasy",
+    "code": "17GY 27/098",
+    "family": "green",
+    "hex": "#858A77"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tranquil Orchard",
+    "code": "18GY 38/328",
+    "family": "green",
+    "hex": "#95A969"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Japanese Sensation",
+    "code": "18YR 83/042",
+    "family": "red",
+    "hex": "#F3E7E4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Northern Sunrise",
+    "code": "19YY 71/323",
+    "family": "orange",
+    "hex": "#FDD29B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Newspaper Ink",
+    "code": "20BB 08/051",
+    "family": "blue",
+    "hex": "#3D454D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Kaki Daylight",
+    "code": "20GY 46/067",
+    "family": "green",
+    "hex": "#AFB3A5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Turkish Brown",
+    "code": "20YY 09/175",
+    "family": "yellow",
+    "hex": "#634F35"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Storm Bird",
+    "code": "20YY 11/017",
+    "family": "yellow",
+    "hex": "#53504D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Westchester Gold",
+    "code": "20YY 15/245",
+    "family": "yellow",
+    "hex": "#7D623B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Hale Village",
+    "code": "20YY 22/129",
+    "family": "yellow",
+    "hex": "#8B7A66"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sable Sands",
+    "code": "20YY 38/225",
+    "family": "yellow",
+    "hex": "#BD9F7B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rich Brocade",
+    "code": "20YY 40/608",
+    "family": "yellow",
+    "hex": "#DD9C2C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Whale Wall",
+    "code": "21BB 12/077",
+    "family": "blue",
+    "hex": "#4E5B66"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Custard Bakery",
+    "code": "21YR 67/074",
+    "family": "red",
+    "hex": "#E3CFCB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Beauty Behaviour",
+    "code": "21YR 73/125",
+    "family": "red",
+    "hex": "#F6D6CF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Bay Coral",
+    "code": "22YR 50/316",
+    "family": "red",
+    "hex": "#EEA197"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Twisted Twig",
+    "code": "22YY 32/156",
+    "family": "yellow",
+    "hex": "#A79278"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Saffron Dilution",
+    "code": "22YY 80/211",
+    "family": "orange",
+    "hex": "#FEE1BC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Golden Sun",
+    "code": "25YY 49/757",
+    "family": "yellow",
+    "hex": "#F8AF1C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "French Cream",
+    "code": "25YY 83/103",
+    "family": "orange",
+    "hex": "#F5E6D1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Morning Dewdrops",
+    "code": "26RR 73/037",
+    "family": "violet",
+    "hex": "#E3DBDC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Water Sensation",
+    "code": "28GG 82/048",
+    "family": "blue",
+    "hex": "#DEEBE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tailwind",
+    "code": "29BB 75/065",
+    "family": "blue",
+    "hex": "#D8E0E9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Slate Dream",
+    "code": "29GY 10/029",
+    "family": "green",
+    "hex": "#4C4E48"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Black Mica",
+    "code": "30BB 05/022",
+    "family": "blue",
+    "hex": "#343639"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mediterranean Blue",
+    "code": "30BB 08/188",
+    "family": "blue",
+    "hex": "#274C68"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Noble Grey",
+    "code": "30BB 10/019",
+    "family": "blue",
+    "hex": "#4D4F52"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Deckchair Stripe",
+    "code": "30BB 11/244",
+    "family": "blue",
+    "hex": "#1D567C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Evening Shadow",
+    "code": "30BB 21/056",
+    "family": "blue",
+    "hex": "#737B84"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dream Spiral",
+    "code": "30BB 27/236",
+    "family": "blue",
+    "hex": "#6790B3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chiseled Grey",
+    "code": "30BB 31/043",
+    "family": "blue",
+    "hex": "#90969C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Surreal Blue",
+    "code": "30BB 45/015",
+    "family": "blue",
+    "hex": "#AFB1B3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Virtuoso",
+    "code": "30BB 47/179",
+    "family": "blue",
+    "hex": "#9BB6D1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silver Trophy",
+    "code": "30BB 53/012",
+    "family": "blue",
+    "hex": "#BDBFC0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Blue Silk",
+    "code": "30BB 63/097",
+    "family": "blue",
+    "hex": "#C2D0DF"
+  },
+  {
+    "brand": "Dulux",
     "name": "Touch of Grey",
-    "brand": "Dulux",
-    "hex": "#DADAD9",
-    "products": ["interior-matt-a"]
+    "code": "30BB 72/003",
+    "family": "blue",
+    "hex": "#DADAD9"
   },
   {
-    "code": "50RR 83/006",
+    "brand": "Dulux",
+    "name": "Silk Moon",
+    "code": "30BB 83/001",
+    "family": "violet",
+    "hex": "#E8E8E4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pearl Drop",
+    "code": "30BB 83/018",
+    "family": "violet",
+    "hex": "#E8EAEB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Limoges Blue",
+    "code": "30BG 56/045",
+    "family": "blue",
+    "hex": "#B7C3C5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Swiss White",
+    "code": "30BG 72/017",
+    "family": "blue",
+    "hex": "#D6DAD7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Soft Fauna",
+    "code": "30GG 16/137",
+    "family": "blue",
+    "hex": "#517367"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Frost Grey",
+    "code": "30GG 52/011",
+    "family": "blue",
+    "hex": "#B8BBB9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silver Quill",
+    "code": "30GG 61/010",
+    "family": "blue",
+    "hex": "#C9CBC9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Soft Green",
+    "code": "30GG 83/025",
+    "family": "blue",
+    "hex": "#E5EAE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Market Green",
+    "code": "30GY 21/429",
+    "family": "green",
+    "hex": "#648637"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Caledon Hills",
+    "code": "30GY 51/294",
+    "family": "green",
+    "hex": "#AAC089"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Miami Grass",
+    "code": "30GY 61/245",
+    "family": "green",
+    "hex": "#BFD1A3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Venetian Glass",
+    "code": "30GY 72/196",
+    "family": "green",
+    "hex": "#D2E0BB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Morning Hush",
+    "code": "30GY 83/043",
+    "family": "green",
+    "hex": "#E7EAE0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Green Satin",
+    "code": "30GY 83/107",
+    "family": "green",
+    "hex": "#E5EBD5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "White on White",
+    "code": "30GY 88/014",
+    "family": "green",
+    "hex": "#EEEFEA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Black Tulip",
+    "code": "30RB 07/107",
+    "family": "violet",
+    "hex": "#484253"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rendezvous",
+    "code": "30RB 26/067",
+    "family": "violet",
+    "hex": "#8A8692"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Magical Twilight",
+    "code": "30RB 33/103",
+    "family": "violet",
+    "hex": "#9A95A6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Velvet Glove",
+    "code": "30RB 36/055",
+    "family": "violet",
+    "hex": "#A09DA7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Little Lilac",
+    "code": "30RB 49/042",
+    "family": "violet",
+    "hex": "#B8B5BC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silver Night",
+    "code": "30RB 50/072",
+    "family": "violet",
+    "hex": "#BEB9C5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Soft Wine",
+    "code": "30RR 49/067",
+    "family": "violet",
+    "hex": "#C3B3B8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gentle Spirit",
+    "code": "30RR 83/020",
+    "family": "red",
+    "hex": "#EBE5E5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Coach Lamp Copper",
+    "code": "30YR 11/219",
+    "family": "red",
+    "hex": "#79493F"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rosemont Hall",
+    "code": "30YR 16/162",
+    "family": "red",
+    "hex": "#88625A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cafe Mystique",
+    "code": "30YR 31/154",
+    "family": "red",
+    "hex": "#B18B83"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Wood Carving",
+    "code": "30YR 49/097",
+    "family": "red",
+    "hex": "#CBB3AD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Easy Feeling",
+    "code": "30YR 74/045",
+    "family": "red",
+    "hex": "#E6DAD6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Burnt Bark",
+    "code": "30YY 08/082",
+    "family": "yellow",
+    "hex": "#52483B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Indian Saffron",
+    "code": "30YY 41/700",
+    "family": "yellow",
+    "hex": "#DBA000"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Olive Walls",
+    "code": "30YY 53/124",
+    "family": "yellow",
+    "hex": "#CCBDA6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ivory Sampler",
+    "code": "30YY 58/178",
+    "family": "yellow",
+    "hex": "#D9C3A4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Oyster White",
+    "code": "30YY 64/149",
+    "family": "yellow",
+    "hex": "#DFCCB1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pelican",
+    "code": "30YY 72/018",
+    "family": "yellow",
+    "hex": "#DEDCD7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Condor Blues",
+    "code": "31BB 15/212",
+    "family": "blue",
+    "hex": "#446A8B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Neutral Blush",
+    "code": "31YR 84/056",
+    "family": "red",
+    "hex": "#F7E7E3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dazzling Dunes",
+    "code": "33YY 69/519",
+    "family": "yellow",
+    "hex": "#FFCF6E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Denim Fantasy",
+    "code": "34BG 75/107",
+    "family": "blue",
+    "hex": "#C5E4E9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Flame Grilled",
+    "code": "34YR 23/583",
+    "family": "orange",
+    "hex": "#D35338"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Elegant Easter",
+    "code": "34YY 55/802",
+    "family": "yellow",
+    "hex": "#F5B700"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sublime Solar",
+    "code": "34YY 61/672",
+    "family": "yellow",
+    "hex": "#F9C13B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Glow Delight",
+    "code": "34YY 71/404",
+    "family": "yellow",
+    "hex": "#FBD388"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mustard Sky",
+    "code": "35YY 76/110",
+    "family": "yellow",
+    "hex": "#ECDFCA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Plush Pewter",
+    "code": "36RR 14/002",
+    "family": "violet",
+    "hex": "#616160"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mustard Oil",
+    "code": "37YY 39/443",
+    "family": "yellow",
+    "hex": "#C39E4B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pacific Purple",
+    "code": "38RB 15/086",
+    "family": "violet",
+    "hex": "#675F6D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Burnt Furnace",
+    "code": "38YR 17/442",
+    "family": "orange",
+    "hex": "#AE5138"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lake of Grey",
+    "code": "39GY 75/033",
+    "family": "green",
+    "hex": "#DCDFD8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Feather",
+    "code": "39YY 53/067",
+    "family": "yellow",
+    "hex": "#C4BDB0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Summer Sentiment",
+    "code": "39YY 78/329",
+    "family": "yellow",
+    "hex": "#FEDFA1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ivory Fantasy",
+    "code": "39YY 84/095",
+    "family": "yellow",
+    "hex": "#F4E9D6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Egret",
+    "code": "39YY 85/046",
+    "family": "yellow",
+    "hex": "#EDE8DD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Space Sensation",
+    "code": "39YY 86/135",
+    "family": "yellow",
+    "hex": "#FAEBD1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sea Crystals",
+    "code": "40BB 83/017",
+    "family": "violet",
+    "hex": "#E7E9EB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Harmony Touch",
+    "code": "40RR 57/045",
+    "family": "red",
+    "hex": "#CDC2C4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Mountain",
+    "code": "40YY 25/074",
+    "family": "yellow",
+    "hex": "#8A8376"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Potter's Clay",
+    "code": "40YY 38/107",
+    "family": "yellow",
+    "hex": "#AFA490"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Triple Crown",
+    "code": "40YY 49/408",
+    "family": "yellow",
+    "hex": "#D7B468"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Burmese Beige",
+    "code": "40YY 51/084",
+    "family": "yellow",
+    "hex": "#C1B8A8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pillar",
+    "code": "40YY 67/087",
+    "family": "yellow",
+    "hex": "#DDD3C2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "City Life",
+    "code": "44YY 65/034",
+    "family": "yellow",
+    "hex": "#CECCC3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Jeans",
+    "code": "45GY 55/052",
+    "family": "green",
+    "hex": "#BDC3B9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pale Diamond",
+    "code": "45GY 83/023",
+    "family": "blue",
+    "hex": "#E7EAE4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Victorian Yellow",
+    "code": "45YY 61/368",
+    "family": "yellow",
+    "hex": "#E6C780"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Portuguese Sonnet",
+    "code": "45YY 65/334",
+    "family": "yellow",
+    "hex": "#E8CC8D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Essential Yellow",
+    "code": "45YY 66/512",
+    "family": "yellow",
+    "hex": "#F6CF6C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cloud Sand",
+    "code": "45YY 73/081",
+    "family": "yellow",
+    "hex": "#E1DACA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Neutral Garden",
+    "code": "45YY 82/098",
+    "family": "yellow",
+    "hex": "#F1E7D3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mud Slide",
+    "code": "46YR 12/287",
+    "family": "orange",
+    "hex": "#864833"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Taupe Sheen",
+    "code": "46YY 61/201",
+    "family": "green",
+    "hex": "#DBCAA4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mustard Mud",
+    "code": "47YY 40/227",
+    "family": "green",
+    "hex": "#B6A379"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Ground",
+    "code": "48YY 12/123",
+    "family": "green",
+    "hex": "#625841"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silky Stone",
+    "code": "49GG 52/001",
+    "family": "violet",
+    "hex": "#BCBDBB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lakeside Town",
+    "code": "49YY 26/180",
+    "family": "green",
+    "hex": "#938564"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Middy Blue",
+    "code": "50BG 12/219",
+    "family": "blue",
+    "hex": "#136777"
+  },
+  {
+    "brand": "Dulux",
+    "name": "West Pointe Blue",
+    "code": "50BG 20/230",
+    "family": "blue",
+    "hex": "#338193"
+  },
+  {
+    "brand": "Dulux",
+    "name": "The Blues",
+    "code": "50BG 30/235",
+    "family": "blue",
+    "hex": "#519BAD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "West Coast Grey",
+    "code": "50BG 38/011",
+    "family": "blue",
+    "hex": "#A2A5A5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Michigan Lakes",
+    "code": "50BG 44/184",
+    "family": "blue",
+    "hex": "#83B8C5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Glistening Sea",
+    "code": "50BG 62/133",
+    "family": "blue",
+    "hex": "#B0D3DB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Paddlewheel Grey",
+    "code": "50BG 64/028",
+    "family": "blue",
+    "hex": "#C9D1D2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Whale Sensation",
+    "code": "50BG 74/020",
+    "family": "blue",
+    "hex": "#D9DEDF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silver Streak",
+    "code": "50BG 76/023",
+    "family": "blue",
+    "hex": "#DBE1E1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tavern Green",
+    "code": "50GG 05/063",
+    "family": "blue",
+    "hex": "#2D3D39"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Midnight Garden",
+    "code": "50GG 23/085",
+    "family": "blue",
+    "hex": "#6D837D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gravel Pit",
+    "code": "50GG 40/064",
+    "family": "blue",
+    "hex": "#98A9A4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Leaf",
+    "code": "50GG 63/042",
+    "family": "blue",
+    "hex": "#C6D1CD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Light Opal",
+    "code": "50GG 73/031",
+    "family": "blue",
+    "hex": "#D5DDD8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Winter's Day",
+    "code": "50GG 83/011",
+    "family": "green",
+    "hex": "#E7EAE6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Icy Pond",
+    "code": "50GG 83/023",
+    "family": "blue",
+    "hex": "#E5E9E4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Breakers",
+    "code": "50GG 83/034",
+    "family": "blue",
+    "hex": "#E2ECE6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Black Swan",
+    "code": "50GY 06/077",
+    "family": "green",
+    "hex": "#384137"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Splendor",
+    "code": "50GY 15/289",
+    "family": "green",
+    "hex": "#527143"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Purple Haze",
+    "code": "50RB 09/156",
+    "family": "violet",
+    "hex": "#55455E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "California Raisin",
+    "code": "50RB 10/219",
+    "family": "violet",
+    "hex": "#624B6E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grape Surprise",
+    "code": "50RB 20/199",
+    "family": "violet",
+    "hex": "#867091"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Vineyard Passage",
+    "code": "50RB 34/153",
+    "family": "violet",
+    "hex": "#A493AC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sensual Senses",
+    "code": "50RB 52/107",
+    "family": "violet",
+    "hex": "#C6B9CA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Evening Aperitif",
+    "code": "50RB 66/066",
+    "family": "violet",
+    "hex": "#D8D0D9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Castle in the Air",
+    "code": "50RB 74/033",
+    "family": "violet",
+    "hex": "#E0DDE0"
+  },
+  {
+    "brand": "Dulux",
     "name": "Siberian",
+    "code": "50RR 83/006",
+    "family": "red",
+    "hex": "#ECE9E7"
+  },
+  {
     "brand": "Dulux",
-    "hex": "#ECE9E7",
-    "products": ["interior-matt-a", "interior-sheen-a", "ceiling-matt-a"]
+    "name": "Tobacco Brown",
+    "code": "50YR 10/151",
+    "family": "orange",
+    "hex": "#6A4A3E"
   },
   {
-    "code": "4964",
-    "name": "Brisk Blue",
+    "brand": "Dulux",
+    "name": "Soft Copper",
+    "code": "50YR 18/223",
+    "family": "orange",
+    "hex": "#976856"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cinnabar",
+    "code": "50YR 32/460",
+    "family": "orange",
+    "hex": "#DD7B59"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Simply Taupe",
+    "code": "50YR 65/056",
+    "family": "red",
+    "hex": "#DBCCC6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Angel Cloud",
+    "code": "50YR 74/043",
+    "family": "orange",
+    "hex": "#E5D9D4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sulphur Burst",
+    "code": "50YY 53/687",
+    "family": "green",
+    "hex": "#E0BA25"
+  },
+  {
+    "brand": "Dulux",
+    "name": "May Yellow",
+    "code": "50YY 75/254",
+    "family": "yellow",
+    "hex": "#F2DCAA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Boston Cream",
+    "code": "50YY 77/173",
+    "family": "yellow",
+    "hex": "#F0E1BF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Inspiring Morning",
+    "code": "51YY 74/066",
+    "family": "green",
+    "hex": "#E3DDCF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sunrise Lift",
+    "code": "51YY 78/444",
+    "family": "yellow",
+    "hex": "#FEE089"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mouse Tail",
+    "code": "52GY 24/050",
+    "family": "green",
+    "hex": "#7B8178"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Couture",
+    "code": "53BB 36/004",
+    "family": "violet",
+    "hex": "#9E9F9E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lavender Morning",
+    "code": "53BB 69/079",
+    "family": "violet",
+    "hex": "#CFD7E3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Precious Spring",
+    "code": "53YY 77/064",
+    "family": "yellow",
+    "hex": "#E7E1D4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Vanilla Sensation",
+    "code": "53YY 89/081",
+    "family": "yellow",
+    "hex": "#F7F0DF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Metal Clasp",
+    "code": "54GG 16/017",
+    "family": "green",
+    "hex": "#646967"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Island Evening",
+    "code": "54GG 47/053",
+    "family": "blue",
+    "hex": "#A9B7B3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "River Revolution",
+    "code": "54YY 63/072",
+    "family": "green",
+    "hex": "#D3CDBE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dune Sensation",
+    "code": "54YY 71/171",
+    "family": "green",
+    "hex": "#E6D9B7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Celestial Sun",
+    "code": "54YY 85/291",
+    "family": "yellow",
+    "hex": "#FBE5AD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chilly Morning",
+    "code": "56BG 81/023",
+    "family": "blue",
+    "hex": "#E2E7E7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cotton Breeze",
+    "code": "56YY 87/037",
+    "family": "yellow",
+    "hex": "#F0EDE4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Authentic Leather",
+    "code": "57YR 32/176",
+    "family": "orange",
+    "hex": "#B48D7C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Peachy Punch",
+    "code": "58YR 49/379",
+    "family": "orange",
+    "hex": "#F4A481"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Soft Yellow",
+    "code": "58YY 88/180",
+    "family": "yellow",
+    "hex": "#F7E9C5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Secret Affair",
+    "code": "60YR 83/017",
+    "family": "orange",
+    "hex": "#EDE8E3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chrome Primrose",
+    "code": "60YY 34/461",
+    "family": "green",
+    "hex": "#B0993F"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Shasta",
+    "code": "60YY 39/654",
+    "family": "green",
+    "hex": "#C4A91B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Electric Avenue",
+    "code": "60YY 69/583",
+    "family": "green",
+    "hex": "#F3D15B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rich Yellow",
+    "code": "60YY 71/409",
+    "family": "green",
+    "hex": "#EFD886"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dragon Feel",
+    "code": "61GG 08/119",
+    "family": "blue",
+    "hex": "#1C4741"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tarnished Iron",
+    "code": "61GY 11/019",
+    "family": "green",
+    "hex": "#4F514D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sensational Salmon",
+    "code": "61YR 61/229",
+    "family": "orange",
+    "hex": "#F3C0A9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "City Morning",
+    "code": "61YY 76/109",
+    "family": "green",
+    "hex": "#E8E1CB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Slick Seal",
+    "code": "62GG 31/016",
+    "family": "blue",
+    "hex": "#8F9391"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Wish Upon a Star",
+    "code": "63GY 83/021",
+    "family": "green",
+    "hex": "#E6E9E3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Destiny",
+    "code": "63RR 39/350",
+    "family": "red",
+    "hex": "#E0899C"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Yellow Kiwi",
+    "code": "63YY 79/219",
+    "family": "green",
+    "hex": "#F1E4B8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Olive Wash",
+    "code": "64YY 39/108",
+    "family": "green",
+    "hex": "#AAA48F"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mushroom Morning",
+    "code": "65YY 71/071",
+    "family": "green",
+    "hex": "#DEDACB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Frosty Feeling",
+    "code": "65YY 87/039",
+    "family": "green",
+    "hex": "#F0EEE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Glowing Moon",
+    "code": "65YY 89/088",
+    "family": "yellow",
+    "hex": "#F6F1DE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Polar Heights",
+    "code": "65YY 90/062",
+    "family": "green",
+    "hex": "#F6F2E5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lavender Touch",
+    "code": "66BB 77/035",
+    "family": "violet",
+    "hex": "#DFE2E7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cerise Feel",
+    "code": "66RR 67/091",
+    "family": "red",
+    "hex": "#E6CED0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Burning Sky",
+    "code": "67RR 66/044",
+    "family": "violet",
+    "hex": "#DBCFD0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fluffy Towels",
+    "code": "67YR 77/081",
+    "family": "orange",
+    "hex": "#EFDCD2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Basin Street Blue",
+    "code": "70BB 33/202",
+    "family": "violet",
+    "hex": "#8998BC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fairy Dust",
+    "code": "70BB 44/144",
+    "family": "violet",
+    "hex": "#A6AFC8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Smoky White",
+    "code": "70BB 64/035",
+    "family": "violet",
+    "hex": "#CCCED3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "White Wisteria",
+    "code": "70BB 73/020",
+    "family": "violet",
+    "hex": "#DADBDC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gentry Blue",
+    "code": "70BG 28/060",
+    "family": "blue",
+    "hex": "#829096"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Spa Blue",
+    "code": "70BG 40/050",
+    "family": "blue",
+    "hex": "#9DAAAE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Zodiac Night",
+    "code": "70GG 13/323",
+    "family": "blue",
+    "hex": "#007067"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grassroots",
+    "code": "70GY 38/330",
+    "family": "green",
+    "hex": "#7EB17E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "French Green",
+    "code": "70GY 66/200",
+    "family": "green",
+    "hex": "#BAD9B8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Marine Glow",
+    "code": "70GY 74/149",
+    "family": "green",
+    "hex": "#CCE3C9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mint Hint",
+    "code": "70GY 83/080",
+    "family": "green",
+    "hex": "#E0ECDD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Christopher's Cuddle",
+    "code": "70RR 10/140",
+    "family": "red",
+    "hex": "#6B4A50"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Radical Raspberry",
+    "code": "70RR 13/380",
+    "family": "red",
+    "hex": "#984356"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sweet Shawna",
+    "code": "70RR 24/096",
+    "family": "red",
+    "hex": "#977F82"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Arbor Rose",
+    "code": "70RR 25/338",
+    "family": "red",
+    "hex": "#C16D7E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Impressionist Taupe",
+    "code": "70RR 41/065",
+    "family": "red",
+    "hex": "#B6A5A6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Executive",
+    "code": "70RR 64/034",
+    "family": "red",
+    "hex": "#D6CCCA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Deep Brown",
+    "code": "70YR 07/093",
+    "family": "orange",
+    "hex": "#4E3D34"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cottage Chocolate",
+    "code": "70YR 13/140",
+    "family": "orange",
+    "hex": "#765B4D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Floor",
+    "code": "70YY 09/175",
+    "family": "green",
+    "hex": "#5A5335"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Green Grove",
+    "code": "70YY 18/152",
+    "family": "green",
+    "hex": "#787256"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Palo Verde",
+    "code": "70YY 26/137",
+    "family": "green",
+    "hex": "#918A70"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Distant Mountain",
+    "code": "70YY 57/098",
+    "family": "green",
+    "hex": "#CBC5B1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Wedding White",
+    "code": "70YY 83/037",
+    "family": "yellow",
+    "hex": "#ECE9E0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Energizing Emerald",
+    "code": "71GG 07/179",
+    "family": "blue",
+    "hex": "#004641"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fantastic Rose",
+    "code": "71RR 58/199",
+    "family": "red",
+    "hex": "#ECB8BE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Marianna's Aria",
+    "code": "72BG 75/023",
+    "family": "blue",
+    "hex": "#DBE0E0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Rose Feeling",
+    "code": "72RR 78/058",
+    "family": "red",
+    "hex": "#EFDFDF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Powerfull Plum",
+    "code": "73BB 16/259",
+    "family": "violet",
+    "hex": "#546894"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Jade Sensation",
+    "code": "73GY 56/241",
+    "family": "green",
+    "hex": "#A5CEA7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Winters Poet",
+    "code": "74BB 58/090",
+    "family": "violet",
+    "hex": "#C2C7D6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Metallic Touch",
+    "code": "74GY 15/043",
+    "family": "green",
+    "hex": "#616760"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chic Chocolate",
+    "code": "74RR 05/092",
+    "family": "red",
+    "hex": "#442529"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Sand Sensation",
+    "code": "74YR 68/064",
+    "family": "orange",
+    "hex": "#E1D2CA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pinky Peach",
+    "code": "74YR 71/141",
+    "family": "orange",
+    "hex": "#F2D4C2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fantasy Garden",
+    "code": "75YY 55/509",
+    "family": "green",
+    "hex": "#CCC45A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lilly Pollen",
+    "code": "76YR 27/558",
+    "family": "orange",
+    "hex": "#CD6F27"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Musk Scene",
+    "code": "77GY 68/066",
+    "family": "blue",
+    "hex": "#CDD8CD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mellow Snow",
+    "code": "77YY 86/032",
+    "family": "green",
+    "hex": "#EEEDE5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Magnetic Field",
+    "code": "78BG 12/032",
+    "family": "blue",
+    "hex": "#555C5E"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cheeky Grey",
+    "code": "78GG 19/078",
+    "family": "blue",
+    "hex": "#627775"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Deep Pool",
+    "code": "78GG 21/381",
+    "family": "blue",
+    "hex": "#008C86"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Crystal Sensation",
+    "code": "80GG 39/220",
+    "family": "blue",
+    "hex": "#6DB0AC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Silver Sensation",
+    "code": "80GY 50/031",
+    "family": "green",
+    "hex": "#B5BBB5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chinese Whisper",
+    "code": "80GY 85/051",
+    "family": "green",
+    "hex": "#E5EEE4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Wine Sensation",
+    "code": "80RR 10/306",
+    "family": "red",
+    "hex": "#853643"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ancient Pottery",
+    "code": "80YR 21/118",
+    "family": "orange",
+    "hex": "#8C7567"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mochaccino",
+    "code": "80YR 59/089",
+    "family": "orange",
+    "hex": "#D6C2B7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cuddle",
+    "code": "80YR 83/026",
+    "family": "orange",
+    "hex": "#EEE7E1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Deep Lead",
+    "code": "81YR 06/003",
+    "family": "violet",
+    "hex": "#343333"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Glowing Brown",
+    "code": "81YR 38/111",
+    "family": "orange",
+    "hex": "#B59F91"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Smokey Hint",
+    "code": "81YR 85/004",
+    "family": "red",
+    "hex": "#EBEAE8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Dunes",
+    "code": "81YY 73/041",
+    "family": "green",
+    "hex": "#DEDDD3"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grasshopper Spring",
+    "code": "82GY 75/111",
+    "family": "green",
+    "hex": "#D0E4D2"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chocolate Groove",
+    "code": "82RR 18/114",
+    "family": "red",
+    "hex": "#85686A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chic Breeze",
+    "code": "82YR 83/056",
+    "family": "orange",
+    "hex": "#F3E7DE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Calm",
+    "code": "83YY 45/055",
+    "family": "green",
+    "hex": "#B2B1A5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Clinic White",
+    "code": "83YY 88/033",
+    "family": "yellow",
+    "hex": "#F1F0E8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cotton Fantasy",
+    "code": "83YY 89/055",
+    "family": "yellow",
+    "hex": "#F2F1E5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cheeky Sprite",
+    "code": "84BG 66/028",
+    "family": "blue",
+    "hex": "#CDD3D5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Scottsdale Brown",
+    "code": "84RR 05/082",
+    "family": "red",
+    "hex": "#482E32"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Everglade Song",
+    "code": "85GY 10/193",
+    "family": "green",
+    "hex": "#32583D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Brooding Storm",
+    "code": "87BG 27/077",
+    "family": "blue",
+    "hex": "#7C8D95"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Brownie Breakfast",
+    "code": "87RR 12/095",
+    "family": "red",
+    "hex": "#6B5253"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Leprechaun Leap",
+    "code": "87YY 26/456",
+    "family": "green",
+    "hex": "#888C29"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Forest Touch",
+    "code": "87YY 85/110",
+    "family": "green",
+    "hex": "#EEEDD5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Light Charcoal",
+    "code": "88BG 62/005",
+    "family": "violet",
+    "hex": "#CBCCCB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Tennis Lawn",
+    "code": "88YY 38/530",
+    "family": "green",
+    "hex": "#A4A93A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grecian Green",
+    "code": "88YY 71/380",
+    "family": "green",
+    "hex": "#E0DD90"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Ink Explosion",
+    "code": "89BG 09/087",
+    "family": "blue",
+    "hex": "#364A55"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Lime Twist",
+    "code": "89YY 78/269",
+    "family": "green",
+    "hex": "#E8E5AE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Eternal Snowdrop",
+    "code": "89YY 80/039",
+    "family": "green",
+    "hex": "#E7E6DD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fresh Air",
+    "code": "90BB 83/020",
+    "family": "violet",
+    "hex": "#ECEAED"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Intense Gunmetal",
+    "code": "90BG 11/016",
+    "family": "blue",
+    "hex": "#505354"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Connecticut Blue",
+    "code": "90BG 17/090",
+    "family": "blue",
+    "hex": "#5E717B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Shadow Play",
+    "code": "90BG 35/068",
+    "family": "blue",
+    "hex": "#8F9EA5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Breaking Grey",
+    "code": "90BG 44/049",
+    "family": "blue",
+    "hex": "#A7B1B6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Fostoria Glass",
+    "code": "90BG 63/043",
+    "family": "blue",
+    "hex": "#C7D0D4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Skier's Trail",
+    "code": "90BG 72/100",
+    "family": "blue",
+    "hex": "#C9DEE9"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Aqua Chintz",
+    "code": "90GG 57/146",
+    "family": "blue",
+    "hex": "#A1CCCA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Aqua Tint",
+    "code": "90GG 74/108",
+    "family": "blue",
+    "hex": "#C3E3DF"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Snowed In",
+    "code": "90GG 83/011",
+    "family": "blue",
+    "hex": "#E6E9E6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Gentle Clarity",
+    "code": "90GG 83/057",
+    "family": "blue",
+    "hex": "#DDEDEA"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Amazon Leaf",
+    "code": "90GY 16/354",
+    "family": "green",
+    "hex": "#34794D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Treehouse",
+    "code": "90GY 21/472",
+    "family": "green",
+    "hex": "#238E52"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grand Highland",
+    "code": "90GY 33/408",
+    "family": "green",
+    "hex": "#57A972"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pixie Palace",
+    "code": "90GY 48/234",
+    "family": "green",
+    "hex": "#93C1A1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Victoria Green",
+    "code": "90GY 67/146",
+    "family": "green",
+    "hex": "#BEDAC4"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Glacier Lake",
+    "code": "90GY 82/028",
+    "family": "green",
+    "hex": "#E3E9E1"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cameo Green",
+    "code": "90GY 83/098",
+    "family": "green",
+    "hex": "#DAEDDC"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Summer Wedding",
+    "code": "90RB 83/015",
+    "family": "violet",
+    "hex": "#EDEAEB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Cheery Cherry",
+    "code": "90RR 31/403",
+    "family": "red",
+    "hex": "#DB7680"
+  },
+  {
+    "brand": "Dulux",
+    "name": "White Lilac",
+    "code": "90RR 64/036",
+    "family": "red",
+    "hex": "#D8CFCD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Discreet Charm",
+    "code": "90RR 83/021",
+    "family": "red",
+    "hex": "#EEE7E5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Harvest Glory",
+    "code": "90YR 34/561",
+    "family": "orange",
+    "hex": "#DD883A"
+  },
+  {
+    "brand": "Dulux",
+    "name": "English Pinewood",
+    "code": "90YY 19/075",
+    "family": "green",
+    "hex": "#747264"
+  },
+  {
+    "brand": "Dulux",
+    "name": "English Apple",
+    "code": "90YY 48/500",
+    "family": "green",
+    "hex": "#B9BB58"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Spring Thaw",
+    "code": "90YY 83/179",
+    "family": "green",
+    "hex": "#EDE9C5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Twilight Zone",
+    "code": "91BB 07/263",
+    "family": "violet",
+    "hex": "#333D6B"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Pink Revelation",
+    "code": "91RR 51/304",
+    "family": "red",
+    "hex": "#F4A6A8"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Hilarious Henna",
+    "code": "91YR 10/089",
+    "family": "orange",
+    "hex": "#5A4A3D"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Team Grey",
+    "code": "91YY 31/059",
+    "family": "green",
+    "hex": "#949488"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Eggshell Sheen",
+    "code": "91YY 88/072",
+    "family": "green",
+    "hex": "#F0F0E0"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Otter Silver",
+    "code": "93GY 24/024",
+    "family": "green",
+    "hex": "#7F847F"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Dollhouse Pink",
+    "code": "93RR 70/157",
+    "family": "red",
+    "hex": "#F9CECD"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Blurry Grey",
+    "code": "94GY 66/038",
+    "family": "green",
+    "hex": "#CDD4CE"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Juicy Pear",
+    "code": "94YY 67/164",
+    "family": "green",
+    "hex": "#D5D6B5"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Mountain Hike",
+    "code": "96YY 53/200",
+    "family": "green",
+    "hex": "#BEC198"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Grey Chic",
+    "code": "96YY 66/036",
+    "family": "green",
+    "hex": "#D3D3CB"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Watery Willow",
+    "code": "97YY 83/090",
+    "family": "green",
+    "hex": "#E9EAD7"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Water Rush",
+    "code": "98BG 45/237",
+    "family": "blue",
+    "hex": "#7FB7D6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Celestial",
+    "code": "99BG 62/159",
+    "family": "blue",
+    "hex": "#B1D2E6"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Chinese Sensation",
+    "code": "99RR 12/469",
+    "family": "red",
+    "hex": "#A32E39"
+  },
+  {
+    "brand": "Dulux",
+    "name": "Furry Flush",
+    "code": "99YY 55/056",
+    "family": "green",
+    "hex": "#C0C1B5"
+  },
+  {
     "brand": "Jotun",
-    "hex": "#90BEE2",
-    "products": ["interior-matt-a", "interior-sheen-a"]
-  },
-  {
-    "code": "4096",
-    "name": "Bayside Blue",
-    "brand": "Jotun",
-    "hex": "#95B6CA",
-    "products": ["interior-matt-a", "interior-sheen-a"]
-  },
-  {
-    "code": "7236",
-    "name": "Chi",
-    "brand": "Jotun",
-    "hex": "#F3F4EE",
-    "products": ["exterior-a", "interior-matt-a"]
-  },
-  {
+    "name": "DOVE GREY",
     "code": "0117",
-    "name": "Dove Grey",
+    "family": "green",
+    "hex": "#3E604F"
+  },
+  {
     "brand": "Jotun",
-    "hex": "#3E604F",
-    "products": ["exterior-a", "interior-sheen-a"]
+    "name": "PEARL",
+    "code": "0121",
+    "family": "neutral",
+    "hex": "#D6D5CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALM LEAF",
+    "code": "0125",
+    "family": "neutral",
+    "hex": "#758168"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE SATIN",
+    "code": "0201",
+    "family": "neutral",
+    "hex": "#E0E0D4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK MAGNOLIA",
+    "code": "0254",
+    "family": "neutral",
+    "hex": "#ECE5D2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRISK ROSA",
+    "code": "0261",
+    "family": "red",
+    "hex": "#E7AA9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BONDEBLÅ",
+    "code": "0263",
+    "family": "neutral",
+    "hex": "#5A7377"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CACTUS",
+    "code": "0274",
+    "family": "orange",
+    "hex": "#D7C088"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARAVAN",
+    "code": "0280",
+    "family": "orange",
+    "hex": "#CCB394"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MEXICO",
+    "code": "0288",
+    "family": "orange",
+    "hex": "#B99E6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KHAKI BEIGE",
+    "code": "0314",
+    "family": "neutral",
+    "hex": "#B8B4A4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HINT OF CREAM",
+    "code": "0384",
+    "family": "neutral",
+    "hex": "#F5EBD8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT GREY",
+    "code": "0394",
+    "family": "neutral",
+    "hex": "#AFA99C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AVOCADO GREEN",
+    "code": "0470",
+    "family": "yellow",
+    "hex": "#B8BF9B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT ANTIQUE",
+    "code": "0471",
+    "family": "neutral",
+    "hex": "#EAE5DA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARLY RAIN",
+    "code": "0486",
+    "family": "neutral",
+    "hex": "#EAE7DB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLEK SYRIN",
+    "code": "0511",
+    "family": "neutral",
+    "hex": "#CBBAB9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EMPIRE",
+    "code": "0520",
+    "family": "neutral",
+    "hex": "#CBCBC9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MENUETT",
+    "code": "0537",
+    "family": "yellow",
+    "hex": "#D6D59C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIKA",
+    "code": "0546",
+    "family": "neutral",
+    "hex": "#7D7468"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TUDOR",
+    "code": "0552",
+    "family": "neutral",
+    "hex": "#E1DBD1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ASCOTT",
+    "code": "0553",
+    "family": "neutral",
+    "hex": "#C8C3B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH CONCRETE",
+    "code": "0556",
+    "family": "neutral",
+    "hex": "#9C9891"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MONSOON CLOUD",
+    "code": "0562",
+    "family": "neutral",
+    "hex": "#6A7275"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MAGNOLIA",
+    "code": "0566",
+    "family": "neutral",
+    "hex": "#F4E9D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAZZLE LIGHT",
+    "code": "0567",
+    "family": "neutral",
+    "hex": "#F2EAD7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WOOD SMOKE",
+    "code": "0568",
+    "family": "orange",
+    "hex": "#DBCAB5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CERULEAN",
+    "code": "0576",
+    "family": "blue",
+    "hex": "#5D8B86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DRAGON RED",
+    "code": "0587",
+    "family": "red",
+    "hex": "#883E3C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICE BLUE",
+    "code": "0596",
+    "family": "neutral",
+    "hex": "#D3E7E3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE SKY",
+    "code": "0710",
+    "family": "blue",
+    "hex": "#BBD0DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SENSUAL TOUCH",
+    "code": "0767",
+    "family": "neutral",
+    "hex": "#B8BCB7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE LAKE",
+    "code": "0942",
+    "family": "blue",
+    "hex": "#37687E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREAM",
+    "code": "0981",
+    "family": "neutral",
+    "hex": "#EAE3D5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DIJON YELLOW",
+    "code": "10001",
+    "family": "orange",
+    "hex": "#A98259"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE TEA",
+    "code": "10003",
+    "family": "neutral",
+    "hex": "#F1EADD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TANGY",
+    "code": "10005",
+    "family": "orange",
+    "hex": "#F4A867"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIBRANT OCHRE",
+    "code": "10007",
+    "family": "orange",
+    "hex": "#D89258"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT PEACH",
+    "code": "10009",
+    "family": "orange",
+    "hex": "#F7E6D0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EGG WHITE",
+    "code": "1001",
+    "family": "neutral",
+    "hex": "#EFEDE3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MELON SHAKE",
+    "code": "10010",
+    "family": "orange",
+    "hex": "#FED3AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MARS DUST",
+    "code": "10012",
+    "family": "orange",
+    "hex": "#AA795A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOW SHAN",
+    "code": "10038",
+    "family": "orange",
+    "hex": "#EFBB31"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLAYWOOD",
+    "code": "10051",
+    "family": "orange",
+    "hex": "#968773"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAND PEBBLE",
+    "code": "1006",
+    "family": "orange",
+    "hex": "#EAD4B9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MELLOW GREY",
+    "code": "10067",
+    "family": "neutral",
+    "hex": "#8B857B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GULVIK",
+    "code": "1007",
+    "family": "orange",
+    "hex": "#BE7D4C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WILD RICE",
+    "code": "1012",
+    "family": "orange",
+    "hex": "#E9D8B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTIQUE WHITE",
+    "code": "1016",
+    "family": "neutral",
+    "hex": "#CDC5B5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACH",
+    "code": "1017",
+    "family": "orange",
+    "hex": "#EDCDA1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE LINEN",
+    "code": "10182",
+    "family": "neutral",
+    "hex": "#CFCAC1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER SUN",
+    "code": "10235",
+    "family": "orange",
+    "hex": "#E9CE8D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TIMELESS",
+    "code": "1024",
+    "family": "neutral",
+    "hex": "#E0DDD3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GINSENG",
+    "code": "10245",
+    "family": "orange",
+    "hex": "#DDCEB0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VELVET",
+    "code": "10246",
+    "family": "orange",
+    "hex": "#D6BD90"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE GARDEN",
+    "code": "10248",
+    "family": "orange",
+    "hex": "#958468"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOBER",
+    "code": "10249",
+    "family": "neutral",
+    "hex": "#79736D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BROWN SOIL",
+    "code": "10254",
+    "family": "neutral",
+    "hex": "#93897C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COPPERTONE",
+    "code": "1029",
+    "family": "orange",
+    "hex": "#D5AD8E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT TOUCH",
+    "code": "10290",
+    "family": "neutral",
+    "hex": "#DCD0BF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FOREST BROWN",
+    "code": "10291",
+    "family": "neutral",
+    "hex": "#575149"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IRON GREY",
+    "code": "1032",
+    "family": "neutral",
+    "hex": "#AAA79F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLD OCHRE",
+    "code": "1033",
+    "family": "orange",
+    "hex": "#D3B9A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FUDGE",
+    "code": "10336",
+    "family": "neutral",
+    "hex": "#6D5D50"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE ASH",
+    "code": "10341",
+    "family": "neutral",
+    "hex": "#D9D3C7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SABLE STONE",
+    "code": "10342",
+    "family": "neutral",
+    "hex": "#BBB4A8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LUSH OASIS",
+    "code": "10343",
+    "family": "orange",
+    "hex": "#C9B492"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLOVE BROWN",
+    "code": "10353",
+    "family": "orange",
+    "hex": "#96795B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DESERT SAND",
+    "code": "1037",
+    "family": "orange",
+    "hex": "#E5DAC6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SMOOTH IVORY",
+    "code": "1038",
+    "family": "orange",
+    "hex": "#E9D6B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BELGIAN BROWN",
+    "code": "10385",
+    "family": "orange",
+    "hex": "#7F7160"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURE YELLOW",
+    "code": "10394",
+    "family": "orange",
+    "hex": "#D7C09C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN LILY",
+    "code": "10406",
+    "family": "orange",
+    "hex": "#F3BF53"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTIQUE BEIGE",
+    "code": "10410",
+    "family": "orange",
+    "hex": "#DFCAAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHAMS",
+    "code": "10411",
+    "family": "orange",
+    "hex": "#E3C4A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREAMY BEIGE",
+    "code": "10412",
+    "family": "neutral",
+    "hex": "#DAD2C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MASALA",
+    "code": "10428",
+    "family": "orange",
+    "hex": "#C79F6E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DISCRETE",
+    "code": "10429",
+    "family": "neutral",
+    "hex": "#8C867E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT SAVANNA",
+    "code": "10430",
+    "family": "orange",
+    "hex": "#BCAA8F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPONTAN",
+    "code": "10432",
+    "family": "orange",
+    "hex": "#E5BE58"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ILLUMINATING",
+    "code": "10440",
+    "family": "orange",
+    "hex": "#CEAA56"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DESERT ROSE",
+    "code": "1046",
+    "family": "orange",
+    "hex": "#E6C1A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CANDLE LIGHT",
+    "code": "1052",
+    "family": "orange",
+    "hex": "#EBD8A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNKISSED",
+    "code": "10541",
+    "family": "orange",
+    "hex": "#FCE5BB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MISTY SHADOW",
+    "code": "10578",
+    "family": "neutral",
+    "hex": "#B7AFA3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COMPLEXION",
+    "code": "10579",
+    "family": "neutral",
+    "hex": "#D7CEC0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT SKIN",
+    "code": "10580",
+    "family": "orange",
+    "hex": "#CBBBAC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAMIK IVORY",
+    "code": "1065",
+    "family": "neutral",
+    "hex": "#E6DBCA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPACE",
+    "code": "10678",
+    "family": "neutral",
+    "hex": "#D6CFBF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WASHED LINEN",
+    "code": "10679",
+    "family": "neutral",
+    "hex": "#C9C3B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CASHMERE",
+    "code": "10683",
+    "family": "orange",
+    "hex": "#B19C80"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VELVET GREY",
+    "code": "10835",
+    "family": "neutral",
+    "hex": "#766F66"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUEDE TOUCH",
+    "code": "10883",
+    "family": "orange",
+    "hex": "#907C5D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAW CANVAS",
+    "code": "10961",
+    "family": "orange",
+    "hex": "#BEAF97"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SANDY",
+    "code": "10962",
+    "family": "orange",
+    "hex": "#A29179"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN BRONZE",
+    "code": "10963",
+    "family": "orange",
+    "hex": "#887760"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SMOKED OAK",
+    "code": "10964",
+    "family": "neutral",
+    "hex": "#6C6358"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HIPSTER BROWN",
+    "code": "10965",
+    "family": "neutral",
+    "hex": "#857C6E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALMOND BEIGE",
+    "code": "10966",
+    "family": "neutral",
+    "hex": "#A69A88"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALABASTER WHITE",
+    "code": "10978",
+    "family": "neutral",
+    "hex": "#EDE9E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NORWEGIAN WOOD",
+    "code": "10981",
+    "family": "orange",
+    "hex": "#7F5C47"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUSTIC BROWN",
+    "code": "11012",
+    "family": "neutral",
+    "hex": "#887E6E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOYAMILK",
+    "code": "1105",
+    "family": "neutral",
+    "hex": "#F1EFE5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM DUNES",
+    "code": "11068",
+    "family": "orange",
+    "hex": "#CDB99F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOTUS ROOT",
+    "code": "1108",
+    "family": "neutral",
+    "hex": "#E4DDCA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MEDITERRANEAN OLIVE",
+    "code": "1109",
+    "family": "orange",
+    "hex": "#CDB385"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SINAI",
+    "code": "1111",
+    "family": "orange",
+    "hex": "#C69E5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHADE",
+    "code": "11130",
+    "family": "neutral",
+    "hex": "#9D9385"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSKY GREY",
+    "code": "11137",
+    "family": "neutral",
+    "hex": "#817D75"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUDDY GREY",
+    "code": "11138",
+    "family": "neutral",
+    "hex": "#7D786F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BYBLOS BRONZE",
+    "code": "1114",
+    "family": "orange",
+    "hex": "#D1AB79"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALÆGUL",
+    "code": "1115",
+    "family": "orange",
+    "hex": "#ECD1A8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSSY BROWN",
+    "code": "11164",
+    "family": "orange",
+    "hex": "#A3895B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACH SKY",
+    "code": "1117",
+    "family": "orange",
+    "hex": "#EAD0B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HUMBLE YELLOW",
+    "code": "11173",
+    "family": "orange",
+    "hex": "#D3C5AB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CURIOUS MIND",
+    "code": "11174",
+    "family": "orange",
+    "hex": "#B7A992"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ADVENTURE",
+    "code": "11175",
+    "family": "orange",
+    "hex": "#A38269"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UNRIPE YELLOW",
+    "code": "11201",
+    "family": "orange",
+    "hex": "#D3C5A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MILD OCHRE",
+    "code": "11202",
+    "family": "orange",
+    "hex": "#E4C196"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER WIBES",
+    "code": "11203",
+    "family": "orange",
+    "hex": "#F3DBAE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUSTIC PEACH",
+    "code": "11204",
+    "family": "orange",
+    "hex": "#A78870"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUSTARD BROWN",
+    "code": "11205",
+    "family": "orange",
+    "hex": "#A69277"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORAL SAND",
+    "code": "11206",
+    "family": "orange",
+    "hex": "#DDCBB2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN NUT",
+    "code": "11207",
+    "family": "orange",
+    "hex": "#B8A486"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BALMY MUSTARD",
+    "code": "11208",
+    "family": "orange",
+    "hex": "#DBC393"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT CLAY",
+    "code": "11209",
+    "family": "orange",
+    "hex": "#D5C39B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HARVEST YELLOW",
+    "code": "11210",
+    "family": "orange",
+    "hex": "#BA9875"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLEACHED YELLOW",
+    "code": "11211",
+    "family": "neutral",
+    "hex": "#EFECDC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALMOND YELLOW",
+    "code": "11212",
+    "family": "orange",
+    "hex": "#BFA980"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELICATE YELLOW",
+    "code": "11213",
+    "family": "orange",
+    "hex": "#F0DFC1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER JOY",
+    "code": "11214",
+    "family": "orange",
+    "hex": "#F2D19D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BRILLIANT YELLOW",
+    "code": "11215",
+    "family": "orange",
+    "hex": "#F8CB7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORN YELLOW",
+    "code": "11216",
+    "family": "orange",
+    "hex": "#F3C080"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIVID OCHRE",
+    "code": "11217",
+    "family": "orange",
+    "hex": "#E3AC6A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BALMY YELLOW",
+    "code": "11218",
+    "family": "orange",
+    "hex": "#E3B488"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM WEATH",
+    "code": "11219",
+    "family": "orange",
+    "hex": "#EBC192"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEACH HONEY",
+    "code": "1122",
+    "family": "orange",
+    "hex": "#E8D5C3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OCHRE CLAY",
+    "code": "11220",
+    "family": "orange",
+    "hex": "#C8936B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ENERGETIC YELLOW",
+    "code": "11221",
+    "family": "orange",
+    "hex": "#9C7C3D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACHY ORANGE",
+    "code": "11222",
+    "family": "orange",
+    "hex": "#F4BA8E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSTY PLUM",
+    "code": "11224",
+    "family": "neutral",
+    "hex": "#DFD1C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JUICY ORANGE",
+    "code": "11226",
+    "family": "orange",
+    "hex": "#F8BF8B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FOREST LIGHT",
+    "code": "11228",
+    "family": "orange",
+    "hex": "#D8C8A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PARCHMENT",
+    "code": "1129",
+    "family": "orange",
+    "hex": "#C9B998"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VÅRLYS",
+    "code": "1130",
+    "family": "orange",
+    "hex": "#DCC6AD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAHARA SAND",
+    "code": "1132",
+    "family": "orange",
+    "hex": "#C5A88A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MITO",
+    "code": "1133",
+    "family": "orange",
+    "hex": "#B08D6C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEAVER",
+    "code": "1138",
+    "family": "neutral",
+    "hex": "#79695D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAND",
+    "code": "1140",
+    "family": "neutral",
+    "hex": "#CFC5B4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CONCRETE",
+    "code": "1142",
+    "family": "neutral",
+    "hex": "#CAC4BA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MISTY GREY",
+    "code": "1143",
+    "family": "neutral",
+    "hex": "#BAB3AA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MONOLITH",
+    "code": "1144",
+    "family": "neutral",
+    "hex": "#9E958B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BAND STONE",
+    "code": "1145",
+    "family": "neutral",
+    "hex": "#807972"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWEET NECTAR",
+    "code": "1150",
+    "family": "orange",
+    "hex": "#F8E5B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "QUICK SAND",
+    "code": "1153",
+    "family": "orange",
+    "hex": "#B7894A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLD CREAM",
+    "code": "1154",
+    "family": "orange",
+    "hex": "#FAEAC5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BUTTERY CREAM",
+    "code": "1155",
+    "family": "orange",
+    "hex": "#FAE2B0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PETALS",
+    "code": "1156",
+    "family": "orange",
+    "hex": "#EEC98C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOW RIVER",
+    "code": "1158",
+    "family": "orange",
+    "hex": "#D7A456"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MORNING LIGHT",
+    "code": "1160",
+    "family": "orange",
+    "hex": "#F6D4A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORCHID",
+    "code": "1171",
+    "family": "orange",
+    "hex": "#E8DDC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUN GLOW",
+    "code": "1174",
+    "family": "orange",
+    "hex": "#F1DAA6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LYS TOSCANA",
+    "code": "1176",
+    "family": "orange",
+    "hex": "#E8D8C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NOBILE",
+    "code": "1177",
+    "family": "orange",
+    "hex": "#E8C099"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TRIBAL",
+    "code": "1187",
+    "family": "orange",
+    "hex": "#D39246"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UNICORN",
+    "code": "1188",
+    "family": "orange",
+    "hex": "#FAE3C4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRAY TAN",
+    "code": "1193",
+    "family": "orange",
+    "hex": "#D4874A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAY BREAK",
+    "code": "1194",
+    "family": "orange",
+    "hex": "#FAE0C6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIAMI CORAL",
+    "code": "1197",
+    "family": "orange",
+    "hex": "#E49E6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAND RIGDE",
+    "code": "12032",
+    "family": "orange",
+    "hex": "#A99883"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHIFFON WHITE",
+    "code": "12036",
+    "family": "neutral",
+    "hex": "#EEEAE0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREISH LAVENDER",
+    "code": "12038",
+    "family": "neutral",
+    "hex": "#DFDDD8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACHY",
+    "code": "12074",
+    "family": "orange",
+    "hex": "#C1A082"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOOTHING BEIGE",
+    "code": "12075",
+    "family": "neutral",
+    "hex": "#CAC0AF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MODERN BEIGE",
+    "code": "12076",
+    "family": "neutral",
+    "hex": "#BFB3A4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHEER GREY",
+    "code": "12077",
+    "family": "neutral",
+    "hex": "#CCC7BE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COMFORT GREY",
+    "code": "12078",
+    "family": "neutral",
+    "hex": "#BEB9AF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GLEAM",
+    "code": "12079",
+    "family": "orange",
+    "hex": "#E4DBC5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT RADIANCE",
+    "code": "12080",
+    "family": "orange",
+    "hex": "#D9CCAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILKY YELLOW",
+    "code": "12081",
+    "family": "orange",
+    "hex": "#CCBD9D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REFINED YELLOW",
+    "code": "12082",
+    "family": "orange",
+    "hex": "#C2B08D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEVINE",
+    "code": "12083",
+    "family": "orange",
+    "hex": "#D2BEA9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSKY PEACH",
+    "code": "12084",
+    "family": "orange",
+    "hex": "#C0A78D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RURAL",
+    "code": "12085",
+    "family": "orange",
+    "hex": "#AF957A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUSTIC PINK",
+    "code": "12086",
+    "family": "orange",
+    "hex": "#CAB7A7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HUMMUS",
+    "code": "12118",
+    "family": "orange",
+    "hex": "#DACBB3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VINTAGE BROWN",
+    "code": "12119",
+    "family": "neutral",
+    "hex": "#887D73"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DESERT PINK",
+    "code": "12120",
+    "family": "orange",
+    "hex": "#BF9F86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CONTEMPORARY WHITE",
+    "code": "12123",
+    "family": "neutral",
+    "hex": "#E1DACA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NATURAL CLAY",
+    "code": "12124",
+    "family": "orange",
+    "hex": "#B07C5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IMPRESSION",
+    "code": "12125",
+    "family": "orange",
+    "hex": "#BBA78E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILHOUETTE",
+    "code": "12126",
+    "family": "orange",
+    "hex": "#BFB49C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARTHY BROWN",
+    "code": "12127",
+    "family": "orange",
+    "hex": "#6F5846"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNRISE GLEAM",
+    "code": "1216",
+    "family": "orange",
+    "hex": "#DFAC78"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GIMLE",
+    "code": "1217",
+    "family": "orange",
+    "hex": "#B37F4B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EMBRACE",
+    "code": "12179",
+    "family": "orange",
+    "hex": "#B58D6F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PRESENT",
+    "code": "12180",
+    "family": "neutral",
+    "hex": "#B5AB9E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT COMFORT",
+    "code": "12181",
+    "family": "neutral",
+    "hex": "#8A8176"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GENTLE WHISPER",
+    "code": "12182",
+    "family": "neutral",
+    "hex": "#D2CBBF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARABIAN TAHR",
+    "code": "12184",
+    "family": "orange",
+    "hex": "#DDC4B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOWFIN",
+    "code": "12185",
+    "family": "orange",
+    "hex": "#DEB679"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARTHY",
+    "code": "12198",
+    "family": "orange",
+    "hex": "#9F7D6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARTHY SAND",
+    "code": "12199",
+    "family": "orange",
+    "hex": "#B7A694"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DESERT DUNES",
+    "code": "12200",
+    "family": "orange",
+    "hex": "#DBC9B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAND GAZELLE",
+    "code": "12201",
+    "family": "orange",
+    "hex": "#CFC0AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COSMIC MOCHA",
+    "code": "12202",
+    "family": "orange",
+    "hex": "#B6A286"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORYX WHITE",
+    "code": "12218",
+    "family": "neutral",
+    "hex": "#F3F0E4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAMLI",
+    "code": "1226",
+    "family": "orange",
+    "hex": "#D2B890"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTWERP BEIGE",
+    "code": "12290",
+    "family": "neutral",
+    "hex": "#B9AF9F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT BROWN",
+    "code": "12291",
+    "family": "orange",
+    "hex": "#89755F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARAMEL BROWN",
+    "code": "12292",
+    "family": "orange",
+    "hex": "#A59885"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOVING BEIGE",
+    "code": "12293",
+    "family": "neutral",
+    "hex": "#AFA79B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM SHADE",
+    "code": "12294",
+    "family": "neutral",
+    "hex": "#A59C91"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MURKLY GREY",
+    "code": "12295",
+    "family": "neutral",
+    "hex": "#747068"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT CHORCOAL",
+    "code": "12296",
+    "family": "neutral",
+    "hex": "#67635C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARMING GREY",
+    "code": "12297",
+    "family": "neutral",
+    "hex": "#645F5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UMBER BROWN",
+    "code": "12298",
+    "family": "neutral",
+    "hex": "#69645E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEIGE SHEEN",
+    "code": "12299",
+    "family": "orange",
+    "hex": "#C9BCA9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GIZA GOLD",
+    "code": "1230",
+    "family": "orange",
+    "hex": "#DEA879"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZELNUT BEIGE",
+    "code": "12300",
+    "family": "orange",
+    "hex": "#BEB19C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHAMPAGNE WHITE",
+    "code": "12302",
+    "family": "neutral",
+    "hex": "#F1EEE0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NATURAL WHITE",
+    "code": "12303",
+    "family": "neutral",
+    "hex": "#F3EFE6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER ATMOSPHERE",
+    "code": "12305",
+    "family": "neutral",
+    "hex": "#7A746C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER GREIGE",
+    "code": "12306",
+    "family": "neutral",
+    "hex": "#908C85"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILKY GREIGE",
+    "code": "12307",
+    "family": "neutral",
+    "hex": "#A19B92"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UNBLEACHED",
+    "code": "12308",
+    "family": "neutral",
+    "hex": "#D2C8B5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MYSTERIOUS GREY",
+    "code": "12309",
+    "family": "neutral",
+    "hex": "#DCD6CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHIFFON GREY",
+    "code": "12310",
+    "family": "neutral",
+    "hex": "#D5CFC5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN SHADOW",
+    "code": "12311",
+    "family": "neutral",
+    "hex": "#676157"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT DUNES",
+    "code": "12313",
+    "family": "orange",
+    "hex": "#E1D6C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY TOUCH",
+    "code": "12314",
+    "family": "neutral",
+    "hex": "#D8D4CB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VINTAGE GREY",
+    "code": "12315",
+    "family": "neutral",
+    "hex": "#AAA69D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PISTACHIO CREAM",
+    "code": "12324",
+    "family": "orange",
+    "hex": "#BAA67D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KAMBUCHA BROWN",
+    "code": "12325",
+    "family": "orange",
+    "hex": "#A5906B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZY YELLOW",
+    "code": "12326",
+    "family": "orange",
+    "hex": "#E0CBA5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANGORA",
+    "code": "1233",
+    "family": "neutral",
+    "hex": "#A49A8B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREME",
+    "code": "1234",
+    "family": "orange",
+    "hex": "#EAD2B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE SAND",
+    "code": "1235",
+    "family": "neutral",
+    "hex": "#E2DAC9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUG",
+    "code": "1245",
+    "family": "orange",
+    "hex": "#DDBF9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHATEAU",
+    "code": "1246",
+    "family": "orange",
+    "hex": "#D9B389"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAW CITRINE",
+    "code": "1248",
+    "family": "orange",
+    "hex": "#E7D6C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALM LEAF",
+    "code": "125",
+    "family": "neutral",
+    "hex": "#758168"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BRUNETTE",
+    "code": "1258",
+    "family": "orange",
+    "hex": "#867563"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUSTY",
+    "code": "1259",
+    "family": "orange",
+    "hex": "#A57252"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOLSTREIF",
+    "code": "1264",
+    "family": "neutral",
+    "hex": "#EFEEE6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RÅHVIT",
+    "code": "1265",
+    "family": "neutral",
+    "hex": "#E8E7E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAWN",
+    "code": "1269",
+    "family": "neutral",
+    "hex": "#C0BEB6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN BREEZE",
+    "code": "1273",
+    "family": "neutral",
+    "hex": "#E8E4D9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "1274 DUS - interior",
+    "code": "1274",
+    "family": "neutral",
+    "hex": "#E2DFD3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MILD",
+    "code": "1275",
+    "family": "neutral",
+    "hex": "#E6E0D1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT",
+    "code": "1276",
+    "family": "orange",
+    "hex": "#DCD1BA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LINEN WHITE",
+    "code": "1278",
+    "family": "neutral",
+    "hex": "#EFE9DA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRAND SHADOW",
+    "code": "1288",
+    "family": "neutral",
+    "hex": "#B9AF9B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ELEGANT BEIGE",
+    "code": "1289",
+    "family": "neutral",
+    "hex": "#D6D0C5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALLADIUM",
+    "code": "1293",
+    "family": "neutral",
+    "hex": "#C6C6C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CAPPUCCINO",
+    "code": "1303",
+    "family": "orange",
+    "hex": "#CEBDA2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROMANTIC",
+    "code": "1304",
+    "family": "orange",
+    "hex": "#EFE2C4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SKYGGE",
+    "code": "1307",
+    "family": "orange",
+    "hex": "#ECE0CA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURE BARLEY",
+    "code": "1334",
+    "family": "neutral",
+    "hex": "#F6ECD6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK PINE",
+    "code": "1337",
+    "family": "orange",
+    "hex": "#E8BE7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT",
+    "code": "1349",
+    "family": "orange",
+    "hex": "#F3E5C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TOAST",
+    "code": "1351",
+    "family": "orange",
+    "hex": "#BEA892"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER GREY",
+    "code": "1352",
+    "family": "neutral",
+    "hex": "#9B948A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORNSILK",
+    "code": "1356",
+    "family": "neutral",
+    "hex": "#F4EFDA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MACCHIATO",
+    "code": "1359",
+    "family": "neutral",
+    "hex": "#CEC1B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE BROWN",
+    "code": "1362",
+    "family": "orange",
+    "hex": "#7F644C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUN",
+    "code": "1369",
+    "family": "orange",
+    "hex": "#ECD2A3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIST",
+    "code": "1376",
+    "family": "neutral",
+    "hex": "#E5E0D4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CONTOUR",
+    "code": "1378",
+    "family": "neutral",
+    "hex": "#9E9A93"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UTSYN",
+    "code": "1383",
+    "family": "orange",
+    "hex": "#DFD5BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BARE",
+    "code": "1391",
+    "family": "neutral",
+    "hex": "#D4D3C9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTIQUE YELLOW",
+    "code": "1392",
+    "family": "orange",
+    "hex": "#D4B58B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LYS JORD",
+    "code": "1393",
+    "family": "orange",
+    "hex": "#D8C2A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MESMERISING BEIGE",
+    "code": "1396",
+    "family": "orange",
+    "hex": "#D0BC91"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUESLI",
+    "code": "1421",
+    "family": "orange",
+    "hex": "#8C7360"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ELEGANT",
+    "code": "1434",
+    "family": "neutral",
+    "hex": "#605D58"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLEAR",
+    "code": "1442",
+    "family": "neutral",
+    "hex": "#F4EEDF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GINGER BROWN",
+    "code": "1445",
+    "family": "orange",
+    "hex": "#97755E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VANILLA",
+    "code": "1453",
+    "family": "neutral",
+    "hex": "#F0EFE2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EVENING SKY",
+    "code": "1462",
+    "family": "neutral",
+    "hex": "#84817A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RÅ UMBRA BLEK",
+    "code": "1486",
+    "family": "orange",
+    "hex": "#C6B8A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REGAL YELLOW",
+    "code": "1501",
+    "family": "orange",
+    "hex": "#FFB147"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNSET",
+    "code": "1508",
+    "family": "orange",
+    "hex": "#DA9769"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HOLISTIC",
+    "code": "1516",
+    "family": "neutral",
+    "hex": "#F4ECD7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VANILLA LATTE",
+    "code": "1519",
+    "family": "neutral",
+    "hex": "#E5DAC8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHEERFUL PEACH",
+    "code": "1520",
+    "family": "orange",
+    "hex": "#F0CFA6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURNT OCHRE",
+    "code": "1536",
+    "family": "orange",
+    "hex": "#C99765"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AUTUMN BROWN",
+    "code": "1548",
+    "family": "orange",
+    "hex": "#94745B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LUCERNE",
+    "code": "1563",
+    "family": "neutral",
+    "hex": "#CDC6B4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EVENING STONE",
+    "code": "1564",
+    "family": "neutral",
+    "hex": "#686159"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLD LACE",
+    "code": "1574",
+    "family": "neutral",
+    "hex": "#EDE7D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LYS KORALL",
+    "code": "1575",
+    "family": "orange",
+    "hex": "#F6E4C5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TANGERINE TWIST",
+    "code": "1588",
+    "family": "orange",
+    "hex": "#C0825C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EDELWEISS",
+    "code": "1622",
+    "family": "neutral",
+    "hex": "#EBE9E2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PERSIAN KHAKI",
+    "code": "1623",
+    "family": "neutral",
+    "hex": "#AEA191"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SKYLIGHT",
+    "code": "1624",
+    "family": "neutral",
+    "hex": "#F2F1E8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOUL",
+    "code": "1625",
+    "family": "neutral",
+    "hex": "#ECE8D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ZEST",
+    "code": "1626",
+    "family": "orange",
+    "hex": "#FBEABE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RETRO",
+    "code": "1627",
+    "family": "orange",
+    "hex": "#CFB47A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TANGERINE BLAST",
+    "code": "1628",
+    "family": "orange",
+    "hex": "#E58040"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROCK SUGAR",
+    "code": "1632",
+    "family": "orange",
+    "hex": "#BD9E7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CITRONELLA",
+    "code": "1633",
+    "family": "orange",
+    "hex": "#FFD998"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WICKER BEIGE",
+    "code": "1642",
+    "family": "neutral",
+    "hex": "#E6DACA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WILTSHIRE CREAM",
+    "code": "1648",
+    "family": "orange",
+    "hex": "#FAE4C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GINGER MIST",
+    "code": "1731",
+    "family": "neutral",
+    "hex": "#EDE0CF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LYS RÅHVID NY",
+    "code": "1759",
+    "family": "neutral",
+    "hex": "#EBEAE3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH PASTA",
+    "code": "1775",
+    "family": "orange",
+    "hex": "#E9DAB1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MILKSHAKE",
+    "code": "1776",
+    "family": "orange",
+    "hex": "#FEE4B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SIENNA ORANGE",
+    "code": "1779",
+    "family": "orange",
+    "hex": "#FFC45A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE DIP",
+    "code": "1782",
+    "family": "orange",
+    "hex": "#D49D45"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORANGE TART",
+    "code": "1787",
+    "family": "orange",
+    "hex": "#D79345"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPICE BROWN",
+    "code": "1799",
+    "family": "orange",
+    "hex": "#AB8D6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COLOSSEO",
+    "code": "1802",
+    "family": "orange",
+    "hex": "#BD987E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHORE",
+    "code": "1819",
+    "family": "orange",
+    "hex": "#ECE1C7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MILKY WAY",
+    "code": "1832",
+    "family": "neutral",
+    "hex": "#E7DFCD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IDENTITY",
+    "code": "1859",
+    "family": "orange",
+    "hex": "#CFC0A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARMY GREY",
+    "code": "1860",
+    "family": "orange",
+    "hex": "#AA9B83"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANONYMOUS",
+    "code": "1864",
+    "family": "orange",
+    "hex": "#A68D6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CITRINE",
+    "code": "1866",
+    "family": "orange",
+    "hex": "#FFD396"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WILD DAHLIA",
+    "code": "1867",
+    "family": "orange",
+    "hex": "#FCD6AD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SENSE",
+    "code": "1875",
+    "family": "neutral",
+    "hex": "#E6DFCE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WILD EARL",
+    "code": "1876",
+    "family": "neutral",
+    "hex": "#D4CBB9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEBBLESTONE",
+    "code": "1877",
+    "family": "neutral",
+    "hex": "#96938B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HEATHER BEIGE",
+    "code": "1878",
+    "family": "neutral",
+    "hex": "#A29385"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORANGUTAN",
+    "code": "1882",
+    "family": "orange",
+    "hex": "#FDD9BA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM YELLOW",
+    "code": "1883",
+    "family": "orange",
+    "hex": "#FCE1B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARROT CORN",
+    "code": "1886",
+    "family": "orange",
+    "hex": "#FEE199"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUDDY WATER",
+    "code": "1892",
+    "family": "orange",
+    "hex": "#95806D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRONT",
+    "code": "1899",
+    "family": "neutral",
+    "hex": "#716F6A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHALK OCHRE",
+    "code": "1909",
+    "family": "orange",
+    "hex": "#C49F71"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VARM JORD",
+    "code": "1912",
+    "family": "orange",
+    "hex": "#978877"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER BROWN",
+    "code": "1916",
+    "family": "neutral",
+    "hex": "#80766A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WINTER MIST",
+    "code": "1926",
+    "family": "neutral",
+    "hex": "#C8C6BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STONE",
+    "code": "1927",
+    "family": "neutral",
+    "hex": "#D1CEC6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER SNOW",
+    "code": "1928",
+    "family": "neutral",
+    "hex": "#E5E2D8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NUTMEG",
+    "code": "1929",
+    "family": "neutral",
+    "hex": "#A19485"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOUNGE",
+    "code": "1930",
+    "family": "orange",
+    "hex": "#AF9478"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CASHEW",
+    "code": "1931",
+    "family": "neutral",
+    "hex": "#E3DDCD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TEA LEAVES",
+    "code": "1938",
+    "family": "orange",
+    "hex": "#BBAB92"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SANDBEIGE",
+    "code": "1939",
+    "family": "neutral",
+    "hex": "#B7AD9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWEET PEACH",
+    "code": "1951",
+    "family": "orange",
+    "hex": "#EFCDAE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CINNAMON ORANGE",
+    "code": "1959",
+    "family": "orange",
+    "hex": "#A56D4C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SADAF",
+    "code": "1964",
+    "family": "orange",
+    "hex": "#EDDDC6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GINGER TEA",
+    "code": "1965",
+    "family": "orange",
+    "hex": "#DDCEA5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TEAL BEIGE",
+    "code": "1966",
+    "family": "orange",
+    "hex": "#F0D5AC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OBJECTIVE",
+    "code": "1973",
+    "family": "neutral",
+    "hex": "#BFBCB2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN WALNUT",
+    "code": "1974",
+    "family": "orange",
+    "hex": "#927A5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OAK SAND",
+    "code": "1987",
+    "family": "orange",
+    "hex": "#CD965B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RICH CLAY",
+    "code": "1989",
+    "family": "orange",
+    "hex": "#DBD0B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MEMENTO",
+    "code": "1991",
+    "family": "orange",
+    "hex": "#BFA47F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH AUTUMN",
+    "code": "1993",
+    "family": "orange",
+    "hex": "#BE9459"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING CHAMPAGNE",
+    "code": "1998",
+    "family": "orange",
+    "hex": "#DFCCAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAVANNA SUNSET",
+    "code": "20046",
+    "family": "orange",
+    "hex": "#AF8A76"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUSHING PEACH",
+    "code": "20047",
+    "family": "orange",
+    "hex": "#C4A591"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILKY PINK",
+    "code": "20054",
+    "family": "neutral",
+    "hex": "#BDA69F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSTY ROSE",
+    "code": "20055",
+    "family": "orange",
+    "hex": "#A0847A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTIQUE BRASS",
+    "code": "2011",
+    "family": "orange",
+    "hex": "#BD9683"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MY BEIRUT",
+    "code": "20116",
+    "family": "orange",
+    "hex": "#CBA68F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AMBER RED",
+    "code": "20118",
+    "family": "orange",
+    "hex": "#9B6C5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TRANSPARENT PINK",
+    "code": "20119",
+    "family": "neutral",
+    "hex": "#DBCEC0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORGANIC RED",
+    "code": "20120",
+    "family": "orange",
+    "hex": "#987A6A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAYDREAM",
+    "code": "20142",
+    "family": "neutral",
+    "hex": "#806A62"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIVELY RED",
+    "code": "20143",
+    "family": "red",
+    "hex": "#A87362"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GROUNDED RED",
+    "code": "20144",
+    "family": "orange",
+    "hex": "#92695A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WISDOM",
+    "code": "20145",
+    "family": "neutral",
+    "hex": "#615957"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROMANCE PINK",
+    "code": "2015",
+    "family": "neutral",
+    "hex": "#E7D2CB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ONE COLOUR",
+    "code": "20157",
+    "family": "orange",
+    "hex": "#C48F73"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MELLOW",
+    "code": "20162",
+    "family": "orange",
+    "hex": "#8B7467"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WELCOMING RED",
+    "code": "20167",
+    "family": "red",
+    "hex": "#A06C5E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THOUGHTFUL",
+    "code": "20184",
+    "family": "orange",
+    "hex": "#B5A395"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRIENDLY PINK",
+    "code": "20185",
+    "family": "neutral",
+    "hex": "#C5B5A7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAVENDER TOUCH",
+    "code": "20186",
+    "family": "neutral",
+    "hex": "#BBB2AC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE IVORY",
+    "code": "20192",
+    "family": "neutral",
+    "hex": "#D5CAC2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEEP FOREST",
+    "code": "20193",
+    "family": "red",
+    "hex": "#735256"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STATEMENT RED",
+    "code": "20207",
+    "family": "red",
+    "hex": "#A6544A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POETRY RED",
+    "code": "20208",
+    "family": "red",
+    "hex": "#9B6156"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUTED CORAL",
+    "code": "20217",
+    "family": "red",
+    "hex": "#BB7D69"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HEALING LAVENDER",
+    "code": "20218",
+    "family": "neutral",
+    "hex": "#A59D9A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PATINA GREY",
+    "code": "20219",
+    "family": "neutral",
+    "hex": "#B6B2B0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POWDERY GREY",
+    "code": "20226",
+    "family": "neutral",
+    "hex": "#C0BBB3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MELTED GREY",
+    "code": "20227",
+    "family": "neutral",
+    "hex": "#ACA69E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UMBER GREY",
+    "code": "20228",
+    "family": "neutral",
+    "hex": "#99938C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZY GREY",
+    "code": "20229",
+    "family": "neutral",
+    "hex": "#86817C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM SILHOUETTE",
+    "code": "20230",
+    "family": "neutral",
+    "hex": "#746E68"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TAWNY EARTH",
+    "code": "20235",
+    "family": "red",
+    "hex": "#9F6251"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRUiTY ORANGE",
+    "code": "20236",
+    "family": "orange",
+    "hex": "#E6B193"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN APRICOT",
+    "code": "20237",
+    "family": "orange",
+    "hex": "#FCD7BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VITAL ORANGE",
+    "code": "20239",
+    "family": "orange",
+    "hex": "#F29A6C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT MOCHA",
+    "code": "2024",
+    "family": "orange",
+    "hex": "#BFA795"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWEET ORANGE",
+    "code": "20240",
+    "family": "orange",
+    "hex": "#F5B591"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURNT ORANGE",
+    "code": "20241",
+    "family": "orange",
+    "hex": "#A9674A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE VELVET",
+    "code": "20242",
+    "family": "orange",
+    "hex": "#887469"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINKISH RED",
+    "code": "20243",
+    "family": "red",
+    "hex": "#A47F7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CELINE",
+    "code": "20249",
+    "family": "red",
+    "hex": "#E3C0B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK CRUSH",
+    "code": "20250",
+    "family": "red",
+    "hex": "#E3A39C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEAUTY",
+    "code": "20251",
+    "family": "red",
+    "hex": "#C77E77"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHEEKY RED",
+    "code": "20252",
+    "family": "red",
+    "hex": "#B0534F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RED ROSE",
+    "code": "20253",
+    "family": "red",
+    "hex": "#80403E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOVELY CORAL",
+    "code": "20254",
+    "family": "red",
+    "hex": "#E98B7D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FLOWERING PINK",
+    "code": "20255",
+    "family": "red",
+    "hex": "#FABBB4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BALMY PINK",
+    "code": "20256",
+    "family": "red",
+    "hex": "#B98D82"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUBI PINK",
+    "code": "20257",
+    "family": "red",
+    "hex": "#B46962"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIVELY ORANGE",
+    "code": "20258",
+    "family": "orange",
+    "hex": "#F8C8A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RIPE PEACH",
+    "code": "20259",
+    "family": "orange",
+    "hex": "#F1B792"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TANGERINE",
+    "code": "2030",
+    "family": "orange",
+    "hex": "#F2C3A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORAL",
+    "code": "2031",
+    "family": "red",
+    "hex": "#E7BFB6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK AMBIENCE",
+    "code": "20362",
+    "family": "orange",
+    "hex": "#CFAF9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT GRANITE",
+    "code": "2040",
+    "family": "orange",
+    "hex": "#D3B9A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUSH PINK",
+    "code": "2046",
+    "family": "red",
+    "hex": "#E9BEB3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TERRACOTTA ORANGE",
+    "code": "2048",
+    "family": "orange",
+    "hex": "#C28B6E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PANGOLIN",
+    "code": "2061",
+    "family": "orange",
+    "hex": "#8D5740"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAMASCUS DUSK",
+    "code": "2086",
+    "family": "orange",
+    "hex": "#CCA790"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROMA",
+    "code": "2087",
+    "family": "orange",
+    "hex": "#B48368"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT VENUS",
+    "code": "2089",
+    "family": "orange",
+    "hex": "#E6D0C6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POWER PUFF",
+    "code": "2092",
+    "family": "orange",
+    "hex": "#BA8A7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURNED SUGAR",
+    "code": "2097",
+    "family": "red",
+    "hex": "#7C5E5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TEA FLOWER",
+    "code": "2104",
+    "family": "neutral",
+    "hex": "#E3DED5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LINEN GREY",
+    "code": "2105",
+    "family": "neutral",
+    "hex": "#D5D1C9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YOGA",
+    "code": "2110",
+    "family": "neutral",
+    "hex": "#7F7570"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURNED TERRACOTTA",
+    "code": "2111",
+    "family": "red",
+    "hex": "#9E6E63"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BOLOGNA",
+    "code": "2115",
+    "family": "red",
+    "hex": "#9C4B49"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACH BLUSH",
+    "code": "2128",
+    "family": "orange",
+    "hex": "#F2C5B0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FIRE BRICK",
+    "code": "2131",
+    "family": "orange",
+    "hex": "#C8785D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FLAX",
+    "code": "2132",
+    "family": "red",
+    "hex": "#AA5A44"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COCO BERRY",
+    "code": "2133",
+    "family": "red",
+    "hex": "#D39689"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COFFEE",
+    "code": "2149",
+    "family": "neutral",
+    "hex": "#524240"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SCENT",
+    "code": "2168",
+    "family": "neutral",
+    "hex": "#D8CAC2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AROMA",
+    "code": "2169",
+    "family": "neutral",
+    "hex": "#C5B1A8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORIENTAL RED",
+    "code": "2185",
+    "family": "red",
+    "hex": "#C34444"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TIRAMISU",
+    "code": "2201",
+    "family": "neutral",
+    "hex": "#A3978D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUGARTOP MOUNTAIN",
+    "code": "2202",
+    "family": "neutral",
+    "hex": "#B9ADA7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAMMERED IRON",
+    "code": "2205",
+    "family": "neutral",
+    "hex": "#B6A99D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOW STONE",
+    "code": "2206",
+    "family": "orange",
+    "hex": "#F6BE79"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RED CORALL",
+    "code": "2212",
+    "family": "red",
+    "hex": "#BD8573"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACH CHOCOLATE",
+    "code": "2218",
+    "family": "red",
+    "hex": "#D79A86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HIGHLIGHTS",
+    "code": "2221",
+    "family": "red",
+    "hex": "#B6807B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INDI PINK",
+    "code": "2224",
+    "family": "orange",
+    "hex": "#D1B9AA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TUSCANY",
+    "code": "2225",
+    "family": "orange",
+    "hex": "#D2A993"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VISION",
+    "code": "2228",
+    "family": "neutral",
+    "hex": "#F0EBE2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNSET BROWN",
+    "code": "2237",
+    "family": "orange",
+    "hex": "#DA9E7D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BERG",
+    "code": "2271",
+    "family": "neutral",
+    "hex": "#6D635C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEEP SOIL",
+    "code": "2300",
+    "family": "neutral",
+    "hex": "#7E6A62"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORANGERY",
+    "code": "2306",
+    "family": "orange",
+    "hex": "#FBCDAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARAMEL",
+    "code": "2307",
+    "family": "orange",
+    "hex": "#BE7D5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NEW YORK",
+    "code": "2336",
+    "family": "neutral",
+    "hex": "#908681"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REDDISH BROWN",
+    "code": "2337",
+    "family": "red",
+    "hex": "#8F4B43"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOLID",
+    "code": "2363",
+    "family": "neutral",
+    "hex": "#81746C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "Oakwood",
+    "code": "2364",
+    "family": "orange",
+    "hex": "#957F72"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLISS",
+    "code": "2374",
+    "family": "orange",
+    "hex": "#F8DFD3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHOCOLATE",
+    "code": "2392",
+    "family": "orange",
+    "hex": "#6A5044"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER PINK",
+    "code": "2396",
+    "family": "neutral",
+    "hex": "#F4E8DF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROUGE",
+    "code": "2401",
+    "family": "red",
+    "hex": "#9D5F55"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SALSA",
+    "code": "2452",
+    "family": "red",
+    "hex": "#B54E45"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COTTON CANDY",
+    "code": "2453",
+    "family": "neutral",
+    "hex": "#F5E0D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK ZEN",
+    "code": "2454",
+    "family": "red",
+    "hex": "#F3A5A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PUNCH",
+    "code": "2456",
+    "family": "red",
+    "hex": "#DE7569"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLD FRESCO",
+    "code": "2458",
+    "family": "red",
+    "hex": "#B8928C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PLUM LIPS",
+    "code": "2459",
+    "family": "red",
+    "hex": "#B2706A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BELLA",
+    "code": "2489",
+    "family": "orange",
+    "hex": "#D9926D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EXOTIX",
+    "code": "2490",
+    "family": "orange",
+    "hex": "#AA765D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "QUARTZ PINK",
+    "code": "2493",
+    "family": "orange",
+    "hex": "#E8BFB0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURDAN",
+    "code": "2495",
+    "family": "orange",
+    "hex": "#EB895C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SANDSTONE",
+    "code": "2496",
+    "family": "neutral",
+    "hex": "#CCC1B4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEASHELL",
+    "code": "2499",
+    "family": "neutral",
+    "hex": "#CEC5B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COTTONWOOD",
+    "code": "2500",
+    "family": "neutral",
+    "hex": "#8A7E74"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SANDY PINK",
+    "code": "2504",
+    "family": "orange",
+    "hex": "#DFC6B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TORNEROSE",
+    "code": "2521",
+    "family": "neutral",
+    "hex": "#D6C2B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FEATHER",
+    "code": "2524",
+    "family": "neutral",
+    "hex": "#DFD7CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSKY PINK",
+    "code": "2526",
+    "family": "orange",
+    "hex": "#CEB9AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INNOCENCE",
+    "code": "2536",
+    "family": "neutral",
+    "hex": "#EAD9CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SMOOTH LATTE",
+    "code": "2542",
+    "family": "red",
+    "hex": "#D0A79F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROAST COFFEE",
+    "code": "2549",
+    "family": "neutral",
+    "hex": "#574840"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOUNTAIN SUNSET",
+    "code": "2561",
+    "family": "orange",
+    "hex": "#E27744"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLAUDIO",
+    "code": "2571",
+    "family": "orange",
+    "hex": "#DCC5B5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WINK TAFFY",
+    "code": "2572",
+    "family": "orange",
+    "hex": "#F8CBB8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROSETTA STONE",
+    "code": "2573",
+    "family": "neutral",
+    "hex": "#CBC5BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TROPICAL RED",
+    "code": "2576",
+    "family": "red",
+    "hex": "#975343"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEAT",
+    "code": "2587",
+    "family": "red",
+    "hex": "#C46854"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARTIST CLAY",
+    "code": "2588",
+    "family": "neutral",
+    "hex": "#CBC0B9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NUDE SPICE",
+    "code": "2591",
+    "family": "orange",
+    "hex": "#F9D7CB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLOOMING PINK",
+    "code": "2597",
+    "family": "red",
+    "hex": "#CFA89C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREAMY PINK",
+    "code": "2598",
+    "family": "red",
+    "hex": "#B99388"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREYISH LAVENDER",
+    "code": "2601",
+    "family": "neutral",
+    "hex": "#A49893"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BUTTERFLY",
+    "code": "2602",
+    "family": "red",
+    "hex": "#F3A296"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORAL DUNE",
+    "code": "2604",
+    "family": "red",
+    "hex": "#E26A5E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RHYTHM",
+    "code": "2609",
+    "family": "red",
+    "hex": "#C26057"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINKKINS",
+    "code": "2612",
+    "family": "red",
+    "hex": "#F8CDC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AMBER RUSH",
+    "code": "2613",
+    "family": "red",
+    "hex": "#CE958F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PATISSERIE",
+    "code": "2615",
+    "family": "red",
+    "hex": "#F7B9B3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROSE BASKET",
+    "code": "2619",
+    "family": "red",
+    "hex": "#E4AEA9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MONROE",
+    "code": "2625",
+    "family": "red",
+    "hex": "#AC4546"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BROWN SCRIPT",
+    "code": "2630",
+    "family": "red",
+    "hex": "#8E6A66"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RICH KASHMIR",
+    "code": "2711",
+    "family": "neutral",
+    "hex": "#6A605C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RED MAPLE",
+    "code": "2727",
+    "family": "red",
+    "hex": "#795956"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HIBISCUS",
+    "code": "2731",
+    "family": "red",
+    "hex": "#9C5353"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEEP MOCCA",
+    "code": "2732",
+    "family": "neutral",
+    "hex": "#5C5853"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RED BRICK",
+    "code": "2762",
+    "family": "red",
+    "hex": "#A67E75"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUSTIKK TERRACOTTA",
+    "code": "2771",
+    "family": "orange",
+    "hex": "#9F7D6A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DECO PINK",
+    "code": "2782",
+    "family": "orange",
+    "hex": "#DBC4B7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUDDY",
+    "code": "2794",
+    "family": "red",
+    "hex": "#6F4C48"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STEADY BROWN",
+    "code": "2803",
+    "family": "red",
+    "hex": "#7B453F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY MOONSTONE",
+    "code": "2806",
+    "family": "neutral",
+    "hex": "#92867D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEVEGELSE",
+    "code": "2845",
+    "family": "orange",
+    "hex": "#D4BEB5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WINERY",
+    "code": "2846",
+    "family": "red",
+    "hex": "#755252"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE PINK",
+    "code": "2852",
+    "family": "orange",
+    "hex": "#AA948B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM BLUSH",
+    "code": "2856",
+    "family": "red",
+    "hex": "#AB8073"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHISPERING RED",
+    "code": "2859",
+    "family": "red",
+    "hex": "#985F56"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MEXICO",
+    "code": "288",
+    "family": "orange",
+    "hex": "#B99E6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOPHISTICATED RED",
+    "code": "2951",
+    "family": "red",
+    "hex": "#7B5953"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELIGHTFUL PINK",
+    "code": "2992",
+    "family": "orange",
+    "hex": "#CBAB9D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KILIM",
+    "code": "2993",
+    "family": "red",
+    "hex": "#714F44"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HEAT",
+    "code": "2994",
+    "family": "red",
+    "hex": "#995F4D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSTY RED",
+    "code": "2995",
+    "family": "red",
+    "hex": "#806159"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FLINT",
+    "code": "3003",
+    "family": "neutral",
+    "hex": "#D3D0CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KNIGHT",
+    "code": "3009",
+    "family": "neutral",
+    "hex": "#C0BCBB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ZIRCON",
+    "code": "3014",
+    "family": "neutral",
+    "hex": "#C9C0C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PETAL PINK",
+    "code": "3021",
+    "family": "red",
+    "hex": "#EDCDCD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLACK PEARL",
+    "code": "3022",
+    "family": "neutral",
+    "hex": "#85807F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COOL ASH",
+    "code": "3037",
+    "family": "neutral",
+    "hex": "#C6C3C5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHADOW PURPLE",
+    "code": "3047",
+    "family": "neutral",
+    "hex": "#94888F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROSE LEAF",
+    "code": "3114",
+    "family": "other",
+    "hex": "#C28597"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MAGIC POWDER",
+    "code": "3115",
+    "family": "red",
+    "hex": "#DCB0BB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEACH BLOSSOM",
+    "code": "3118",
+    "family": "violet",
+    "hex": "#C69DB0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE MALVA",
+    "code": "3144",
+    "family": "neutral",
+    "hex": "#F0ECE6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DREAM",
+    "code": "3154",
+    "family": "neutral",
+    "hex": "#ECEAEE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIDNIGHT",
+    "code": "3165",
+    "family": "neutral",
+    "hex": "#615B5B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JASMINE",
+    "code": "3178",
+    "family": "neutral",
+    "hex": "#E0D7D3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROSE PETALS",
+    "code": "3180",
+    "family": "neutral",
+    "hex": "#F2E5E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ENGLISH ROSE",
+    "code": "3183",
+    "family": "neutral",
+    "hex": "#F2E1DF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ELDERBERRY CRUSH",
+    "code": "3185",
+    "family": "red",
+    "hex": "#B35668"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PASHMINA",
+    "code": "3186",
+    "family": "red",
+    "hex": "#B49396"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAVENDER DREAM",
+    "code": "3189",
+    "family": "neutral",
+    "hex": "#CEC2CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NEWBORN",
+    "code": "3191",
+    "family": "neutral",
+    "hex": "#DACFDA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FLUID LILY",
+    "code": "3201",
+    "family": "neutral",
+    "hex": "#EFE4E4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TOMATO",
+    "code": "3203",
+    "family": "red",
+    "hex": "#BD707B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT EGGPLANT",
+    "code": "3206",
+    "family": "neutral",
+    "hex": "#9D9697"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK VELVET",
+    "code": "3207",
+    "family": "neutral",
+    "hex": "#70666C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FLORA WHITE",
+    "code": "3208",
+    "family": "neutral",
+    "hex": "#EEE9E9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHIFFON PINK",
+    "code": "3220",
+    "family": "neutral",
+    "hex": "#E1D1CF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VELVET PINK",
+    "code": "3221",
+    "family": "neutral",
+    "hex": "#B4A3A3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BERRY CRUSH",
+    "code": "3226",
+    "family": "red",
+    "hex": "#C6838D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VOGUE HAZE",
+    "code": "3229",
+    "family": "neutral",
+    "hex": "#C8C4C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BRUSHED GRANITE",
+    "code": "3230",
+    "family": "neutral",
+    "hex": "#A9A6A4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THIMBLE",
+    "code": "3231",
+    "family": "neutral",
+    "hex": "#969291"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CANTAY",
+    "code": "3241",
+    "family": "red",
+    "hex": "#F1CECF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE PEACH",
+    "code": "3242",
+    "family": "red",
+    "hex": "#F1BDC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BERMUDA PINK",
+    "code": "3243",
+    "family": "red",
+    "hex": "#EFAAB3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TUTU PINK",
+    "code": "3244",
+    "family": "red",
+    "hex": "#E794A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK PROMISS",
+    "code": "3245",
+    "family": "red",
+    "hex": "#E1BFC1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FIERY CRUSH",
+    "code": "3247",
+    "family": "red",
+    "hex": "#D77386"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JE T'AIME",
+    "code": "3251",
+    "family": "red",
+    "hex": "#A25764"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE ROYALE",
+    "code": "3298",
+    "family": "neutral",
+    "hex": "#A795A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LITTLE PRINCESS",
+    "code": "3302",
+    "family": "neutral",
+    "hex": "#EDE1E4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NIGHT OWL",
+    "code": "3308",
+    "family": "neutral",
+    "hex": "#726D6C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELICATE PINK",
+    "code": "3311",
+    "family": "neutral",
+    "hex": "#E0DADB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THOUGHT",
+    "code": "3323",
+    "family": "neutral",
+    "hex": "#5E5457"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RUBIN",
+    "code": "3324",
+    "family": "red",
+    "hex": "#895355"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOVEMENT",
+    "code": "3325",
+    "family": "neutral",
+    "hex": "#B2A3A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "URSULA",
+    "code": "3331",
+    "family": "violet",
+    "hex": "#936D80"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSTY PURPLE",
+    "code": "3343",
+    "family": "neutral",
+    "hex": "#7D6668"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SLATE LAVENDER",
+    "code": "3377",
+    "family": "neutral",
+    "hex": "#8E8687"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK CLAY",
+    "code": "3404",
+    "family": "red",
+    "hex": "#AC8783"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RIPE",
+    "code": "3414",
+    "family": "neutral",
+    "hex": "#726D72"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK PLUM",
+    "code": "3437",
+    "family": "neutral",
+    "hex": "#A08F90"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CUTE",
+    "code": "3438",
+    "family": "neutral",
+    "hex": "#DFD0D3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK LAVENDER",
+    "code": "3439",
+    "family": "neutral",
+    "hex": "#9F9198"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRAPE",
+    "code": "3440",
+    "family": "neutral",
+    "hex": "#958293"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLOUDY LAVENDER",
+    "code": "3441",
+    "family": "neutral",
+    "hex": "#ACA3AB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHALKY PINK",
+    "code": "3442",
+    "family": "neutral",
+    "hex": "#C9B8B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FIG FRUIT",
+    "code": "3443",
+    "family": "neutral",
+    "hex": "#BAA7A8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BOUQUET",
+    "code": "3444",
+    "family": "neutral",
+    "hex": "#B6AAAE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ASH VIOLET",
+    "code": "3445",
+    "family": "neutral",
+    "hex": "#7B7275"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PINK LILAC",
+    "code": "3446",
+    "family": "neutral",
+    "hex": "#C8B9BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DREAMY PINK",
+    "code": "3447",
+    "family": "red",
+    "hex": "#EFC9CA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROSY CHEEKS",
+    "code": "3448",
+    "family": "red",
+    "hex": "#DFAAB2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JOYFUL PINK",
+    "code": "3449",
+    "family": "red",
+    "hex": "#D88591"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE TWIST",
+    "code": "3450",
+    "family": "violet",
+    "hex": "#A984A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FESTIVE PURPLE",
+    "code": "3451",
+    "family": "violet",
+    "hex": "#91708D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RASBERRY PINK",
+    "code": "3452",
+    "family": "red",
+    "hex": "#C27174"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIVID RASBERRY",
+    "code": "3453",
+    "family": "other",
+    "hex": "#9F586F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET BLOSSOM",
+    "code": "3454",
+    "family": "violet",
+    "hex": "#AB8296"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET DAHLIA",
+    "code": "3455",
+    "family": "violet",
+    "hex": "#7E596C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHEERFUL LAVENDER",
+    "code": "3456",
+    "family": "neutral",
+    "hex": "#B89CB7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAZZELING VIOLET",
+    "code": "3457",
+    "family": "neutral",
+    "hex": "#755971"
+  },
+  {
+    "brand": "Jotun",
+    "name": "384 HVIT NARCISS - exterior",
+    "code": "384",
+    "family": "orange",
+    "hex": "#F5EAD5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT GREY",
+    "code": "394",
+    "family": "neutral",
+    "hex": "#AFA99C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MISTRAL",
+    "code": "4011",
+    "family": "neutral",
+    "hex": "#D7DDDF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BAFA",
+    "code": "4016",
+    "family": "neutral",
+    "hex": "#C9D9DE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PILASTER BLUE",
+    "code": "4017",
+    "family": "neutral",
+    "hex": "#9CAAB2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE PEARL",
+    "code": "4046",
+    "family": "neutral",
+    "hex": "#CCD8DE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK CHIMNEY",
+    "code": "4056",
+    "family": "neutral",
+    "hex": "#5B5C5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLASSIC BLUE",
+    "code": "4062",
+    "family": "neutral",
+    "hex": "#B8C0CA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MISTY SEA",
+    "code": "4067",
+    "family": "neutral",
+    "hex": "#B8BEC2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CELESTIAL",
+    "code": "4069",
+    "family": "neutral",
+    "hex": "#A0ACB6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TROPEZ",
+    "code": "4071",
+    "family": "neutral",
+    "hex": "#8B9AA7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOON REFLECTION",
+    "code": "4072",
+    "family": "blue",
+    "hex": "#637989"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GARDA BLÅ",
+    "code": "4081",
+    "family": "blue",
+    "hex": "#3D4E86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STØVBLÅ",
+    "code": "4091",
+    "family": "neutral",
+    "hex": "#B3BFC8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLEAR BLUE",
+    "code": "4093",
+    "family": "neutral",
+    "hex": "#D9E6EB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHALLOW WAVE",
+    "code": "4094",
+    "family": "blue",
+    "hex": "#C4DBE9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BAYSIDE BLUE",
+    "code": "4096",
+    "family": "blue",
+    "hex": "#95B6CA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SKY SAFARI",
+    "code": "4098",
+    "family": "blue",
+    "hex": "#66899C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOLITUDE",
+    "code": "4099",
+    "family": "neutral",
+    "hex": "#D5D3D8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ETERNAL BLUE",
+    "code": "4108",
+    "family": "blue",
+    "hex": "#A7D2E7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GUSTAVIAN BLUE",
+    "code": "4109",
+    "family": "neutral",
+    "hex": "#9DA9B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORVUS BLACK",
+    "code": "4116",
+    "family": "neutral",
+    "hex": "#3E3E3D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TREND",
+    "code": "4136",
+    "family": "neutral",
+    "hex": "#C2BEC6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TAXI",
+    "code": "4139",
+    "family": "neutral",
+    "hex": "#999FA1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHADOW BLACK",
+    "code": "4143",
+    "family": "neutral",
+    "hex": "#575B67"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LILY WINE",
+    "code": "4144",
+    "family": "blue",
+    "hex": "#8293B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ULTRA VIOLET",
+    "code": "4148",
+    "family": "blue",
+    "hex": "#889CC9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CALLIE PURPLE",
+    "code": "4149",
+    "family": "neutral",
+    "hex": "#B8AFC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LUNAR PLUM",
+    "code": "4150",
+    "family": "blue",
+    "hex": "#9FB5E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLÅMANN",
+    "code": "4153",
+    "family": "neutral",
+    "hex": "#89959D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAVENDAR WHIP",
+    "code": "4154",
+    "family": "blue",
+    "hex": "#98A8C7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWIFT",
+    "code": "4155",
+    "family": "blue",
+    "hex": "#A1B6C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AMAZON TEAL",
+    "code": "4159",
+    "family": "blue",
+    "hex": "#5E73AA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWEET PEACOCK",
+    "code": "4161",
+    "family": "blue",
+    "hex": "#0083BB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POOL SIDE",
+    "code": "4162",
+    "family": "blue",
+    "hex": "#87BBDA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE LAGOON",
+    "code": "4164",
+    "family": "blue",
+    "hex": "#6CA4D5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GERANIUM",
+    "code": "4168",
+    "family": "blue",
+    "hex": "#7185B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VOGUE",
+    "code": "4175",
+    "family": "neutral",
+    "hex": "#B5C3C9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEW GREY",
+    "code": "4176",
+    "family": "neutral",
+    "hex": "#D2D1D2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HEATH VIOLET",
+    "code": "4177",
+    "family": "neutral",
+    "hex": "#D0D7DE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GLADIOLA",
+    "code": "4178",
+    "family": "blue",
+    "hex": "#BFCEE1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET BELLFLOWER",
+    "code": "4182",
+    "family": "blue",
+    "hex": "#A6A6C6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPEKTER",
+    "code": "4184",
+    "family": "blue",
+    "hex": "#829ED4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORCHID MUSK",
+    "code": "4197",
+    "family": "blue",
+    "hex": "#8D8FB0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWISS IRIS",
+    "code": "4198",
+    "family": "blue",
+    "hex": "#B3D2E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT LAVENDER",
+    "code": "4199",
+    "family": "neutral",
+    "hex": "#C7C8CC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAMAD",
+    "code": "4200",
+    "family": "neutral",
+    "hex": "#C0C6C9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PARROT BLUE",
+    "code": "4202",
+    "family": "blue",
+    "hex": "#4486C4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TAALUK",
+    "code": "4214",
+    "family": "violet",
+    "hex": "#786087"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOLID BLUE",
+    "code": "4217",
+    "family": "blue",
+    "hex": "#0C597C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DIM BLUE",
+    "code": "4221",
+    "family": "neutral",
+    "hex": "#666D73"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAMA",
+    "code": "4223",
+    "family": "blue",
+    "hex": "#86A0B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROYAL BLUE",
+    "code": "4224",
+    "family": "blue",
+    "hex": "#23507B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORNFLOWER",
+    "code": "4234",
+    "family": "blue",
+    "hex": "#2B98CA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALICE BLUE",
+    "code": "4241",
+    "family": "blue",
+    "hex": "#6A89A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE CANVAS",
+    "code": "4248",
+    "family": "blue",
+    "hex": "#748C9D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PASSIONATE PURPLE",
+    "code": "4258",
+    "family": "blue",
+    "hex": "#6F7FA1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET PEACE",
+    "code": "4326",
+    "family": "blue",
+    "hex": "#CCDAEB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER BLUE",
+    "code": "4345",
+    "family": "blue",
+    "hex": "#778A9E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET",
+    "code": "4392",
+    "family": "violet",
+    "hex": "#957AA1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WIZARD'S CAPE",
+    "code": "4395",
+    "family": "blue",
+    "hex": "#2266A1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COTTON SKY",
+    "code": "4397",
+    "family": "neutral",
+    "hex": "#CEDFEB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAIN DROPS",
+    "code": "4398",
+    "family": "neutral",
+    "hex": "#B7C8D4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE ASH",
+    "code": "4399",
+    "family": "neutral",
+    "hex": "#D8E8EC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE MARINE",
+    "code": "4400",
+    "family": "blue",
+    "hex": "#384B5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STONEWASH DENIM",
+    "code": "4401",
+    "family": "blue",
+    "hex": "#C0DDE9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILENT FALL",
+    "code": "4402",
+    "family": "neutral",
+    "hex": "#CFD2E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIDNIGHT BLUE",
+    "code": "4403",
+    "family": "neutral",
+    "hex": "#3D464E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MYSTIC PURPLE",
+    "code": "4415",
+    "family": "neutral",
+    "hex": "#DBDBDC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TEAL ZEN",
+    "code": "4423",
+    "family": "neutral",
+    "hex": "#A5BCC3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHAMELEON",
+    "code": "4424",
+    "family": "neutral",
+    "hex": "#9D9BA2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARCTIC BLUE",
+    "code": "4445",
+    "family": "blue",
+    "hex": "#8FC8E8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REFLECTION",
+    "code": "4446",
+    "family": "neutral",
+    "hex": "#C4D5E1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MUSK",
+    "code": "4447",
+    "family": "neutral",
+    "hex": "#E8E5EB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT LILAC",
+    "code": "4448",
+    "family": "neutral",
+    "hex": "#DCD5E6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THOUSAND NIGHTS",
+    "code": "4454",
+    "family": "neutral",
+    "hex": "#DFE5E5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MEGA PIPE",
+    "code": "4457",
+    "family": "neutral",
+    "hex": "#A9B0B4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALLADIN",
+    "code": "4468",
+    "family": "neutral",
+    "hex": "#C1CDD4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLÅKLOKKE",
+    "code": "4469",
+    "family": "neutral",
+    "hex": "#949A9F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DECO BLUE",
+    "code": "4477",
+    "family": "neutral",
+    "hex": "#525C64"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET DREAMS",
+    "code": "4488",
+    "family": "neutral",
+    "hex": "#C9B9D5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MARINE BLUE",
+    "code": "4489",
+    "family": "blue",
+    "hex": "#1F526D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELFT",
+    "code": "4490",
+    "family": "blue",
+    "hex": "#9DB9C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHERRY SWIFT",
+    "code": "4492",
+    "family": "neutral",
+    "hex": "#EBEBEA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SYRIN",
+    "code": "4496",
+    "family": "neutral",
+    "hex": "#C2C0C4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AMETHYNE",
+    "code": "4497",
+    "family": "neutral",
+    "hex": "#B4A2C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE CANDY",
+    "code": "4498",
+    "family": "neutral",
+    "hex": "#9C8BA9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "URBAN LIGHT",
+    "code": "4507",
+    "family": "neutral",
+    "hex": "#DDE5EC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INGLOT",
+    "code": "4508",
+    "family": "blue",
+    "hex": "#C4D4EB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NAUTICA",
+    "code": "4514",
+    "family": "blue",
+    "hex": "#64B3DD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT MASCULINITY",
+    "code": "4515",
+    "family": "blue",
+    "hex": "#7399B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH FEEL",
+    "code": "4518",
+    "family": "blue",
+    "hex": "#C5DCEB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SLEEPLESS NIGHT",
+    "code": "4519",
+    "family": "blue",
+    "hex": "#AECFEA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PAIGE",
+    "code": "4520",
+    "family": "neutral",
+    "hex": "#E5E9EA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIDNIGHT FLOSS",
+    "code": "4521",
+    "family": "blue",
+    "hex": "#AFC2E0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURPLE SHADE",
+    "code": "4523",
+    "family": "blue",
+    "hex": "#738DC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIOLET SEA",
+    "code": "4525",
+    "family": "blue",
+    "hex": "#5A6D99"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE HARMONY",
+    "code": "4594",
+    "family": "neutral",
+    "hex": "#6B717C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THUNDER BLUE",
+    "code": "4601",
+    "family": "neutral",
+    "hex": "#869192"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EVENING LIGHT",
+    "code": "4618",
+    "family": "neutral",
+    "hex": "#77838C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DENIM BLUE",
+    "code": "4619",
+    "family": "blue",
+    "hex": "#677E8E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PIPER GREY",
+    "code": "4622",
+    "family": "neutral",
+    "hex": "#78767B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK INDIGO",
+    "code": "4623",
+    "family": "neutral",
+    "hex": "#5D5A63"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WARM BLUE",
+    "code": "4624",
+    "family": "neutral",
+    "hex": "#90969F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NORDIC SEAS",
+    "code": "4625",
+    "family": "blue",
+    "hex": "#4D6475"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAIN SKY",
+    "code": "4627",
+    "family": "neutral",
+    "hex": "#D3DBE0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MATT SILVER",
+    "code": "4629",
+    "family": "neutral",
+    "hex": "#82878B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ELEGANT BLUE",
+    "code": "4638",
+    "family": "neutral",
+    "hex": "#657078"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILKY BLUE",
+    "code": "4666",
+    "family": "neutral",
+    "hex": "#D2DADB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICE LILAC",
+    "code": "4684",
+    "family": "neutral",
+    "hex": "#A2A2AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NIGHT SHADOW",
+    "code": "4686",
+    "family": "blue",
+    "hex": "#3B4760"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THUNDER",
+    "code": "4687",
+    "family": "blue",
+    "hex": "#565E75"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE VIEW",
+    "code": "4691",
+    "family": "neutral",
+    "hex": "#939BAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT ANTIQUE",
+    "code": "471",
+    "family": "neutral",
+    "hex": "#EAE5DA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEW BLUE",
+    "code": "4710",
+    "family": "neutral",
+    "hex": "#909799"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOPHISTICATED BLUE",
+    "code": "4744",
+    "family": "neutral",
+    "hex": "#454A4D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARLY RAIN",
+    "code": "486",
+    "family": "neutral",
+    "hex": "#EAE7DB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STATEMENT BLUE",
+    "code": "4863",
+    "family": "blue",
+    "hex": "#395068"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OCEAN AIR",
+    "code": "4894",
+    "family": "neutral",
+    "hex": "#9DAAAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TRUE BLUE",
+    "code": "4947",
+    "family": "blue",
+    "hex": "#426884"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COOL BLUE",
+    "code": "4948",
+    "family": "neutral",
+    "hex": "#CED3D5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZY LAVENDER",
+    "code": "4950",
+    "family": "neutral",
+    "hex": "#838287"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAVENDER BLUE",
+    "code": "4951",
+    "family": "neutral",
+    "hex": "#A0A0A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LILAC SCENT",
+    "code": "4952",
+    "family": "neutral",
+    "hex": "#C0C0C6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT BLUE",
+    "code": "4953",
+    "family": "neutral",
+    "hex": "#8A969F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE VELVET",
+    "code": "4954",
+    "family": "blue",
+    "hex": "#4F5F75"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BRIGHT SKIES",
+    "code": "4955",
+    "family": "blue",
+    "hex": "#195B7E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUEBERRY HEAVEN",
+    "code": "4956",
+    "family": "blue",
+    "hex": "#45517C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AZUR BLUE",
+    "code": "4957",
+    "family": "blue",
+    "hex": "#006795"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT DENIM",
+    "code": "4958",
+    "family": "blue",
+    "hex": "#89A6B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COTTON BLUE",
+    "code": "4959",
+    "family": "blue",
+    "hex": "#7090A1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MORNING GLORY",
+    "code": "4960",
+    "family": "blue",
+    "hex": "#0076AC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POPPY BLUE",
+    "code": "4961",
+    "family": "blue",
+    "hex": "#B4D8E4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VIBRANT BLUE",
+    "code": "4962",
+    "family": "blue",
+    "hex": "#3E9DCE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH",
+    "code": "4963",
+    "family": "blue",
+    "hex": "#97B8CB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BRISK BLUE",
+    "code": "4964",
+    "family": "blue",
+    "hex": "#90BEE2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLOOMING VIOLET",
+    "code": "4976",
+    "family": "violet",
+    "hex": "#8D7D9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROYAL VIOLET",
+    "code": "4977",
+    "family": "blue",
+    "hex": "#6B6490"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SNOW-WHITE",
+    "code": "5001",
+    "family": "neutral",
+    "hex": "#E8EEEB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PERSIAN GREY",
+    "code": "5002",
+    "family": "neutral",
+    "hex": "#7E8183"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SIRROCCO",
+    "code": "5011",
+    "family": "neutral",
+    "hex": "#B2C1C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WISPY GREY",
+    "code": "5028",
+    "family": "neutral",
+    "hex": "#CDD3D2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ST. PAULS BLUE",
+    "code": "5030",
+    "family": "neutral",
+    "hex": "#697477"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PACIFIC DYE",
+    "code": "5039",
+    "family": "neutral",
+    "hex": "#C9DADB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COASTAL WAVE",
+    "code": "5041",
+    "family": "blue",
+    "hex": "#548895"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE TEAL",
+    "code": "5043",
+    "family": "blue",
+    "hex": "#88B3B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICY BLUE",
+    "code": "5044",
+    "family": "neutral",
+    "hex": "#808D92"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TURQUOISE TREASURE",
+    "code": "5054",
+    "family": "blue",
+    "hex": "#BEE7E1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAW DIAMOND",
+    "code": "5063",
+    "family": "neutral",
+    "hex": "#8D9996"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILVER MOON",
+    "code": "5081",
+    "family": "neutral",
+    "hex": "#BBC0C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COVE BLUE",
+    "code": "5086",
+    "family": "blue",
+    "hex": "#56B7D2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY FROST",
+    "code": "5090",
+    "family": "neutral",
+    "hex": "#B6BBBC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BAHER",
+    "code": "5091",
+    "family": "blue",
+    "hex": "#0099BF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MISCHIEVOUS EVENING",
+    "code": "5107",
+    "family": "blue",
+    "hex": "#84A6AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORKLA",
+    "code": "5125",
+    "family": "neutral",
+    "hex": "#A1A6A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICE TURQUOISE",
+    "code": "5136",
+    "family": "blue",
+    "hex": "#BAE2E6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RETROBLUE",
+    "code": "5159",
+    "family": "blue",
+    "hex": "#6F8D9A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FREEDOM",
+    "code": "5167",
+    "family": "neutral",
+    "hex": "#DADFDF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MERMAID GREEN",
+    "code": "5168",
+    "family": "neutral",
+    "hex": "#D3E9E9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER BREEZE",
+    "code": "5169",
+    "family": "blue",
+    "hex": "#82D3DF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHINI",
+    "code": "5180",
+    "family": "neutral",
+    "hex": "#526064"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TRANSPARENT BLUE",
+    "code": "5195",
+    "family": "neutral",
+    "hex": "#E1EDEB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EMPIRE",
+    "code": "520",
+    "family": "neutral",
+    "hex": "#CBCBC9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSKY BLUE",
+    "code": "5200",
+    "family": "neutral",
+    "hex": "#9EADB2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ATLANTIC POOL",
+    "code": "5206",
+    "family": "blue",
+    "hex": "#45BDD1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEA TURTLE",
+    "code": "5208",
+    "family": "blue",
+    "hex": "#008296"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INDUSTRY BLUE",
+    "code": "5222",
+    "family": "neutral",
+    "hex": "#C6D9DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAKE VIEW",
+    "code": "5225",
+    "family": "neutral",
+    "hex": "#BACFCF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARCTIC GREY",
+    "code": "5249",
+    "family": "neutral",
+    "hex": "#919DA0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPACE GREY",
+    "code": "5255",
+    "family": "neutral",
+    "hex": "#6B6F70"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SVALBARD SEA",
+    "code": "5262",
+    "family": "neutral",
+    "hex": "#D0DDDC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHADE OF BLUE",
+    "code": "5267",
+    "family": "blue",
+    "hex": "#94B9C0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BALOR",
+    "code": "5269",
+    "family": "blue",
+    "hex": "#5E7D86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARNIVAL",
+    "code": "5271",
+    "family": "blue",
+    "hex": "#236574"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE CLAY",
+    "code": "5272",
+    "family": "neutral",
+    "hex": "#8F9394"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NEAR DUSK",
+    "code": "5276",
+    "family": "neutral",
+    "hex": "#D4DEDF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "URBAN NILE",
+    "code": "5277",
+    "family": "blue",
+    "hex": "#90CCD6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DAZE BAYOU",
+    "code": "5279",
+    "family": "blue",
+    "hex": "#2EA4B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SURFER BLUE",
+    "code": "5280",
+    "family": "blue",
+    "hex": "#009CB1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EXUDE HONEY",
+    "code": "5281",
+    "family": "blue",
+    "hex": "#4A96A7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MYSTERY BLUE",
+    "code": "5304",
+    "family": "blue",
+    "hex": "#39535B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PIRATE",
+    "code": "5306",
+    "family": "blue",
+    "hex": "#8EC0C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN PRISM",
+    "code": "5341",
+    "family": "neutral",
+    "hex": "#8D9C9F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INDUSTRIAL GREY",
+    "code": "5343",
+    "family": "neutral",
+    "hex": "#8D908F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CADET STEEL",
+    "code": "5351",
+    "family": "blue",
+    "hex": "#85A1AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FUSION",
+    "code": "5362",
+    "family": "blue",
+    "hex": "#4C6B6E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TAR",
+    "code": "5366",
+    "family": "neutral",
+    "hex": "#46494A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SCOOTER",
+    "code": "5397",
+    "family": "blue",
+    "hex": "#618B8C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NORDIC BREEZE",
+    "code": "5452",
+    "family": "neutral",
+    "hex": "#BBC6C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK TEAL",
+    "code": "5454",
+    "family": "neutral",
+    "hex": "#506364"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INDUSTRIAL BLUE",
+    "code": "5455",
+    "family": "blue",
+    "hex": "#4D616C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FREE SPIRIT",
+    "code": "5489",
+    "family": "neutral",
+    "hex": "#6B7E7E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SERENE BLUE",
+    "code": "5490",
+    "family": "neutral",
+    "hex": "#798484"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NATURAL BLUE",
+    "code": "5503",
+    "family": "neutral",
+    "hex": "#88959A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COASTAL BLUE",
+    "code": "5504",
+    "family": "neutral",
+    "hex": "#6D7D83"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IRON BLUE",
+    "code": "5516",
+    "family": "neutral",
+    "hex": "#6F7777"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE WHALE",
+    "code": "5517",
+    "family": "blue",
+    "hex": "#7598A1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ASCOTT",
+    "code": "553",
+    "family": "neutral",
+    "hex": "#C8C3B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COLLECTED BLUE",
+    "code": "5530",
+    "family": "neutral",
+    "hex": "#99A6A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STORM BLUE",
+    "code": "5545",
+    "family": "neutral",
+    "hex": "#7F8B8F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EMERALD BLUE",
+    "code": "5546",
+    "family": "blue",
+    "hex": "#4B666F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREISH BLUE",
+    "code": "5547",
+    "family": "neutral",
+    "hex": "#6F767A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSK SKY",
+    "code": "5548",
+    "family": "neutral",
+    "hex": "#CAD3D4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "UNDERWATER BLUE",
+    "code": "5549",
+    "family": "blue",
+    "hex": "#006987"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MIDNIGHT SHADOW",
+    "code": "5550",
+    "family": "neutral",
+    "hex": "#374E55"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TURQOUISE WATER",
+    "code": "5551",
+    "family": "blue",
+    "hex": "#AED7D6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAGUNA BLUE",
+    "code": "5552",
+    "family": "blue",
+    "hex": "#6CA3A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "METAL BLUE",
+    "code": "5553",
+    "family": "blue",
+    "hex": "#0084A7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ENERGETIC BLUE",
+    "code": "5554",
+    "family": "blue",
+    "hex": "#99CFE1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSETEPPE",
+    "code": "5555",
+    "family": "blue",
+    "hex": "#306265"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IVORY WHITE",
+    "code": "566",
+    "family": "neutral",
+    "hex": "#F4E9D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "576 CERULEAN - exterior",
+    "code": "576",
+    "family": "blue",
+    "hex": "#5D8B86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OCEAN GREEN",
+    "code": "6010",
+    "family": "green",
+    "hex": "#9FD6C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GLACIER",
+    "code": "6011",
+    "family": "neutral",
+    "hex": "#D9EDE5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN HORNBEAM",
+    "code": "6014",
+    "family": "green",
+    "hex": "#B7D9C7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEA SPRAY",
+    "code": "6024",
+    "family": "neutral",
+    "hex": "#C6CFCB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE MOSS",
+    "code": "6031",
+    "family": "green",
+    "hex": "#9FBFB0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IMPERIAL JADE",
+    "code": "6032",
+    "family": "blue",
+    "hex": "#73CCC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EMERALD SEA",
+    "code": "6033",
+    "family": "blue",
+    "hex": "#33A9A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALMASHITE",
+    "code": "6034",
+    "family": "green",
+    "hex": "#8DCCA8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ETERNAL MARINE",
+    "code": "6051",
+    "family": "neutral",
+    "hex": "#CFDFD3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TROPIC",
+    "code": "6052",
+    "family": "blue",
+    "hex": "#008D84"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICE SCENT",
+    "code": "6053",
+    "family": "neutral",
+    "hex": "#DEE7E4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COOL BREEZE",
+    "code": "6083",
+    "family": "green",
+    "hex": "#5F807A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEA EMERALD",
+    "code": "6084",
+    "family": "blue",
+    "hex": "#739592"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CAROLIN",
+    "code": "6089",
+    "family": "green",
+    "hex": "#6BB499"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ATHENIAN BLUE",
+    "code": "6128",
+    "family": "neutral",
+    "hex": "#8B9B99"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEST FRIEND",
+    "code": "6130",
+    "family": "blue",
+    "hex": "#97BDB8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHALLOW WATER",
+    "code": "6148",
+    "family": "neutral",
+    "hex": "#DBE9E1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLOUDY WHITE",
+    "code": "6152",
+    "family": "neutral",
+    "hex": "#DFE4DF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING BREEZE",
+    "code": "6167",
+    "family": "neutral",
+    "hex": "#D5E0DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TURQUESA SUEÑOS",
+    "code": "6169",
+    "family": "green",
+    "hex": "#61B2A3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MAMMOTH GREY",
+    "code": "6172",
+    "family": "neutral",
+    "hex": "#717976"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POLAR DUSK",
+    "code": "6184",
+    "family": "neutral",
+    "hex": "#BCC6C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEW BEADS",
+    "code": "6190",
+    "family": "neutral",
+    "hex": "#C1DDD1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BERYL CHARM",
+    "code": "6191",
+    "family": "blue",
+    "hex": "#A5E3DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WILD IVY",
+    "code": "6194",
+    "family": "blue",
+    "hex": "#5F817E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SERENE SOUL",
+    "code": "6195",
+    "family": "blue",
+    "hex": "#6EA4A0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "COBALT",
+    "code": "6198",
+    "family": "neutral",
+    "hex": "#4F6B6A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAKE GREEN",
+    "code": "6210",
+    "family": "neutral",
+    "hex": "#A2B2A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN CRE'ME",
+    "code": "6213",
+    "family": "green",
+    "hex": "#44776E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BUBBLY GREEN",
+    "code": "6221",
+    "family": "blue",
+    "hex": "#3CAD9B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MURRAYA",
+    "code": "6226",
+    "family": "neutral",
+    "hex": "#DDEEE2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "VOSS",
+    "code": "6235",
+    "family": "neutral",
+    "hex": "#B1C3C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARJEELING",
+    "code": "6236",
+    "family": "neutral",
+    "hex": "#9BADAB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TRANSPARENT GEM",
+    "code": "6237",
+    "family": "neutral",
+    "hex": "#BFDBD7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN ODYSSEY",
+    "code": "6241",
+    "family": "green",
+    "hex": "#246B5F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ELECTRIC GREEN",
+    "code": "6242",
+    "family": "blue",
+    "hex": "#007969"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLASSIC GREEN",
+    "code": "6243",
+    "family": "neutral",
+    "hex": "#38564F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JOYFUL MINT",
+    "code": "6245",
+    "family": "green",
+    "hex": "#487565"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GLASS BLUE",
+    "code": "6247",
+    "family": "neutral",
+    "hex": "#D6DFD9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SLIDRE",
+    "code": "6249",
+    "family": "neutral",
+    "hex": "#55625C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEA MIST",
+    "code": "6253",
+    "family": "neutral",
+    "hex": "#BCD0CC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ISLAND BREEZE",
+    "code": "6255",
+    "family": "neutral",
+    "hex": "#BDC7C4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TREE LEAF",
+    "code": "6262",
+    "family": "blue",
+    "hex": "#305C5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AROMA GARDEN",
+    "code": "6263",
+    "family": "green",
+    "hex": "#C0E8DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLUE CYNTHIA",
+    "code": "6264",
+    "family": "green",
+    "hex": "#A8E3D3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CRYSTAL SHADE",
+    "code": "6265",
+    "family": "green",
+    "hex": "#79CEBD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CUPCAKE GREEN",
+    "code": "6267",
+    "family": "green",
+    "hex": "#96C0B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN SHADOW",
+    "code": "6270",
+    "family": "green",
+    "hex": "#84A9A1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AQUA GREEN",
+    "code": "6273",
+    "family": "blue",
+    "hex": "#27907F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEA SHORE",
+    "code": "6280",
+    "family": "neutral",
+    "hex": "#D6E4DD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POPUP GREEN",
+    "code": "6292",
+    "family": "green",
+    "hex": "#42846E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLASSY GREEN",
+    "code": "6294",
+    "family": "neutral",
+    "hex": "#4D6B60"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EXOTIC GREEN",
+    "code": "6295",
+    "family": "green",
+    "hex": "#345F50"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREEK",
+    "code": "6309",
+    "family": "neutral",
+    "hex": "#889A92"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEAF TOUCH",
+    "code": "6313",
+    "family": "neutral",
+    "hex": "#65746D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JADE",
+    "code": "6315",
+    "family": "neutral",
+    "hex": "#B0BAB6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BALANCE",
+    "code": "6325",
+    "family": "neutral",
+    "hex": "#717E79"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT TEAL",
+    "code": "6350",
+    "family": "neutral",
+    "hex": "#9AA49E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TENDER GREEN",
+    "code": "6351",
+    "family": "neutral",
+    "hex": "#B7C1BD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EVENING GREEN",
+    "code": "6352",
+    "family": "neutral",
+    "hex": "#7F8985"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICONIC",
+    "code": "6378",
+    "family": "neutral",
+    "hex": "#A1ABA6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CITYSCAPE",
+    "code": "6379",
+    "family": "neutral",
+    "hex": "#8C9893"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IMAGINE",
+    "code": "6383",
+    "family": "neutral",
+    "hex": "#ADC0B7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WISH",
+    "code": "6384",
+    "family": "neutral",
+    "hex": "#89A5A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CORAL REEF BLUE",
+    "code": "6385",
+    "family": "neutral",
+    "hex": "#8C9E9C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREENISH OCEAN",
+    "code": "6394",
+    "family": "green",
+    "hex": "#83A395"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GEMSTONE",
+    "code": "6395",
+    "family": "green",
+    "hex": "#5F7E74"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MARINE TURQUOISE",
+    "code": "6396",
+    "family": "neutral",
+    "hex": "#B6D0C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PARADISE SEA",
+    "code": "6397",
+    "family": "green",
+    "hex": "#4B8F83"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DYNAMIC",
+    "code": "6398",
+    "family": "blue",
+    "hex": "#5BB8AE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BOLD GREEN",
+    "code": "6399",
+    "family": "green",
+    "hex": "#349A73"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RESTFUL",
+    "code": "6402",
+    "family": "neutral",
+    "hex": "#CAD4D2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HINT OF GREEN",
+    "code": "7001",
+    "family": "neutral",
+    "hex": "#E9EDE7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING LEAF",
+    "code": "7003",
+    "family": "green",
+    "hex": "#A4B88B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FOREST",
+    "code": "7006",
+    "family": "neutral",
+    "hex": "#B8C6B7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AVOCADO",
+    "code": "7009",
+    "family": "green",
+    "hex": "#ACD1AC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MINT JULEP",
+    "code": "7010",
+    "family": "neutral",
+    "hex": "#D9E0D3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOUR ONION",
+    "code": "7037",
+    "family": "neutral",
+    "hex": "#D0D9CB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSK GREEN",
+    "code": "7038",
+    "family": "neutral",
+    "hex": "#C4C7B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KHAKI",
+    "code": "7039",
+    "family": "neutral",
+    "hex": "#B5BAA2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CYPRESS",
+    "code": "7040",
+    "family": "neutral",
+    "hex": "#929D82"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WATER SPRING",
+    "code": "7042",
+    "family": "neutral",
+    "hex": "#DCE0DA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REFLEKS",
+    "code": "7043",
+    "family": "neutral",
+    "hex": "#CED2CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MORGAN TONE",
+    "code": "7044",
+    "family": "neutral",
+    "hex": "#A3A7A3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN SMOKE",
+    "code": "7052",
+    "family": "neutral",
+    "hex": "#7B7E69"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CREAMY SEA GREEN",
+    "code": "7059",
+    "family": "green",
+    "hex": "#CBEAD1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ICE MINT",
+    "code": "7063",
+    "family": "yellow",
+    "hex": "#D7DCAE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHRUB",
+    "code": "7064",
+    "family": "yellow",
+    "hex": "#CBD296"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN LATTE",
+    "code": "7065",
+    "family": "yellow",
+    "hex": "#C2C885"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIME OBSESSION",
+    "code": "7066",
+    "family": "yellow",
+    "hex": "#ABAE63"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRØNN VIER",
+    "code": "7099",
+    "family": "neutral",
+    "hex": "#929A89"
+  },
+  {
+    "brand": "Jotun",
+    "name": "710 BLUE SKY - exterior",
+    "code": "710",
+    "family": "blue",
+    "hex": "#BBD0DC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEAFAGE",
+    "code": "7101",
+    "family": "neutral",
+    "hex": "#687F6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SERENI GREEN",
+    "code": "7108",
+    "family": "green",
+    "hex": "#8FA279"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRASS LEAF",
+    "code": "7112",
+    "family": "green",
+    "hex": "#6BAA77"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ARMY BOOTS",
+    "code": "7116",
+    "family": "neutral",
+    "hex": "#92A892"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STEMNING",
+    "code": "7119",
+    "family": "neutral",
+    "hex": "#767F77"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREENERY",
+    "code": "7120",
+    "family": "neutral",
+    "hex": "#566B58"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TROPICAL GREEN",
+    "code": "7131",
+    "family": "green",
+    "hex": "#386A46"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HOPEFUL GREEN",
+    "code": "7140",
+    "family": "neutral",
+    "hex": "#EBEFD5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PLAZA",
+    "code": "7157",
+    "family": "neutral",
+    "hex": "#B4B9A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MINTY BREEZE",
+    "code": "7163",
+    "family": "neutral",
+    "hex": "#ACB2A8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRANITE STONE",
+    "code": "7214",
+    "family": "neutral",
+    "hex": "#909591"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHI",
+    "code": "7236",
+    "family": "neutral",
+    "hex": "#F3F4EE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NOSTALGI",
+    "code": "7237",
+    "family": "neutral",
+    "hex": "#D2DDCA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPORTY GREEN",
+    "code": "7239",
+    "family": "green",
+    "hex": "#1D8458"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ADELE",
+    "code": "7249",
+    "family": "neutral",
+    "hex": "#595D5A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "APPLE FROST",
+    "code": "7270",
+    "family": "neutral",
+    "hex": "#E5EDD6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPEARMINT ROCK",
+    "code": "7293",
+    "family": "neutral",
+    "hex": "#A9B29F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALMOST SPRING",
+    "code": "7308",
+    "family": "neutral",
+    "hex": "#BFCEB7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BILLIARD TABLE",
+    "code": "7314",
+    "family": "green",
+    "hex": "#5B6E46"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HANZOU",
+    "code": "7324",
+    "family": "neutral",
+    "hex": "#CEEACC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSS GREEN",
+    "code": "7354",
+    "family": "neutral",
+    "hex": "#696A66"
+  },
+  {
+    "brand": "Jotun",
+    "name": "QUIET",
+    "code": "7374",
+    "family": "neutral",
+    "hex": "#D9E0D7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WASHED GREEN",
+    "code": "7379",
+    "family": "neutral",
+    "hex": "#A0AD9E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MINT LEAF",
+    "code": "7382",
+    "family": "neutral",
+    "hex": "#E3EFDE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HILLSIDE",
+    "code": "7385",
+    "family": "neutral",
+    "hex": "#D6DBBD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PISTACHIO",
+    "code": "7386",
+    "family": "neutral",
+    "hex": "#C8CDAF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELICATE GREEN",
+    "code": "7389",
+    "family": "green",
+    "hex": "#9BCE9E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY MATTER",
+    "code": "7391",
+    "family": "neutral",
+    "hex": "#C3C6C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PORSGRØNN",
+    "code": "7392",
+    "family": "neutral",
+    "hex": "#BBC4B1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STYLISH GREY",
+    "code": "7395",
+    "family": "neutral",
+    "hex": "#7E837F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN MELODY",
+    "code": "7402",
+    "family": "green",
+    "hex": "#558E62"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RELAXING MINT",
+    "code": "7407",
+    "family": "neutral",
+    "hex": "#979D95"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEMON ZEST",
+    "code": "7408",
+    "family": "green",
+    "hex": "#D8E6C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAY KINGFISHER",
+    "code": "7409",
+    "family": "green",
+    "hex": "#CBE1AC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSLEY",
+    "code": "7418",
+    "family": "green",
+    "hex": "#89B24C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BASIL",
+    "code": "7425",
+    "family": "green",
+    "hex": "#708457"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TREE",
+    "code": "7528",
+    "family": "neutral",
+    "hex": "#526A5C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DUSTY GREEN",
+    "code": "7543",
+    "family": "neutral",
+    "hex": "#8D9B8D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BETEL",
+    "code": "7550",
+    "family": "yellow",
+    "hex": "#ACC05D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT MINT",
+    "code": "7555",
+    "family": "neutral",
+    "hex": "#C9D0C6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREENISH BLACK",
+    "code": "7571",
+    "family": "neutral",
+    "hex": "#444745"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NORTHERN MYSTIC",
+    "code": "7613",
+    "family": "neutral",
+    "hex": "#696D61"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AIRY GREEN",
+    "code": "7626",
+    "family": "neutral",
+    "hex": "#D8DBCF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REFRESH",
+    "code": "7627",
+    "family": "neutral",
+    "hex": "#CACFC3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TREASURE",
+    "code": "7628",
+    "family": "neutral",
+    "hex": "#A3A798"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ANTIQUE GREEN",
+    "code": "7629",
+    "family": "neutral",
+    "hex": "#8A8F81"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EXHALE",
+    "code": "7637",
+    "family": "neutral",
+    "hex": "#B7BDB3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STOCKHOLMSGRØNN",
+    "code": "7653",
+    "family": "neutral",
+    "hex": "#81887A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN TURTLE",
+    "code": "7666",
+    "family": "neutral",
+    "hex": "#778175"
+  },
+  {
+    "brand": "Jotun",
+    "name": "767 REINLAV - exterior",
+    "code": "767",
+    "family": "neutral",
+    "hex": "#B8BCB7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUBTLE GREEN",
+    "code": "7685",
+    "family": "neutral",
+    "hex": "#ABAF9B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MINDFUL GREEN",
+    "code": "7686",
+    "family": "neutral",
+    "hex": "#7C877C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK STONE",
+    "code": "7687",
+    "family": "neutral",
+    "hex": "#565753"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOONSTONE GREY",
+    "code": "7688",
+    "family": "neutral",
+    "hex": "#BCBDB6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN WHISPER",
+    "code": "7689",
+    "family": "neutral",
+    "hex": "#E4E8E2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE GREY",
+    "code": "7690",
+    "family": "neutral",
+    "hex": "#B1B2AB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EUCALYPTUS GREY",
+    "code": "7691",
+    "family": "neutral",
+    "hex": "#A1A29C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSS GREY",
+    "code": "7695",
+    "family": "neutral",
+    "hex": "#6C706E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZY GREEN",
+    "code": "7698",
+    "family": "neutral",
+    "hex": "#6F7769"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOPHISTICATED GREEN",
+    "code": "7699",
+    "family": "neutral",
+    "hex": "#616F65"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FIG GREEN",
+    "code": "7700",
+    "family": "yellow",
+    "hex": "#656847"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DIM GREEN",
+    "code": "7701",
+    "family": "neutral",
+    "hex": "#CFD5C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEAVES",
+    "code": "7702",
+    "family": "yellow",
+    "hex": "#A1A47B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT SAGE",
+    "code": "7703",
+    "family": "neutral",
+    "hex": "#D1D4BE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "REFINED GREEN",
+    "code": "7704",
+    "family": "neutral",
+    "hex": "#7D957F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "RAIN FOREST",
+    "code": "7705",
+    "family": "green",
+    "hex": "#2C7552"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POWERFUL GREEN",
+    "code": "7706",
+    "family": "green",
+    "hex": "#7CA341"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT APPLE",
+    "code": "7707",
+    "family": "yellow",
+    "hex": "#C0CF7E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIME ZEST",
+    "code": "7708",
+    "family": "yellow",
+    "hex": "#D3DA93"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ACTIVE GREEN",
+    "code": "7709",
+    "family": "yellow",
+    "hex": "#A1A534"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ZIPPY GREEN",
+    "code": "7710",
+    "family": "yellow",
+    "hex": "#B4BA59"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEPPERMINT WHISPER",
+    "code": "7712",
+    "family": "neutral",
+    "hex": "#D6ECD9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SECRET GREEN",
+    "code": "7718",
+    "family": "neutral",
+    "hex": "#D9DDC5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEPPERMINT",
+    "code": "8003",
+    "family": "neutral",
+    "hex": "#E3E1D0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORCHID GREEN",
+    "code": "8004",
+    "family": "yellow",
+    "hex": "#9C964C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SATIN BEIGE",
+    "code": "8011",
+    "family": "neutral",
+    "hex": "#F1EFDB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MARIGOLD WHITE",
+    "code": "8012",
+    "family": "yellow",
+    "hex": "#EDE0A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AUTUMN LEAF",
+    "code": "8044",
+    "family": "neutral",
+    "hex": "#6D6C5B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GROTTO",
+    "code": "8047",
+    "family": "orange",
+    "hex": "#A49574"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GROVE",
+    "code": "8050",
+    "family": "orange",
+    "hex": "#85775B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNNY SPOT",
+    "code": "8054",
+    "family": "orange",
+    "hex": "#EFCB6B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "AKITA",
+    "code": "8059",
+    "family": "yellow",
+    "hex": "#E8D591"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LENA",
+    "code": "8063",
+    "family": "orange",
+    "hex": "#B5A788"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ROMPIN",
+    "code": "8064",
+    "family": "yellow",
+    "hex": "#949346"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN SPRING",
+    "code": "8067",
+    "family": "yellow",
+    "hex": "#D2CC7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "POPPING GREEN",
+    "code": "8069",
+    "family": "yellow",
+    "hex": "#A69E5F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TROPIC GINGER",
+    "code": "8070",
+    "family": "yellow",
+    "hex": "#F2EAC6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OOLONG",
+    "code": "8073",
+    "family": "yellow",
+    "hex": "#CDB361"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NATURE OASIS",
+    "code": "8079",
+    "family": "neutral",
+    "hex": "#92947C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SKY GREY",
+    "code": "8082",
+    "family": "neutral",
+    "hex": "#E5E5DB"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH SPRING",
+    "code": "8083",
+    "family": "neutral",
+    "hex": "#D9D9C8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SERENE MINT",
+    "code": "8084",
+    "family": "neutral",
+    "hex": "#C9C9B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING AIR",
+    "code": "8087",
+    "family": "yellow",
+    "hex": "#D6CBA4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING FOLIAGE",
+    "code": "8088",
+    "family": "yellow",
+    "hex": "#BEAF7C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KAMUFLASJE",
+    "code": "8091",
+    "family": "orange",
+    "hex": "#756B52"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SILVER TONE",
+    "code": "8094",
+    "family": "neutral",
+    "hex": "#9D9C95"
+  },
+  {
+    "brand": "Jotun",
+    "name": "APRIL GREEN",
+    "code": "8109",
+    "family": "yellow",
+    "hex": "#A4A178"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LANDSCAPE",
+    "code": "8115",
+    "family": "orange",
+    "hex": "#978B71"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ILLUSION",
+    "code": "8117",
+    "family": "neutral",
+    "hex": "#D3D4CD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CRISP",
+    "code": "8118",
+    "family": "neutral",
+    "hex": "#C5C6B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MALMØ",
+    "code": "8124",
+    "family": "yellow",
+    "hex": "#E4DCBC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVENGRØNN",
+    "code": "8148",
+    "family": "yellow",
+    "hex": "#6A644B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVENGRØNN DEMPET",
+    "code": "8149",
+    "family": "yellow",
+    "hex": "#817C5F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BUSTAN",
+    "code": "8155",
+    "family": "yellow",
+    "hex": "#94934E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SPRING DEW",
+    "code": "8159",
+    "family": "neutral",
+    "hex": "#EDEFE5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HERB GARDEN",
+    "code": "8183",
+    "family": "yellow",
+    "hex": "#B2A87F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "APPLE WHITE",
+    "code": "8190",
+    "family": "neutral",
+    "hex": "#F0F1DF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "INSPIRASJON",
+    "code": "8195",
+    "family": "yellow",
+    "hex": "#EEE2BE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUGAR CANE",
+    "code": "8199",
+    "family": "yellow",
+    "hex": "#B9B46D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WINTER WILLOW",
+    "code": "8200",
+    "family": "yellow",
+    "hex": "#E2D9A5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEEP SECRET",
+    "code": "8205",
+    "family": "orange",
+    "hex": "#8B794D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JURASSIC GREY",
+    "code": "8222",
+    "family": "yellow",
+    "hex": "#CAC5A9"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HERBAL FUSION",
+    "code": "8237",
+    "family": "yellow",
+    "hex": "#E9EDBC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PEAR SENSATION",
+    "code": "8238",
+    "family": "neutral",
+    "hex": "#DBDFC4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH DAY",
+    "code": "8239",
+    "family": "yellow",
+    "hex": "#DEE4A2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CELERY STICK",
+    "code": "8240",
+    "family": "yellow",
+    "hex": "#D7DC8D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ENCHANTED GARDEN",
+    "code": "8241",
+    "family": "yellow",
+    "hex": "#BFC357"
+  },
+  {
+    "brand": "Jotun",
+    "name": "METAMORPH",
+    "code": "8242",
+    "family": "yellow",
+    "hex": "#B5B73D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HOLLYWOOD HILL",
+    "code": "8243",
+    "family": "yellow",
+    "hex": "#95864B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MAGICAL INK",
+    "code": "8244",
+    "family": "yellow",
+    "hex": "#D1D976"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEMON SORBET",
+    "code": "8245",
+    "family": "yellow",
+    "hex": "#FCE99E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIME MINT",
+    "code": "8246",
+    "family": "yellow",
+    "hex": "#E7CB63"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LEMONGRASS",
+    "code": "8247",
+    "family": "yellow",
+    "hex": "#E2BD33"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GUACAMOLE MIX",
+    "code": "8248",
+    "family": "yellow",
+    "hex": "#CEC094"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUMMER MEADOW",
+    "code": "8249",
+    "family": "yellow",
+    "hex": "#CEB769"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OASIS TREAT",
+    "code": "8250",
+    "family": "neutral",
+    "hex": "#565642"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN HARMONY",
+    "code": "8252",
+    "family": "neutral",
+    "hex": "#9E9B86"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DARK OLIVE",
+    "code": "8264",
+    "family": "orange",
+    "hex": "#A19579"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIME PEEL",
+    "code": "8265",
+    "family": "yellow",
+    "hex": "#D8D394"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GENTLE BEIGE",
+    "code": "8272",
+    "family": "neutral",
+    "hex": "#CCC8B8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAHL",
+    "code": "8277",
+    "family": "yellow",
+    "hex": "#F4D550"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YAZ",
+    "code": "8278",
+    "family": "yellow",
+    "hex": "#C9AF55"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HAZE",
+    "code": "8279",
+    "family": "neutral",
+    "hex": "#C7C9C2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE LINDEN",
+    "code": "8281",
+    "family": "neutral",
+    "hex": "#C7C6B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE PEPPER",
+    "code": "8282",
+    "family": "neutral",
+    "hex": "#E4E2D6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE",
+    "code": "8284",
+    "family": "orange",
+    "hex": "#B8A87F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAGE",
+    "code": "8294",
+    "family": "neutral",
+    "hex": "#9B9C8F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BEAMING BEIGE",
+    "code": "8299",
+    "family": "neutral",
+    "hex": "#EAE6D5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LAUREL",
+    "code": "8302",
+    "family": "neutral",
+    "hex": "#B0AE96"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE HEATHER",
+    "code": "8303",
+    "family": "neutral",
+    "hex": "#D7D3C1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THYME",
+    "code": "8304",
+    "family": "neutral",
+    "hex": "#7C796E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GOLDEN KIWI",
+    "code": "8306",
+    "family": "orange",
+    "hex": "#B39C59"
+  },
+  {
+    "brand": "Jotun",
+    "name": "THUNDER GREY",
+    "code": "8316",
+    "family": "neutral",
+    "hex": "#C3C6B0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHAMAM",
+    "code": "8318",
+    "family": "yellow",
+    "hex": "#BCBD96"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CLOVER LANE",
+    "code": "8323",
+    "family": "yellow",
+    "hex": "#CED396"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WONDERGRASS",
+    "code": "8325",
+    "family": "yellow",
+    "hex": "#C3C86D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ALDA",
+    "code": "8331",
+    "family": "yellow",
+    "hex": "#9C9D60"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN ROOT",
+    "code": "8334",
+    "family": "yellow",
+    "hex": "#848551"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PATINA RUST",
+    "code": "8352",
+    "family": "yellow",
+    "hex": "#EADBA8"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JAZZ YELLOW",
+    "code": "8353",
+    "family": "yellow",
+    "hex": "#E7D07C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BURIED TREASURE",
+    "code": "8357",
+    "family": "orange",
+    "hex": "#CDC2A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ASDAF",
+    "code": "8358",
+    "family": "yellow",
+    "hex": "#CCB87C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "IVY DIRT",
+    "code": "8362",
+    "family": "orange",
+    "hex": "#9B834B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE POETRY",
+    "code": "8394",
+    "family": "neutral",
+    "hex": "#DFDFD7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WHITE COMFORT",
+    "code": "8395",
+    "family": "neutral",
+    "hex": "#EBE9DE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT CANYON",
+    "code": "8399",
+    "family": "yellow",
+    "hex": "#F1F0CE"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CHALK WHITE",
+    "code": "8401",
+    "family": "neutral",
+    "hex": "#E7E6DD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN MARBLE",
+    "code": "8422",
+    "family": "neutral",
+    "hex": "#68665C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEWY GREEN",
+    "code": "8426",
+    "family": "neutral",
+    "hex": "#989B89"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SECRET GARDEN",
+    "code": "8427",
+    "family": "yellow",
+    "hex": "#ACA881"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVENTRE",
+    "code": "8430",
+    "family": "orange",
+    "hex": "#807358"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STUDIO",
+    "code": "8431",
+    "family": "orange",
+    "hex": "#AC9864"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN LEAF",
+    "code": "8469",
+    "family": "neutral",
+    "hex": "#8A8774"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SMOOTH WHITE",
+    "code": "8470",
+    "family": "neutral",
+    "hex": "#CECBC0"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PALE GREEN",
+    "code": "8478",
+    "family": "neutral",
+    "hex": "#BABAA5"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EVERGREEN",
+    "code": "8479",
+    "family": "neutral",
+    "hex": "#787664"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOFT PILLOW",
+    "code": "8482",
+    "family": "neutral",
+    "hex": "#F5F3E7"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN TEA",
+    "code": "8493",
+    "family": "yellow",
+    "hex": "#A09B7C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ORGANIC GREEN",
+    "code": "8494",
+    "family": "neutral",
+    "hex": "#646656"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOCAL GREEN",
+    "code": "8546",
+    "family": "orange",
+    "hex": "#948A6F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "HOPE",
+    "code": "8565",
+    "family": "yellow",
+    "hex": "#AFAD88"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NATURAL GREEN",
+    "code": "8575",
+    "family": "neutral",
+    "hex": "#7A7861"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARTHY YELLOW",
+    "code": "8583",
+    "family": "orange",
+    "hex": "#CDBC94"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SAGE BEIGE",
+    "code": "8584",
+    "family": "neutral",
+    "hex": "#A19C8D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE BEIGE",
+    "code": "8585",
+    "family": "neutral",
+    "hex": "#8D8A7F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREENISH BROWN",
+    "code": "8586",
+    "family": "neutral",
+    "hex": "#7A766C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MOSS BROWN",
+    "code": "8587",
+    "family": "neutral",
+    "hex": "#666259"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FROSTY WHITE",
+    "code": "8588",
+    "family": "neutral",
+    "hex": "#EDEDE3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREENISH PEBBLESTONE",
+    "code": "8590",
+    "family": "neutral",
+    "hex": "#93948E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY SMOKE",
+    "code": "8591",
+    "family": "neutral",
+    "hex": "#81827C"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUCCULENT GREEN",
+    "code": "8593",
+    "family": "yellow",
+    "hex": "#757651"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DEWY MOSS",
+    "code": "8594",
+    "family": "neutral",
+    "hex": "#858776"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OASIS GREEN",
+    "code": "8595",
+    "family": "neutral",
+    "hex": "#767667"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUNNY GREEN",
+    "code": "8596",
+    "family": "yellow",
+    "hex": "#D0CCB1"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SEAWEED GREEN",
+    "code": "8597",
+    "family": "yellow",
+    "hex": "#968A66"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIGHT OLIVE",
+    "code": "8598",
+    "family": "yellow",
+    "hex": "#BEB795"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LIME SQUEEZE",
+    "code": "8599",
+    "family": "neutral",
+    "hex": "#E8E7D4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN GLIMPSE",
+    "code": "8600",
+    "family": "neutral",
+    "hex": "#E0DCC3"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREEN RAYS",
+    "code": "8601",
+    "family": "neutral",
+    "hex": "#DEDDC2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "DELIGHTFUL GREEN",
+    "code": "8602",
+    "family": "yellow",
+    "hex": "#CFCFAC"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOW LIME",
+    "code": "8605",
+    "family": "yellow",
+    "hex": "#EBEEBA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "NIMBLE GREEN",
+    "code": "8606",
+    "family": "yellow",
+    "hex": "#898555"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRESH GREEN",
+    "code": "8607",
+    "family": "yellow",
+    "hex": "#A29D61"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LOLLIPOP GREEN",
+    "code": "8608",
+    "family": "yellow",
+    "hex": "#C7BD7D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OLIVE OIL",
+    "code": "8609",
+    "family": "orange",
+    "hex": "#A79052"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JUICY GREEN",
+    "code": "8610",
+    "family": "yellow",
+    "hex": "#948B68"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOWISH GREEN",
+    "code": "8611",
+    "family": "yellow",
+    "hex": "#E5E2B4"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FRUITY GREEN",
+    "code": "8612",
+    "family": "yellow",
+    "hex": "#AA9E71"
+  },
+  {
+    "brand": "Jotun",
+    "name": "LUSH",
+    "code": "8613",
+    "family": "yellow",
+    "hex": "#D1C692"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SWAMP GREEN",
+    "code": "8614",
+    "family": "yellow",
+    "hex": "#90864F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CITRUS GREEN",
+    "code": "8615",
+    "family": "yellow",
+    "hex": "#E8E8B6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FERN LEAF",
+    "code": "8618",
+    "family": "yellow",
+    "hex": "#888639"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OASIS TREAT",
+    "code": "8619",
+    "family": "yellow",
+    "hex": "#716F4E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EARLY SPRING",
+    "code": "8624",
+    "family": "yellow",
+    "hex": "#EDE0AD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "KHAKI YELLOW",
+    "code": "8625",
+    "family": "orange",
+    "hex": "#AF9E7A"
+  },
+  {
+    "brand": "Jotun",
+    "name": "TWILIGHT",
+    "code": "9904",
+    "family": "neutral",
+    "hex": "#E1E1DD"
+  },
+  {
+    "brand": "Jotun",
+    "name": "EBONY",
+    "code": "9905",
+    "family": "neutral",
+    "hex": "#ABA9A6"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SUAVE",
+    "code": "9910",
+    "family": "neutral",
+    "hex": "#727170"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PLATINUM",
+    "code": "9911",
+    "family": "neutral",
+    "hex": "#BDBDBA"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GREY EVENT",
+    "code": "9912",
+    "family": "neutral",
+    "hex": "#9E9F9D"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MATRIX",
+    "code": "9913",
+    "family": "neutral",
+    "hex": "#7B7A79"
+  },
+  {
+    "brand": "Jotun",
+    "name": "OXFORD RIVER",
+    "code": "9915",
+    "family": "neutral",
+    "hex": "#D5D4CF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "MORNING FOG",
+    "code": "9918",
+    "family": "neutral",
+    "hex": "#EEEBE2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "CARBON BLACK",
+    "code": "9920",
+    "family": "neutral",
+    "hex": "#545351"
+  },
+  {
+    "brand": "Jotun",
+    "name": "WAFT GREY",
+    "code": "9924",
+    "family": "neutral",
+    "hex": "#959593"
+  },
+  {
+    "brand": "Jotun",
+    "name": "FAHM",
+    "code": "9925",
+    "family": "neutral",
+    "hex": "#696967"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SOLID STEEL",
+    "code": "9928",
+    "family": "neutral",
+    "hex": "#5E605E"
+  },
+  {
+    "brand": "Jotun",
+    "name": "STEEL GREY",
+    "code": "9929",
+    "family": "neutral",
+    "hex": "#8C8C8B"
+  },
+  {
+    "brand": "Jotun",
+    "name": "JAZZ GREY",
+    "code": "9930",
+    "family": "neutral",
+    "hex": "#B6B5B2"
+  },
+  {
+    "brand": "Jotun",
+    "name": "PURE",
+    "code": "9931",
+    "family": "neutral",
+    "hex": "#F6F5EF"
+  },
+  {
+    "brand": "Jotun",
+    "name": "SHADOW",
+    "code": "9932",
+    "family": "neutral",
+    "hex": "#848381"
+  },
+  {
+    "brand": "Jotun",
+    "name": "GRAVEL",
+    "code": "9933",
+    "family": "neutral",
+    "hex": "#92928F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "ASKE",
+    "code": "9937",
+    "family": "neutral",
+    "hex": "#60605F"
+  },
+  {
+    "brand": "Jotun",
+    "name": "BLACKENED BLACK",
+    "code": "9938",
+    "family": "neutral",
+    "hex": "#494948"
+  },
+  {
+    "brand": "Jotun",
+    "name": "YELLOW RIVER",
+    "code": "ColourSystem_179",
+    "family": "orange",
+    "hex": "#927A5C"
   }
 ]

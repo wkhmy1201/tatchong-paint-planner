@@ -1,5 +1,6 @@
 import { fetchJson, $ } from "./ui.js";
 import { setFieldError, formatRm, formatLitres, formatM2, formatTins } from "./ui.js";
+import { createColourPicker, colourKey } from "./colour-picker.js";
 import {
   wallArea,
   ceilingArea,
@@ -121,13 +122,8 @@ function recommendedProductId(type) {
   return match ? match.id : (state.products[0] || {}).id;
 }
 
-function coloursForProduct(productId) {
-  return state.colours.filter((c) => (c.products || []).includes(productId));
-}
-
-/** Colours are identified by brand + code — codes repeat across brands. */
-function colourKey(colour) {
-  return `${colour.brand}|${colour.code}`;
+function productById(productId) {
+  return state.products.find((p) => p.id === productId) || null;
 }
 
 function findColour(key) {
@@ -151,17 +147,6 @@ function renderRoom(room) {
   const productOptions = state.products.map(
     (p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.name}</option>`,
   ).join("");
-  const colourOptions = () => {
-    const list = coloursForProduct(room.productId);
-    const options = ['<option value="">No colour chosen</option>'].concat(
-      list.map(
-        (c) =>
-          `<option value="${colourKey(c)}" ${colourKey(c) === room.colourCode ? "selected" : ""}>` +
-          `${c.name} — ${c.brand} (${c.code})</option>`,
-      ),
-    );
-    return options.join("");
-  };
 
   el.className = "room-card";
   el.innerHTML = `
@@ -237,15 +222,24 @@ function renderRoom(room) {
     </div>
 
     <div class="field">
-      <label for="${id("colour")}">Colour (optional)</label>
-      <select id="${id("colour")}" data-field="colour">${colourOptions()}</select>
-      <span class="swatch" data-role="swatch" aria-hidden="true"></span>
+      <span class="field-label-text" id="${id("colour")}-label">Colour (optional)</span>
+      <div data-role="colour-picker" aria-labelledby="${id("colour")}-label"></div>
     </div>
 
     <p class="room-area" data-role="area"></p>
     <p class="room-warning" data-role="warning" hidden></p>
   `;
   wireRoomEvents(room);
+  room.picker = createColourPicker(el.querySelector('[data-role="colour-picker"]'), {
+    allColours: state.colours,
+    product: productById(room.productId),
+    selected: room.colourCode,
+    onSelect: (colour) => {
+      room.colourCode = colour ? colourKey(colour) : "";
+      room.picker.update({ selected: room.colourCode });
+      recalculate();
+    },
+  });
   applyCeilingAvailability(room);
   updateRoomDerived(room);
 }
@@ -272,7 +266,7 @@ function wireRoomEvents(room) {
       room.colourCode = "";
       const productSelect = el.querySelector('[data-field="product"]');
       productSelect.value = recommended;
-      refreshColourOptions(room);
+      room.picker.update({ product: productById(room.productId), selected: "" });
     }
     applyCeilingAvailability(room);
     updateRoomDerived(room);
@@ -308,33 +302,10 @@ function wireRoomEvents(room) {
   el.querySelector('[data-field="product"]').addEventListener("change", (e) => {
     room.productId = e.target.value;
     room.colourCode = "";
-    refreshColourOptions(room);
+    room.picker.update({ product: productById(room.productId), selected: "" });
     updateRoomDerived(room);
     recalculate();
   });
-
-  el.querySelector('[data-field="colour"]').addEventListener("change", (e) => {
-    room.colourCode = e.target.value;
-    updateSwatch(room);
-    recalculate();
-  });
-}
-
-function refreshColourOptions(room) {
-  const select = room.el.querySelector('[data-field="colour"]');
-  const list = coloursForProduct(room.productId);
-  const options = ['<option value="">No colour chosen</option>'].concat(
-    list.map((c) => `<option value="${colourKey(c)}">${c.name} — ${c.brand} (${c.code})</option>`),
-  );
-  select.innerHTML = options.join("");
-  room.colourCode = "";
-  updateSwatch(room);
-}
-
-function updateSwatch(room) {
-  const swatch = room.el.querySelector('[data-role="swatch"]');
-  const colour = findColour(room.colourCode);
-  swatch.style.backgroundColor = colour ? colour.hex : "transparent";
 }
 
 /** Exterior walls have no ceiling to paint: force the toggle off. */

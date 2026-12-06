@@ -27,9 +27,10 @@ const config = await loadJson("config.json");
 
 console.log("products.json");
 check("is a non-empty array", Array.isArray(products) && products.length > 0);
-check("every product has an id, name, finish, coverage, tins", products.every((p) =>
+check("every product has an id, name, brand, finish, coverage, tins", products.every((p) =>
   typeof p.id === "string" &&
   typeof p.name === "string" &&
+  typeof p.brand === "string" &&
   typeof p.finish === "string" &&
   typeof p.coverage_m2_per_litre_per_coat === "number" &&
   Array.isArray(p.tins) &&
@@ -44,23 +45,27 @@ check("covers required finishes (matt, sheen, gloss, exterior, primer)", (() => 
   return ["matt", "sheen", "gloss", "exterior", "primer"].every((f) => finishes.has(f));
 })());
 
+const COLOUR_FAMILIES = new Set(["red", "orange", "yellow", "green", "blue", "violet", "neutral", "other"]);
+
 console.log("colours.json");
 check("is a non-empty array", Array.isArray(colours) && colours.length > 0);
-check("every colour has code, name, hex, products", colours.every((c) =>
+check("every colour has brand, code, name, family and a valid hex", colours.every((c) =>
+  typeof c.brand === "string" && c.brand.trim() !== "" &&
   typeof c.code === "string" &&
   typeof c.name === "string" &&
-  /^#[0-9a-fA-F]{6}$/.test(c.hex) &&
-  Array.isArray(c.products) &&
-  c.products.length > 0,
+  COLOUR_FAMILIES.has(c.family) &&
+  /^#[0-9a-fA-F]{6}$/.test(c.hex),
 ));
-check("every colour has a brand string", colours.every((c) => typeof c.brand === "string" && c.brand.trim() !== ""));
 check("brand + code pairs are unique", (() => {
   const keys = colours.map((c) => `${c.brand}|${c.code}`);
   return new Set(keys).size === keys.length;
 })());
+check("products array, when present, is a non-empty array", colours.every((c) =>
+  c.products === undefined || (Array.isArray(c.products) && c.products.length > 0),
+));
 const productIds = new Set(products.map((p) => p.id));
 check("colour product references all exist", colours.every((c) =>
-  c.products.every((id) => productIds.has(id)),
+  (c.products || []).every((id) => productIds.has(id)),
 ));
 
 console.log("config.json");
