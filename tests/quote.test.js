@@ -156,6 +156,21 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
 }
 
 {
+  // Ceiling paint has no colour picker in the UI, so a ceiling line never
+  // says "colour not chosen yet" — even when the room HAS a colour, which
+  // the wall line must still show.
+  const ceilingRooms = [baseRoom({ name: "Living room", includeCeiling: true, colourCode: "Jotun|1024" })];
+  const ceilingPlan = planProject(ceilingRooms, products, baseConfig);
+  const ceilingQuote = buildQuoteText({ plan: ceilingPlan, rooms: ceilingRooms, products, colours, config: baseConfig });
+  check(
+    "ceiling line has no colour reminder",
+    ceilingQuote.includes("Ceiling Matt (SAMPLE):") && !ceilingQuote.includes("Ceiling Matt (SAMPLE) — colour not chosen yet"),
+    ceilingQuote.split("\n").find((l) => l.includes("Ceiling Matt")) || "(no ceiling line)",
+  );
+  check("wall line still shows the colour", ceilingQuote.includes("Interior Matt (SAMPLE) — Jotun (1024) Timeless:"));
+}
+
+{
   // Room labels match the room cards: an unnamed room with card title
   // "Room 2" first in the list is "Room 2", not "Room 1".
   const titledRooms = [

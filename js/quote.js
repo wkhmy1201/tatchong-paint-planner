@@ -45,11 +45,13 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
     const name = line.productName || product?.name || "Paint";
     const isPrimer = line.finish === "primer" || product?.finish === "primer";
     const primerTag = isPrimer ? " (Primer)" : "";
+    // Ceiling paint has no colour picker in the UI, so a ceiling line never
+    // says "colour not chosen yet" — only wall paint does.
+    const isCeiling = (product?.use || []).includes("ceiling");
     const colour = line.colourCode ? colourByKey.get(line.colourCode) : null;
-    // Non-primer paint without a colour: say so, the shop needs to ask.
     const colourPart = colour
       ? ` — ${colour.brand} (${colour.code}) ${colour.name}`
-      : isPrimer ? "" : " — colour not chosen yet";
+      : isPrimer || isCeiling ? "" : " — colour not chosen yet";
     const tins = line.tins?.length ? formatTins(line.tins) : "";
     const price = Number.isFinite(line.totalPriceRm) ? formatRm(line.totalPriceRm) : "";
     const body = [tins, price].filter(Boolean).join(" — ");
