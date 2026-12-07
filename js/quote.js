@@ -24,29 +24,32 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
   parts.push(`Hi ${shopName}, I'd like a quote for:`);
 
   parts.push("Rooms:");
-  const roomById = new Map();
-  rooms.forEach((room, index) => {
-    roomById.set(room.key, room);
-  });
+  const colourByKey = new Map(colours.map((c) => [colourKey(c), c]));
   for (const [index, room] of rooms.entries()) {
-    const label = room.name?.trim() || `Room ${index + 1}`;
+    // Labels match the room cards: name, else the card's title, else position.
+    const label = room.name?.trim() || room.title || `Room ${index + 1}`;
     const size = `${room.length} × ${room.width} × ${room.height} m`;
     const coats = `${room.coats} coat${room.coats > 1 ? "s" : ""}`;
     const ceiling = room.includeCeiling ? ", + ceiling" : "";
-    parts.push(`- ${label}: ${size}, ${coats}${ceiling}`);
+    const roomColour = room.colourCode ? colourByKey.get(room.colourCode) : null;
+    const colourPart = roomColour ? `, ${roomColour.brand} (${roomColour.code}) ${roomColour.name}` : "";
+    parts.push(`- ${label}: ${size}, ${coats}${ceiling}${colourPart}`);
   }
 
   const productById = new Map(products.map((p) => [p.id, p]));
-  const colourByKey = new Map(colours.map((c) => [colourKey(c), c]));
 
   parts.push("Paint to buy:");
   for (const line of plan.lines) {
     const product = productById.get(line.productId);
     const brand = product?.brand ? `${product.brand} ` : "";
     const name = line.productName || product?.name || "Paint";
-    const primerTag = line.finish === "primer" || product?.finish === "primer" ? " (Primer)" : "";
+    const isPrimer = line.finish === "primer" || product?.finish === "primer";
+    const primerTag = isPrimer ? " (Primer)" : "";
     const colour = line.colourCode ? colourByKey.get(line.colourCode) : null;
-    const colourPart = colour ? ` — ${colour.brand} (${colour.code}) ${colour.name}` : "";
+    // Non-primer paint without a colour: say so, the shop needs to ask.
+    const colourPart = colour
+      ? ` — ${colour.brand} (${colour.code}) ${colour.name}`
+      : isPrimer ? "" : " — colour not chosen yet";
     const tins = line.tins?.length ? formatTins(line.tins) : "";
     const price = Number.isFinite(line.totalPriceRm) ? formatRm(line.totalPriceRm) : "";
     const body = [tins, price].filter(Boolean).join(" — ");

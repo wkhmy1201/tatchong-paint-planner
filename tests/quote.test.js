@@ -103,7 +103,12 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
 {
   const lines = quote.split("\n");
   check("starts with the shop greeting", lines[0] === "Hi Tatchong Hardware, I'd like a quote for:");
-  check("Rooms section lists both rooms", lines.includes("Rooms:") && lines.includes("- Living room: 4 × 3 × 2.7 m, 2 coats") && lines.includes("- Bedroom: 3.5 × 3 × 2.7 m, 2 coats"));
+  check(
+    "Rooms section lists both rooms (with the first room's colour)",
+    lines.includes("Rooms:") &&
+      lines.includes("- Living room: 4 × 3 × 2.7 m, 2 coats, Jotun (1024) Timeless") &&
+      lines.includes("- Bedroom: 3.5 × 3 × 2.7 m, 2 coats"),
+  );
   const withCeiling = baseRoom({ includeCeiling: true, colourCode: "Jotun|1024" });
   const ceilingPlan = planProject([withCeiling], products, baseConfig);
   const ceilingQuote = buildQuoteText({ plan: ceilingPlan, rooms: [withCeiling], products, colours, config: baseConfig });
@@ -131,14 +136,50 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
 
 {
   // Colours: a line with a colour shows brand (code) name; a line without
-  // has no colour part.
+  // says "colour not chosen yet" (not a primer line).
   const withColour = plan.lines.find((l) => l.colourCode);
   check("colour lines show brand (code) name", withColour && quote.includes("— Jotun (1024) Timeless"));
   const noColourRooms = [baseRoom({ name: "Plain" })];
   const noColourPlan = planProject(noColourRooms, products, baseConfig);
   const noColourQuote = buildQuoteText({ plan: noColourPlan, rooms: noColourRooms, products, colours, config: baseConfig });
-  check("no-colour line has no colour part", !noColourQuote.includes("— Jotun ("));
-  check("no-colour line still shows the product", noColourQuote.includes("- Jotun Interior Matt (SAMPLE):"));
+  check("no-colour paint line says colour not chosen yet", noColourQuote.includes("Interior Matt (SAMPLE) — colour not chosen yet:"));
+  check("no-colour line still shows the product", noColourQuote.includes("- Jotun Interior Matt (SAMPLE)"));
+}
+
+{
+  // Primer lines never say "colour not chosen yet".
+  const primerRooms = [baseRoom({ name: "New wall", condition: "new" })];
+  const primerPlan = planProject(primerRooms, products, baseConfig);
+  const primerQuote = buildQuoteText({ plan: primerPlan, rooms: primerRooms, products, colours, config: baseConfig });
+  check("primer line has no colour note", !primerQuote.includes("Primer (SAMPLE) (Primer) — colour not chosen yet"));
+  check("primer line is still marked (Primer)", primerQuote.includes("Primer (SAMPLE) (Primer):"));
+}
+
+{
+  // Room labels match the room cards: an unnamed room with card title
+  // "Room 2" first in the list is "Room 2", not "Room 1".
+  const titledRooms = [
+    baseRoom({ name: "", title: "Room 2", colourCode: "Jotun|1024" }),
+    baseRoom({ name: "Kids' room & study", title: "Room 5", includeCeiling: true, condition: "new" }),
+  ];
+  const titledPlan = planProject(titledRooms, products, baseConfig);
+  const titledQuote = buildQuoteText({ plan: titledPlan, rooms: titledRooms, products, colours, config: baseConfig });
+  check("unnamed room uses its card title (Room 2)", titledQuote.includes("- Room 2: 4 × 3 × 2.7 m, 2 coats"));
+  check("no fallback to list position (not Room 1)", !titledQuote.includes("- Room 1:"));
+  check("named room still uses its name", titledQuote.includes("- Kids' room & study: 4 × 3 × 2.7 m, 2 coats, + ceiling"));
+}
+
+{
+  // Each room's colour appears in the Rooms list so the shop knows which
+  // room gets which colour.
+  const colourRooms = [
+    baseRoom({ name: "Living room", colourCode: "Jotun|1024" }),
+    baseRoom({ name: "Bedroom", length: 3.5, width: 3, condition: "new" }),
+  ];
+  const colourPlan = planProject(colourRooms, products, baseConfig);
+  const colourQuote = buildQuoteText({ plan: colourPlan, rooms: colourRooms, products, colours, config: baseConfig });
+  check("room colour appears in the Rooms list", colourQuote.includes("- Living room: 4 × 3 × 2.7 m, 2 coats, Jotun (1024) Timeless"));
+  check("room without colour has no colour part", colourQuote.includes("- Bedroom: 3.5 × 3 × 2.7 m, 2 coats\n"));
 }
 
 {

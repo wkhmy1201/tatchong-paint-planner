@@ -93,6 +93,7 @@ function validateRoom(room) {
   if (!valid) return null;
 
   return {
+    title: room.title,
     name: room.name,
     type: room.type,
     length: values.length,
