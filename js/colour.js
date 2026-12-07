@@ -105,27 +105,27 @@ export function labLToY(L) {
 /**
  * Shading table for realistic recolouring: real paint keeps its hue and
  * saturation in light and shade, only the amount of light changes. So each
- * target channel is scaled by the pixel's luminance relative to the
- * reference (median) luminance — multiplicative shading in linear light,
- * capped at 3× so highlights roll off instead of clipping to pure colour.
+ * target channel is the swatch's linear value multiplied by the shading
+ * factor S (the pixel's luminance relative to the reference luminance).
  *
- * A pixel at the reference brightness shows exactly the chosen swatch.
+ * Indexed by S (0…3, 1024 entries, step 1/341): table[S × 3 + c] =
+ * linearToSrgb(targetLin_c × S). The 3× cap rolls highlights off instead
+ * of clipping to pure colour. A pixel at S = 1 shows exactly the swatch.
  *
  * @param {{r:number,g:number,b:number}} targetRgb the swatch's sRGB colour
- * @param {number} Lref reference Lab L (the masked median)
- * @returns {Uint8Array} 401 sRGB triples, indexed by round(L × 4)
+ * @returns {Uint8Array} 1024 sRGB triples (3 bytes each), indexed by
+ *   min(1023, round(S × 341))
  */
-export function buildShadingTable(targetRgb, Lref) {
-  const Yref = Math.max(labLToY(Lref), 0.01);
+export function buildShadingTable(targetRgb) {
   const tr = srgbToLinear(targetRgb.r);
   const tg = srgbToLinear(targetRgb.g);
   const tb = srgbToLinear(targetRgb.b);
-  const table = new Uint8Array(3 * 401);
-  for (let i = 0; i <= 400; i++) {
-    const scale = Math.min(labLToY(i / 4) / Yref, 3);
-    table[3 * i] = linearToSrgb(tr * scale);
-    table[3 * i + 1] = linearToSrgb(tg * scale);
-    table[3 * i + 2] = linearToSrgb(tb * scale);
+  const table = new Uint8Array(3 * 1024);
+  for (let i = 0; i < 1024; i++) {
+    const s = i / 341; // 0 … 3
+    table[3 * i] = linearToSrgb(tr * s);
+    table[3 * i + 1] = linearToSrgb(tg * s);
+    table[3 * i + 2] = linearToSrgb(tb * s);
   }
   return table;
 }

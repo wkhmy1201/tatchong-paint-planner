@@ -5,13 +5,15 @@
 // itself is only ever handled by the browser (canvas + <img>), never sent
 // anywhere.
 
-import { rgbToLab, buildShadingTable } from "./colour.js";
+import { rgbToLab, labLToY, buildShadingTable } from "./colour.js";
 
 const MAX_EDGE = 1280; // longest side of the working photo
 const EDGE_STRONG = 14; // Sobel gradient (Lab-L scale) that definitely is an edge
 const EDGE_WEAK = 7; // gradient that might be an edge (needs hysteresis support)
-const HOLE_FRACTION = 0.0005; // fill enclosed holes smaller than 0.05% of pixels
+const HOLE_FRACTION = 0.01; // paint enclosed stain/peel patches up to 1% of pixels
 const SEED_SEARCH_RADIUS = 6; // px around the tap to find a non-edge pixel
+const REF_PERCENTILE = 0.7; // well-lit part of the wall matches the colour card
+const LIGHTING_RADIUS_DIVISOR = 128; // box blur radius = longest side / 128
 
 // ---------- photo loading (browser only) ----------
 
@@ -267,7 +269,10 @@ export function floodFillMask(labBuffer, edgeMap, width, height, x, y, tolerance
 /**
  * Clean one fill's region: grow the filled pixels 1–2 px into adjacent edge
  * pixels (so wall/ceiling seams and furniture outlines are covered), then
- * fill small enclosed holes (< 0.05% of the image) inside the region.
+ * paint enclosed holes (< 1% of the image) inside the region — stains,
+ * peeling patches and similar blemishes. Hole pixels are marked mask = 2
+ * ("stain"); flood-filled and grown pixels stay 1. Brush sets 1, eraser 0.
+ * Anything asking "is it selected" must treat any non-zero value as selected.
  * Called per-tap only — never after later eraser strokes, so manual fixes
  * are never re-filled.
  *
@@ -319,7 +324,7 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
       const hy = py + dy;
       if (hx < 0 || hy < 0 || hx >= width || hy >= height) continue;
       const hIdx = hy * width + hx;
-      if (mask[hIdx] === 1 || seen[hIdx]) continue;
+      if (mask[hIdx] || seen[hIdx]) continue;
       // BFS this unfilled component. Walk the WHOLE component even when it
       // grows past maxHoleSize: stopping early would leave part of it
       // unseen, and a later scan would mistake the leftover for a small
@@ -345,7 +350,7 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
             return;
           }
           const ni = yy * width + xx;
-          if (mask[ni] === 1 || seen[ni]) return;
+          if (mask[ni] || seen[ni]) return;
           seen[ni] = 1;
           holeQueue.push(ni);
         };
@@ -355,7 +360,9 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
         check(cx, cy - 1);
       }
       if (enclosed && !tooBig && component.length <= maxHoleSize) {
-        for (const ci of component) mask[ci] = 1;
+        // Stain pixels: painted, but remember they were blemishes so the
+        // lighting model can treat them differently from clean wall.
+        for (const ci of component) mask[ci] = 2;
       }
     }
   }
@@ -412,50 +419,204 @@ export function buildAlpha(mask, width, height, radius = 2) {
   return alpha;
 }
 
+// ---------- lighting ----------
+
+/**
+ * Lighting analysis for the recolour, computed once per mask change.
+ *
+ * S = Y(L) / Yref is each selected pixel's raw shading factor. From it:
+ * - I (wall lighting): a normalised box blur of S weighted by mask === 1
+ *   pixels, radius round(longest side / 128), two passes per direction.
+ *   Where the weight sum is 0, the pixel's own S is used.
+ * - B (stain reference): the same blur weighted by mask === 2 pixels, at
+ *   half the radius.
+ * - s_used (Uint8Array, 0…255 = S 0…3 clamped) is the per-pixel shading
+ *   factor to look up in the S-indexed shading table:
+ *     wall pixel (mask 1):  S_used = I × clamp(S / I, 0.88, 1.12)
+ *     stain pixel (mask 2): S_used = I × clamp(S / B, 0.88, 1.12)
+ *   Walls keep only broad lighting (limited detail); stains take the
+ *   wall's light and keep a hint of relief; real cast shadows are part of
+ *   I and stay.
+ *
+ * Yref comes from the REF_PERCENTILE (0.7) percentile of L over mask === 1
+ * pixels, so the well-lit part of the wall matches the colour card.
+ *
+ * @returns {{ sUsed: Uint16Array } | null} null when no mask === 1 pixels
+ */
+export function buildLighting(labBuffer, mask, width, height) {
+  const n = width * height;
+
+  // Reference L: 0.7 percentile over clean wall pixels only.
+  const histogram = new Int32Array(401);
+  let wallCount = 0;
+  let stainCount = 0;
+  const s = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    if (mask[i] === 1) wallCount++;
+    else if (mask[i] === 2) stainCount++;
+  }
+  if (wallCount === 0) return null;
+  for (let i = 0; i < n; i++) {
+    if (mask[i] === 1) {
+      const bin = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4)));
+      histogram[bin]++;
+    }
+  }
+  const target = Math.max(1, Math.ceil(wallCount * REF_PERCENTILE));
+  let cumulative = 0;
+  let refBin = 0;
+  for (let bin = 0; bin <= 400; bin++) {
+    cumulative += histogram[bin];
+    if (cumulative >= target) {
+      refBin = bin;
+      break;
+    }
+  }
+  const Yref = Math.max(labLToY(refBin / 4), 0.01);
+
+  for (let i = 0; i < n; i++) {
+    if (mask[i]) {
+      s[i] = Math.min(3, labLToY(labBuffer[3 * i]) / Yref);
+    }
+  }
+
+  // Normalised weighted box blur (separable, two passes per direction).
+  const weightedBlur = (radius, weightTest) => {
+    const w = new Float32Array(n);
+    const v = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (weightTest(mask[i])) {
+        w[i] = 1;
+        v[i] = s[i];
+      }
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      blurAccumulate(w, width, height, radius);
+      blurAccumulate(v, width, height, radius);
+    }
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      out[i] = w[i] > 0 ? v[i] / w[i] : s[i];
+    }
+    return out;
+  };
+
+  const r = Math.max(1, Math.round(Math.max(width, height) / LIGHTING_RADIUS_DIVISOR));
+  const I = weightedBlur(r, (m) => m === 1);
+  const B = stainCount > 0 ? weightedBlur(Math.max(1, Math.round(r / 2)), (m) => m === 2) : null;
+
+  const sUsed = new Uint16Array(n);
+  for (let i = 0; i < n; i++) {
+    if (!mask[i]) continue;
+    let used;
+    if (mask[i] === 2 && B) {
+      // Stain: divide out its own reference, take the wall's lighting.
+      used = I[i] * clamp01(s[i] / (B[i] || 1), 0.88, 1.12);
+    } else {
+      // Wall: only broad lighting; limited detail survives.
+      used = I[i] * clamp01(s[i] / (I[i] || 1), 0.88, 1.12);
+    }
+    // S 0…3 maps to index 0…1023; S = 1 (the reference) is index 341.
+    sUsed[i] = Math.min(1023, Math.max(0, Math.round(used * 341)));
+  }
+  return { sUsed };
+}
+
+function clamp01(value, lo, hi) {
+  return Math.min(hi, Math.max(lo, value));
+}
+
+/** In-place box-blur accumulation of a Float32 map (separable, sliding window). */
+function blurAccumulate(map, width, height, radius) {
+  const window = 2 * radius + 1;
+  // Horizontal pass into a scratch buffer.
+  const scratch = new Float32Array(map.length);
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    let sum = 0;
+    for (let dx = -radius; dx <= radius; dx++) {
+      sum += map[row + Math.min(width - 1, Math.max(0, dx))];
+    }
+    for (let x = 0; x < width; x++) {
+      scratch[row + x] = sum;
+      const outX = Math.min(width - 1, Math.max(0, x - radius));
+      const inX = Math.min(width - 1, Math.max(0, x + radius + 1));
+      sum += map[row + inX] - map[row + outX];
+    }
+  }
+  // Vertical pass back into the map.
+  for (let x = 0; x < width; x++) {
+    let sum = 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      sum += scratch[Math.min(height - 1, Math.max(0, dy)) * width + x];
+    }
+    for (let y = 0; y < height; y++) {
+      map[y * width + x] = sum / window / window; // normalise both passes
+      const outY = Math.min(height - 1, Math.max(0, y - radius));
+      const inY = Math.min(height - 1, Math.max(0, y + radius + 1));
+      sum += scratch[inY * width + x] - scratch[outY * width + x];
+    }
+  }
+}
+
 // ---------- recolour ----------
 
 /**
  * Recolour masked pixels with realistic shading: real paint keeps its hue
- * and saturation in light and shade, so each pixel's colour is the target
- * sRGB scaled by its luminance relative to the masked median (see
- * buildShadingTable). Soft mask edges: `alpha` (from buildAlpha) blends the
- * shaded colour over the source; alpha = 0 pixels are copied unchanged.
+ * and saturation in light and shade, only the amount of light changes, so
+ * each pixel's colour is the target sRGB multiplied by its shading factor
+ * S_used (see buildLighting and buildShadingTable). Soft mask edges:
+ * `alpha` (from buildAlpha) blends the shaded colour over the source;
+ * alpha = 0 pixels are copied unchanged.
  *
- * The reference L is the MEDIAN of the masked pixels' Lab L (401-bin
- * histogram, no sorting). A pixel at the median brightness shows exactly
- * the chosen swatch.
+ * `lighting` comes from buildLighting (computed once per mask change) and
+ * is reused across colour changes so they stay fast.
  *
  * @param {{r,g,b}} targetRgb the swatch's sRGB colour
+ * @param {{sUsed: Uint16Array}|null} lighting from buildLighting; null →
+ *   the raw per-pixel S relative to the 0.7-percentile reference is used
  * @param {Uint8Array|null} alpha soft-edge alpha; null → treat mask as hard
  */
-export function recolourMasked(source, labBuffer, mask, targetRgb, out, alpha = null) {
+export function recolourMasked(source, labBuffer, mask, targetRgb, out, alpha = null, lighting = null) {
   const n = mask.length;
   const src = source.data;
 
-  // Median L of masked pixels via a 401-bin histogram (L in 0.25 steps).
-  const histogram = new Int32Array(401);
-  let count = 0;
-  for (let i = 0; i < n; i++) {
-    if (mask[i]) {
-      const bin = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4)));
-      histogram[bin]++;
-      count++;
+  let sUsed = null;
+  if (lighting) {
+    sUsed = lighting.sUsed;
+  } else {
+    // Fallback without precomputed lighting: raw S vs the 0.7 percentile.
+    const histogram = new Int32Array(401);
+    let count = 0;
+    for (let i = 0; i < n; i++) {
+      if (mask[i] === 1) {
+        const bin = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4)));
+        histogram[bin]++;
+        count++;
+      }
+    }
+    if (count === 0) return;
+    const target = Math.max(1, Math.ceil(count * REF_PERCENTILE));
+    let cumulative = 0;
+    let refBin = 0;
+    for (let bin = 0; bin <= 400; bin++) {
+      cumulative += histogram[bin];
+      if (cumulative >= target) {
+        refBin = bin;
+        break;
+      }
+    }
+    const Yref = Math.max(labLToY(refBin / 4), 0.01);
+    sUsed = new Uint16Array(n);
+    for (let i = 0; i < n; i++) {
+      if (mask[i]) {
+        const sValue = Math.min(3, labLToY(labBuffer[3 * i]) / Yref);
+        sUsed[i] = Math.min(1023, Math.max(0, Math.round(sValue * 341)));
+      }
     }
   }
-  if (count === 0) return;
-  const half = (count + 1) >> 1;
-  let cumulative = 0;
-  let medianBin = 0;
-  for (let bin = 0; bin <= 400; bin++) {
-    cumulative += histogram[bin];
-    if (cumulative >= half) {
-      medianBin = bin;
-      break;
-    }
-  }
-  const Lref = medianBin / 4;
 
-  const table = buildShadingTable(targetRgb, Lref);
+  const table = buildShadingTable(targetRgb);
   for (let i = 0; i < n; i++) {
     const j = 4 * i;
     const a = alpha ? alpha[i] : (mask[i] ? 255 : 0);
@@ -465,7 +626,7 @@ export function recolourMasked(source, labBuffer, mask, targetRgb, out, alpha = 
       out[j + 2] = src[j + 2];
       continue;
     }
-    const ti = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4))) * 3;
+    const ti = sUsed[i] * 3;
     if (a === 255) {
       out[j] = table[ti];
       out[j + 1] = table[ti + 1];

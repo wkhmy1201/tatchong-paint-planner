@@ -14,6 +14,7 @@ import {
   buildLabBuffer,
   buildEdgeMap,
   buildAlpha,
+  buildLighting,
   floodFillMask,
   cleanMask,
   recolourMasked,
@@ -65,6 +66,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
     edits: [], // ordered: taps {type,x,y} and strokes {type,points,radius,value}
     mask: null,
     alpha: null, // soft-edge alpha, recomputed only when the mask changes
+    lighting: null, // lighting analysis, likewise mask-change only
     target: null, // colour object
     targetRgb: null,
     tolerance: DEFAULT_TOLERANCE,
@@ -116,6 +118,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
       state.edits = [];
       state.mask = new Uint8Array(photo.width * photo.height);
       state.alpha = new Uint8Array(photo.width * photo.height);
+      state.lighting = null;
       state.resultData = new Uint8ClampedArray(photo.data);
       // Unhide before setupCanvases/resetDivider: the handle needs a
       // non-zero wrapper width to position itself.
@@ -151,17 +154,21 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
 
   // ---------- mask pipeline ----------
 
-  /** Recompute the soft-edge alpha — only needed when the mask changes. */
+  /**
+   * Recompute the soft-edge alpha and lighting analysis — only needed when
+   * the mask changes, never on a colour-only change.
+   */
   function refreshAlpha() {
     if (!state.photo) return;
     state.alpha = buildAlpha(state.mask, state.photo.width, state.photo.height);
+    state.lighting = buildLighting(state.labBuffer, state.mask, state.photo.width, state.photo.height);
   }
 
   function drawResult() {
     if (!state.photo) return;
     state.resultData = new Uint8ClampedArray(state.photo.data);
     if (state.target && state.targetRgb) {
-      recolourMasked(state.photo, state.labBuffer, state.mask, state.targetRgb, state.resultData, state.alpha);
+      recolourMasked(state.photo, state.labBuffer, state.mask, state.targetRgb, state.resultData, state.alpha, state.lighting);
     }
     const ctx = els.canvasTop.getContext("2d");
     ctx.putImageData(new ImageData(state.resultData, state.photo.width, state.photo.height), 0, 0);
@@ -513,11 +520,17 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
       const textX = padding + swatchSize + padding;
       const baseFont = Math.round(stripHeight * 0.4);
       const baseline = height + stripHeight / 2;
-      if (width > 900) {
-        // Wide enough for both texts on one line, shop name right-aligned.
-        ctx.fillStyle = "#2b2b28";
+      ctx.textBaseline = "middle";
+      ctx.font = `600 ${baseFont}px system-ui, sans-serif`;
+      const colourWidth = ctx.measureText(colourText).width;
+      ctx.font = `${Math.round(baseFont * 0.85)}px system-ui, sans-serif`;
+      const shopWidth = ctx.measureText(shopText).width;
+      // Both texts + padding must fit alongside the swatch on one line;
+      // long labels (38+ chars) otherwise collide with the shop name.
+      const fitsOneLine = textX + colourWidth + padding + shopWidth + padding <= width;
+      if (fitsOneLine) {
         ctx.font = `600 ${baseFont}px system-ui, sans-serif`;
-        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#2b2b28";
         ctx.textAlign = "left";
         ctx.fillText(colourText, textX, baseline);
         ctx.font = `${Math.round(baseFont * 0.85)}px system-ui, sans-serif`;
@@ -525,8 +538,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
         ctx.textAlign = "right";
         ctx.fillText(shopText, width - padding, baseline);
       } else {
-        // Narrow exports stack the two lines.
-        ctx.textBaseline = "middle";
+        // Stacked two lines.
         ctx.textAlign = "left";
         ctx.fillStyle = "#2b2b28";
         ctx.font = `600 ${baseFont}px system-ui, sans-serif`;

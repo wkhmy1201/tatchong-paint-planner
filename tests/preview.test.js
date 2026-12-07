@@ -6,6 +6,7 @@ import {
   buildLabBuffer,
   buildEdgeMap,
   buildAlpha,
+  buildLighting,
   floodFillMask,
   cleanMask,
   recolourMasked,
@@ -337,38 +338,46 @@ function hueDiff(a, b) {
 }
 
 {
-  // A masked pixel at the median brightness shows exactly the swatch.
-  const img = makeImage(3, 1, (x) => (x === 0 ? [100, 100, 100] : x === 1 ? [160, 160, 160] : [220, 220, 220]));
+  // On a large uniform wall the output equals the swatch within ±2 per
+  // channel: the 0.7-percentile reference matches the well-lit wall.
+  const W = 128;
+  const H = 96;
+  const img = makeImage(W, H, () => [180, 180, 180]);
   const lab = buildLabBuffer(img);
-  const mask = new Uint8Array(3);
-  mask[0] = mask[1] = mask[2] = 1;
+  const mask = new Uint8Array(W * H).fill(1);
+  const lighting = buildLighting(lab, mask, W, H);
   const target = hexToRgb("#2F6B4F");
   const out = new Uint8ClampedArray(img.data);
-  recolourMasked(img, lab, mask, target, out);
-  // Median input brightness is pixel 1 (L of [160,160,160]).
+  recolourMasked(img, lab, mask, target, out, null, lighting);
+  const cx = (H / 2) * W + W / 2;
   check(
-    "median-brightness pixel shows the swatch within ±2 per channel",
-    Math.abs(out[4] - 0x2f) <= 2 && Math.abs(out[5] - 0x6b) <= 2 && Math.abs(out[6] - 0x4f) <= 2,
-    `${out[4]},${out[5]},${out[6]} vs 47,107,79`,
+    "uniform wall centre shows the swatch within ±2 per channel",
+    Math.abs(out[4 * cx] - 0x2f) <= 2 && Math.abs(out[4 * cx + 1] - 0x6b) <= 2 && Math.abs(out[4 * cx + 2] - 0x4f) <= 2,
+    `${out[4 * cx]},${out[4 * cx + 1]},${out[4 * cx + 2]} vs 47,107,79`,
   );
 }
 
 {
   // Real paint keeps hue and saturation in light and shade: swatch #2F6B4F
-  // over a range of wall brightnesses.
-  const wallPixels = [
+  // over LARGE uniform bands (so the lighting blur does not mix samples).
+  const bandW = 128;
+  const bandH = 90;
+  const bands = [
     [120, 118, 112],
     [165, 162, 155],
     [205, 202, 195],
     [235, 232, 226],
     [255, 255, 252],
   ];
-  const img = makeImage(wallPixels.length, 1, (x) => wallPixels[x]);
+  const W = bandW;
+  const H = bandH * bands.length;
+  const img = makeImage(W, H, (x, y) => bands[Math.min(bands.length - 1, Math.floor(y / bandH))]);
   const lab = buildLabBuffer(img);
-  const mask = new Uint8Array(wallPixels.length).fill(1);
+  const mask = new Uint8Array(W * H).fill(1);
+  const lighting = buildLighting(lab, mask, W, H);
   const target = hexToRgb("#2F6B4F");
   const out = new Uint8ClampedArray(img.data);
-  recolourMasked(img, lab, mask, target, out);
+  recolourMasked(img, lab, mask, target, out, null, lighting);
 
   const swatch = rgbToHsv(0x2f, 0x6b, 0x4f);
   let huesOk = true;
@@ -377,10 +386,12 @@ function hueDiff(a, b) {
   let orderOk = true;
   let lastV = -1;
   const details = [];
-  for (let i = 0; i < wallPixels.length; i++) {
-    const r = out[4 * i];
-    const g = out[4 * i + 1];
-    const b = out[4 * i + 2];
+  for (let bi = 0; bi < bands.length; bi++) {
+    // Sample the middle of each band, away from the band boundaries.
+    const centre = (bi * bandH + Math.floor(bandH / 2)) * W + Math.floor(W / 2);
+    const r = out[4 * centre];
+    const g = out[4 * centre + 1];
+    const b = out[4 * centre + 2];
     const hsv = rgbToHsv(r, g, b);
     if (hueDiff(hsv.h, swatch.h) > 4) huesOk = false;
     if (Math.abs(hsv.s - swatch.s) * 100 > 8) satOk = false;
@@ -393,6 +404,155 @@ function hueDiff(a, b) {
   check("saturation within ±8 points of the swatch saturation", satOk, details.join(" | "));
   check("no output channel is 0 (no clipped shadows)", noZero, details.join(" | "));
   check("brightness order matches the input order", orderOk, details.join(" | "));
+}
+
+{
+  // Paint covers stains: a 60×60 terracotta patch (0.29%) inside a grey
+  // concrete wall is selected as a stain (mask 2) after one tap; a 150×150
+  // block (1.8%) is not.
+  let seed = 7;
+  const rand = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const W = 1280;
+  const H = 960;
+  const smallStain = { x0: 200, y0: 150, size: 60 };
+  const bigStain = { x0: 800, y0: 400, size: 150 };
+  const inSmall = (x, y) => x >= smallStain.x0 && x < smallStain.x0 + smallStain.size && y >= smallStain.y0 && y < smallStain.y0 + smallStain.size;
+  const inBig = (x, y) => x >= bigStain.x0 && x < bigStain.x0 + bigStain.size && y >= bigStain.y0 && y < bigStain.y0 + bigStain.size;
+  const img = makeImage(W, H, (x, y) => {
+    if (inSmall(x, y)) return [190, 120, 90]; // terracotta
+    if (inBig(x, y)) return [150, 110, 80]; // too big to paint
+    const n = (rand() - 0.5) * 8;
+    return [185 + n, 185 + n, 183 + n]; // noisy concrete
+  });
+  const lab = buildLabBuffer(img);
+  const edges = buildEdgeMap(img);
+  const mask = new Uint8Array(W * H);
+  floodFillMask(lab, edges, W, H, 640, 700, 12, mask);
+  const tapIndices = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) tapIndices.push(i);
+  cleanMask(mask, edges, W, H, tapIndices);
+
+  let smallSelected = 0;
+  let smallStainValue = 0;
+  for (let y = smallStain.y0 + 5; y < smallStain.y0 + smallStain.size - 5; y++) {
+    for (let x = smallStain.x0 + 5; x < smallStain.x0 + smallStain.size - 5; x++) {
+      const i = y * W + x;
+      if (mask[i]) smallSelected++;
+      if (mask[i] === 2) smallStainValue++;
+    }
+  }
+  const smallArea = 50 * 50;
+  check("the 60×60 terracotta stain is painted (mask 2)", smallStainValue > 0.95 * smallArea, `${smallStainValue}/${smallArea} marked 2`);
+  let bigSelected = 0;
+  for (let y = bigStain.y0 + 5; y < bigStain.y0 + bigStain.size - 5; y++) {
+    for (let x = bigStain.x0 + 5; x < bigStain.x0 + bigStain.size - 5; x++) {
+      if (mask[y * W + x]) bigSelected++;
+    }
+  }
+  check("the 150×150 block (1.8%) is not selected", bigSelected === 0, `${bigSelected} selected pixels`);
+
+  // After recolour, the painted stain's mean brightness matches the wall.
+  const lighting = buildLighting(lab, mask, W, H);
+  const target = hexToRgb("#8B7D6B");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out, null, lighting);
+  const meanLum = (region) => {
+    let sum = 0;
+    let count = 0;
+    for (const [x, y] of region) {
+      const j = 4 * (y * W + x);
+      sum += 0.299 * out[j] + 0.587 * out[j + 1] + 0.114 * out[j + 2];
+      count++;
+    }
+    return sum / count;
+  };
+  const stainPixels = [];
+  for (let y = smallStain.y0 + 5; y < smallStain.y0 + smallStain.size - 5; y++) {
+    for (let x = smallStain.x0 + 5; x < smallStain.x0 + smallStain.size - 5; x++) stainPixels.push([x, y]);
+  }
+  const wallPixels = [];
+  for (let y = 350; y < 450; y++) {
+    for (let x = 300; x < 400; x++) wallPixels.push([x, y]);
+  }
+  const stainMean = meanLum(stainPixels);
+  const wallMean = meanLum(wallPixels);
+  check(
+    "painted stain brightness within ±10% of the wall",
+    Math.abs(stainMean - wallMean) / wallMean <= 0.10,
+    `stain ${stainMean.toFixed(1)} vs wall ${wallMean.toFixed(1)}`,
+  );
+}
+
+{
+  // A 3×3 speck 30 L brighter than the wall comes out at most 12% brighter
+  // than its surroundings (no pure-white dots from clipping).
+  const W = 1280;
+  const H = 960;
+  const speck = { x: 500, y: 300 };
+  const inSpeck = (x, y) => x >= speck.x && x < speck.x + 3 && y >= speck.y && y < speck.y + 3;
+  const img = makeImage(W, H, (x, y) => (inSpeck(x, y) ? [245, 245, 243] : [185, 185, 183]));
+  const lab = buildLabBuffer(img);
+  const edges = buildEdgeMap(img);
+  const mask = new Uint8Array(W * H);
+  floodFillMask(lab, edges, W, H, 100, 100, 12, mask);
+  const tapIndices = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) tapIndices.push(i);
+  cleanMask(mask, edges, W, H, tapIndices);
+  const lighting = buildLighting(lab, mask, W, H);
+  const target = hexToRgb("#2F6B4F");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out, null, lighting);
+  const lumAt = (x, y) => {
+    const j = 4 * (y * W + x);
+    return 0.299 * out[j] + 0.587 * out[j + 1] + 0.114 * out[j + 2];
+  };
+  const speckLum = lumAt(speck.x + 1, speck.y + 1);
+  const surroundLum = (lumAt(speck.x - 30, speck.y) + lumAt(speck.x + 34, speck.y) + lumAt(speck.x, speck.y - 30) + lumAt(speck.x, speck.y + 34)) / 4;
+  check(
+    "bright speck comes out at most 12% brighter than its surroundings",
+    (speckLum - surroundLum) / surroundLum <= 0.12,
+    `speck ${speckLum.toFixed(1)} vs surround ${surroundLum.toFixed(1)} (${(((speckLum - surroundLum) / surroundLum) * 100).toFixed(1)}%)`,
+  );
+}
+
+{
+  // A real cast shadow (300×300, same colour, 25 L darker, sharp edge)
+  // tapped separately stays more than 25% darker than the lit wall.
+  const W = 1280;
+  const H = 960;
+  const img = makeImage(W, H, (x, y) => {
+    if (x >= 500 && x < 800 && y >= 400 && y < 700) return [130, 130, 128]; // shadow
+    return [185, 185, 183];
+  });
+  const lab = buildLabBuffer(img);
+  const edges = buildEdgeMap(img);
+  const mask = new Uint8Array(W * H);
+  // Tap the shadow region itself.
+  floodFillMask(lab, edges, W, H, 600, 500, 12, mask);
+  const tapIndices = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) tapIndices.push(i);
+  cleanMask(mask, edges, W, H, tapIndices);
+  const lighting = buildLighting(lab, mask, W, H);
+  const target = hexToRgb("#2F6B4F");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out, null, lighting);
+  const meanLumRegion = (x0, y0, w, h) => {
+    let sum = 0;
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        const j = 4 * (y * W + x);
+        sum += 0.299 * out[j] + 0.587 * out[j + 1] + 0.114 * out[j + 2];
+      }
+    }
+    return sum / (w * h);
+  };
+  const shadowMean = meanLumRegion(560, 460, 180, 180);
+  const litMean = meanLumRegion(80, 80, 180, 180);
+  check(
+    "cast shadow stays more than 25% darker than the lit wall",
+    (litMean - shadowMean) / litMean > 0.25,
+    `shadow ${shadowMean.toFixed(1)} vs lit ${litMean.toFixed(1)} (${(((litMean - shadowMean) / litMean) * 100).toFixed(1)}% darker)`,
+  );
 }
 
 {
@@ -421,9 +581,10 @@ function hueDiff(a, b) {
   const lab = buildLabBuffer(img);
   const mask = new Uint8Array(4); // all zero → alpha all zero
   const alpha = buildAlpha(mask, 4, 1);
+  const lighting = buildLighting(lab, mask, 4, 1);
   const target = hexToRgb("#2F6B4F");
   const out = new Uint8ClampedArray(img.data);
-  recolourMasked(img, lab, mask, target, out, alpha);
+  recolourMasked(img, lab, mask, target, out, alpha, lighting);
   let unchanged = true;
   for (let i = 0; i < 4; i++) {
     if (out[4 * i] !== img.data[4 * i] || out[4 * i + 1] !== img.data[4 * i + 1] || out[4 * i + 2] !== img.data[4 * i + 2]) {
@@ -495,6 +656,7 @@ console.log("performance @ 1280×960");
 
   const target = hexToRgb("#2F6B4F");
   let mask = new Uint8Array(W * H);
+  let lighting = null;
   const tapMs = timeBest(() => {
     mask = new Uint8Array(W * H);
     floodFillMask(lab, edges, W, H, 640, 700, 12, mask);
@@ -502,15 +664,16 @@ console.log("performance @ 1280×960");
     for (let i = 0; i < mask.length; i++) if (mask[i]) indices.push(i);
     cleanMask(mask, edges, W, H, indices);
     const alpha = buildAlpha(mask, W, H);
+    lighting = buildLighting(lab, mask, W, H);
     const out = new Uint8ClampedArray(img.data);
-    recolourMasked(img, lab, mask, target, out, alpha);
+    recolourMasked(img, lab, mask, target, out, alpha, lighting);
   });
-  check(`one tap (fill + clean + buildAlpha + recolour) < 150 ms`, tapMs < 150, `${tapMs.toFixed(1)} ms`);
+  check(`one tap (fill + clean + alpha + lighting + recolour) < 150 ms`, tapMs < 150, `${tapMs.toFixed(1)} ms`);
 
   const alpha = buildAlpha(mask, W, H);
   const out = new Uint8ClampedArray(img.data);
   const recolourMs = timeBest(() => {
-    recolourMasked(img, lab, mask, target, out, alpha);
+    recolourMasked(img, lab, mask, target, out, alpha, lighting);
   });
   check(`colour change (recolour only, incl. alpha blend) < 100 ms`, recolourMs < 100, `${recolourMs.toFixed(1)} ms`);
 }
