@@ -450,7 +450,6 @@ export function buildLighting(labBuffer, mask, width, height) {
   const histogram = new Int32Array(401);
   let wallCount = 0;
   let stainCount = 0;
-  const s = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     if (mask[i] === 1) wallCount++;
     else if (mask[i] === 2) stainCount++;
@@ -474,10 +473,17 @@ export function buildLighting(labBuffer, mask, width, height) {
   }
   const Yref = Math.max(labLToY(refBin / 4), 0.01);
 
+  // 401-entry Y-by-L table: raw S for every pixel without Math.pow per pixel.
+  const yByL = new Float32Array(401);
+  for (let bin = 0; bin <= 400; bin++) {
+    yByL[bin] = labLToY(bin / 4);
+  }
+
+  // Raw S for EVERY pixel — the soft-edge ring outside the mask needs it too.
+  const s = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    if (mask[i]) {
-      s[i] = Math.min(3, labLToY(labBuffer[3 * i]) / Yref);
-    }
+    const bin = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4)));
+    s[i] = Math.min(3, yByL[bin] / Yref);
   }
 
   // Normalised weighted box blur (separable, two passes per direction).
@@ -495,26 +501,36 @@ export function buildLighting(labBuffer, mask, width, height) {
       blurAccumulate(v, width, height, radius);
     }
     const out = new Float32Array(n);
+    const hasWeight = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
+      hasWeight[i] = w[i] > 0 ? 1 : 0;
       out[i] = w[i] > 0 ? v[i] / w[i] : s[i];
     }
-    return out;
+    return { values: out, hasWeight };
   };
 
   const r = Math.max(1, Math.round(Math.max(width, height) / LIGHTING_RADIUS_DIVISOR));
-  const I = weightedBlur(r, (m) => m === 1);
-  const B = stainCount > 0 ? weightedBlur(Math.max(1, Math.round(r / 2)), (m) => m === 2) : null;
+  const wall = weightedBlur(r, (m) => m === 1);
+  const I = wall.values;
+  const B = stainCount > 0 ? weightedBlur(Math.max(1, Math.round(r / 2)), (m) => m === 2).values : null;
 
+  // sUsed for EVERY pixel: selected pixels as before, and for mask-0 pixels
+  // (the soft-edge ring just outside the paint) the adjacent wall's lighting
+  // I — or their own raw S far from any wall — so the ring never looks up
+  // table index 0 and blends towards black.
   const sUsed = new Uint16Array(n);
   for (let i = 0; i < n; i++) {
-    if (!mask[i]) continue;
     let used;
-    if (mask[i] === 2 && B) {
+    if (mask[i] === 1) {
+      // Wall: only broad lighting; limited detail survives.
+      used = I[i] * clamp01(s[i] / (I[i] || 1), 0.88, 1.12);
+    } else if (mask[i] === 2 && B) {
       // Stain: divide out its own reference, take the wall's lighting.
       used = I[i] * clamp01(s[i] / (B[i] || 1), 0.88, 1.12);
     } else {
-      // Wall: only broad lighting; limited detail survives.
-      used = I[i] * clamp01(s[i] / (I[i] || 1), 0.88, 1.12);
+      // Outside the mask: the wall's lighting where it is defined (the ring
+      // takes the wall's brightness, not index 0), else the pixel's own S.
+      used = wall.hasWeight[i] ? I[i] : s[i];
     }
     // S 0…3 maps to index 0…1023; S = 1 (the reference) is index 341.
     sUsed[i] = Math.min(1023, Math.max(0, Math.round(used * 341)));
@@ -609,10 +625,9 @@ export function recolourMasked(source, labBuffer, mask, targetRgb, out, alpha = 
     const Yref = Math.max(labLToY(refBin / 4), 0.01);
     sUsed = new Uint16Array(n);
     for (let i = 0; i < n; i++) {
-      if (mask[i]) {
-        const sValue = Math.min(3, labLToY(labBuffer[3 * i]) / Yref);
-        sUsed[i] = Math.min(1023, Math.max(0, Math.round(sValue * 341)));
-      }
+      // Every pixel (the soft-edge ring needs a value too): raw S.
+      const sValue = Math.min(3, labLToY(labBuffer[3 * i]) / Yref);
+      sUsed[i] = Math.min(1023, Math.max(0, Math.round(sValue * 341)));
     }
   }
 

@@ -154,13 +154,20 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
 
   // ---------- mask pipeline ----------
 
-  /**
-   * Recompute the soft-edge alpha and lighting analysis — only needed when
-   * the mask changes, never on a colour-only change.
-   */
+  /** Recompute the soft-edge alpha — cheap (~8 ms), safe every frame. */
   function refreshAlpha() {
     if (!state.photo) return;
     state.alpha = buildAlpha(state.mask, state.photo.width, state.photo.height);
+  }
+
+  /**
+   * Recompute the lighting analysis (~75 ms at 1280×960). Only on mask
+   * changes that settle: taps, undo, clear, tolerance replays and stroke
+   * end — never mid-stroke (Brush/Eraser would stutter) and never on a
+   * colour-only change.
+   */
+  function refreshLighting() {
+    if (!state.photo) return;
     state.lighting = buildLighting(state.labBuffer, state.mask, state.photo.width, state.photo.height);
   }
 
@@ -179,6 +186,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
     const { mask } = rebuildMask(state.photo, state.labBuffer, state.edgeMap, state.edits, state.tolerance);
     state.mask = mask;
     refreshAlpha();
+    refreshLighting();
     drawResult();
   }
 
@@ -242,8 +250,10 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
       }
     }
     strokePoints = null;
-    // The stroke changed the mask, so the soft edges need one rebuild.
+    // The stroke changed the mask: rebuild the soft edges AND, once, the
+    // lighting (mid-stroke frames only rebuilt the cheap alpha).
     refreshAlpha();
+    refreshLighting();
     drawResult();
   }
 
@@ -300,15 +310,16 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
     cleanMask(state.mask, state.edgeMap, state.photo.width, state.photo.height, indices);
     state.edits.push({ type: "tap", x, y });
     refreshAlpha();
+    refreshLighting();
     if (!state.target) {
       showMessage("Now choose a colour to see it on your wall.", 3000);
     }
     drawResult();
   }
 
-  // rAF-throttled redraw while brushing. While a stroke is active the mask
-  // is changing, so each frame refreshes the alpha too (cheap separable
-  // blur; the final rebuild happens once in finishStroke).
+  // rAF-throttled redraw while brushing. The mask changes mid-stroke, so
+  // each frame rebuilds only the cheap alpha (~8 ms); the lighting is
+  // rebuilt once when the stroke finishes.
   function scheduleDrawResult() {
     if (state.rafPending) return;
     state.rafPending = true;
@@ -480,6 +491,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
     state.edits = [];
     state.mask = new Uint8Array(state.photo.width * state.photo.height);
     refreshAlpha();
+    refreshLighting();
     drawResult();
   });
 

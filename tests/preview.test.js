@@ -556,6 +556,61 @@ function hueDiff(a, b) {
 }
 
 {
+  // No dark outline at the paint edge: light wall (200) left, mid-grey
+  // object (120) right, mask = left half. The soft-edge ring outside the
+  // mask must blend between the object's colour and the painted wall —
+  // never darker than both on any channel (the old bug blended 20–40%
+  // towards table index 0 = black).
+  const W = 64;
+  const H = 48;
+  const split = 32;
+  const img = makeImage(W, H, (x) => (x < split ? [200, 200, 200] : [120, 120, 115]));
+  const lab = buildLabBuffer(img);
+  const mask = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < split; x++) mask[y * W + x] = 1;
+  }
+  const alpha = buildAlpha(mask, W, H);
+  const lighting = buildLighting(lab, mask, W, H);
+  const target = hexToRgb("#2F6B4F");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out, alpha, lighting);
+
+  // The painted wall colour deep inside the mask, and the untouched object
+  // colour far outside it.
+  const wallIdx = 4 * (24 * W + 8);
+  const paintedWall = [out[wallIdx], out[wallIdx + 1], out[wallIdx + 2]];
+  const objectIdx = 4 * (24 * W + W - 8);
+  const objectColour = [img.data[objectIdx], img.data[objectIdx + 1], img.data[objectIdx + 2]];
+
+  let violations = 0;
+  let ringPixels = 0;
+  const samples = [];
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (mask[i] === 0 && alpha[i] > 0) {
+        ringPixels++;
+        const j = 4 * i;
+        for (let c = 0; c < 3; c++) {
+          const value = out[j + c];
+          const lo = Math.min(objectColour[c], paintedWall[c]);
+          const hi = Math.max(objectColour[c], paintedWall[c]);
+          if (value < lo - 1 || value > hi + 1) violations++;
+        }
+        if (samples.length < 4) samples.push(`${x},${y}: ${out[j]},${out[j + 1]},${out[j + 2]} a=${alpha[i]}`);
+      }
+    }
+  }
+  check("soft-edge ring pixels exist for the test to be meaningful", ringPixels > 10, `${ringPixels}`);
+  check(
+    "edge ring never darker (or brighter) than object and painted wall on any channel",
+    violations === 0,
+    `${violations} channel violations over ${ringPixels} ring pixels; samples: ${samples.join(" | ")}`,
+  );
+}
+
+{
   // buildAlpha: interior 255, far outside 0, boundary strictly between.
   const W = 30;
   const H = 20;
