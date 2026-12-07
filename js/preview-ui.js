@@ -341,31 +341,39 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
 
   // ---------- divider (before/after) ----------
 
+  /** Left-most divider fraction: keeps the 44px handle ≥ 24px off the edge. */
+  function minFraction() {
+    const width = els.wrapper.getBoundingClientRect().width;
+    if (!width || Number.isNaN(width)) return 0;
+    return Math.min(0.5, 46 / width);
+  }
+
   function resetDivider() {
-    setDivider(0);
+    setDivider(minFraction());
   }
 
   function setDivider(fraction) {
+    // Clamp the fraction itself so the line and the round handle always sit
+    // exactly together and the handle's touch area stays ≥ 24px from both
+    // wrapper edges (also avoids the iOS edge-swipe back gesture).
+    const width = els.wrapper.getBoundingClientRect().width;
+    if (width > 0) {
+      const lo = 46 / width;
+      const hi = 1 - 46 / width;
+      fraction = Math.min(hi, Math.max(lo, fraction));
+    }
     state.dividerX = Math.min(1, Math.max(0, fraction));
     // Original LEFT of the divider, result RIGHT: clip the result canvas
-    // from the left up to the boundary. dividerX = 0 → full result.
+    // from the left up to the boundary.
     els.canvasTop.style.clipPath = `inset(0 0 0 ${state.dividerX * 100}%)`;
     positionHandle();
   }
 
   function positionHandle() {
-    // The white line sits exactly at dividerX × width. The round handle is
-    // clamped to stay ≥ 24 px (touch area) from both wrapper edges; the
-    // line itself is never clamped.
+    // The white line and the handle share one position: dividerX × width.
     const rect = els.wrapper.getBoundingClientRect();
     if (rect.width === 0) return;
     els.divider.style.left = `${state.dividerX * rect.width}px`;
-    const half = 22; // half the 44px handle
-    const centreMin = 46; // half + 24px edge margin
-    const centreMax = rect.width - 46;
-    const rawCentre = state.dividerX * rect.width;
-    const centre = Math.min(centreMax, Math.max(centreMin, rawCentre));
-    els.dividerHandle.style.transform = `translateX(${centre - rawCentre}px)`;
     els.divider.dataset.fraction = String(state.dividerX);
   }
 
