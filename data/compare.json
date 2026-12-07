@@ -1,0 +1,301 @@
+{
+  "note": "Features from the makers' official product pages and data sheets, December 2026. Confirm in store.",
+  "products": {
+    "JTN-ESSENCE-PRO-MATT-MY": {
+      "finish": "Matt",
+      "best_for": "Interior walls (concrete, masonry, plaster)",
+      "washable": true,
+      "washable_note": "washable; marks and stains clean off easily",
+      "anti_fungal": null,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Acrylic emulsion",
+        "Easy to apply",
+        "Washable finish",
+        "Two-coat system, 2 hr dry time"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/essence-pro-matt"
+      ]
+    },
+    "JTN-ESSENCE-C-PLUS-MATT-MY": {
+      "finish": "Matt",
+      "best_for": "Interior walls",
+      "washable": true,
+      "washable_note": "stubborn stains wipe off interior walls",
+      "anti_fungal": null,
+      "low_odour": true,
+      "low_voc_or_green_label": "Low VOC",
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Enhanced hiding power and flow",
+        "Smooth finish in 2 coats",
+        "Low odour, low VOC",
+        "Easy to apply"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/essence-cover-plus-mattmy"
+      ]
+    },
+    "JTN-ESSENCE-C-PLUS-SHEEN-MY": {
+      "finish": "Sheen",
+      "best_for": "Interior wall topcoat (concrete/masonry)",
+      "washable": true,
+      "washable_note": "easy clean; stains wipe away",
+      "anti_fungal": null,
+      "low_odour": true,
+      "low_voc_or_green_label": "Low VOC",
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Good hiding power",
+        "Smooth finish in 2 coats",
+        "Low odour, low VOC",
+        "Easy to apply"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/essence-cover-plus-sheen"
+      ]
+    },
+    "JTN-MAJESTIC-T-BEAUTY-MATT-NEW": {
+      "finish": "Matt",
+      "best_for": "Interior walls, concrete/masonry (topcoat)",
+      "washable": true,
+      "washable_note": "Described as washable with improved scrub resistance",
+      "anti_fungal": null,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Smooth, flawless finish",
+        "Rich premium colours",
+        "Lasting durability",
+        "Easy application, good hiding"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/majestic-true-beauty-matt"
+      ]
+    },
+    "JTN-MAJESTIC-T-BEAUTY-SHEEN-NEW": {
+      "finish": "Sheen",
+      "best_for": "Interior walls, concrete/masonry (topcoat)",
+      "washable": true,
+      "washable_note": "Described as washable with improved scrub resistance",
+      "anti_fungal": null,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Smooth, flawless finish",
+        "Rich premium colours",
+        "Lasting durability",
+        "Easy application, good hiding"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/majestic-true-beauty-sheen"
+      ]
+    },
+    "JTN-MAJESTIC-SENSE": {
+      "finish": "Semi gloss",
+      "best_for": "Interior walls, concrete/masonry (topcoat)",
+      "washable": null,
+      "washable_note": null,
+      "anti_fungal": null,
+      "low_odour": true,
+      "low_voc_or_green_label": "Sensitive Choice (asthma & allergy friendly)",
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Neutralises over 90% indoor formaldehyde",
+        "Very low odour",
+        "Luxuriously smooth finish",
+        "Covers hairline cracks"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/majestic-sense"
+      ]
+    },
+    "JTN-MAJESTIC-PURE-COLOR": {
+      "finish": "Super Matt",
+      "best_for": "Interior walls: concrete/masonry, plaster (topcoat)",
+      "washable": true,
+      "washable_note": "Marks wipe away easily",
+      "anti_fungal": true,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Anti-reflection super matt look",
+        "Most durable matt",
+        "Easily washable",
+        "Anti-bacterial and anti-fungal"
+      ],
+      "source_urls": [
+        "https://www.jotun.com/my-en/decorative/products/interior/all-interior-products/majestic-pure-color"
+      ]
+    },
+    "NPN-CC-MATEX-GOLD": {
+      "finish": "Smooth matt",
+      "best_for": "Interior walls (masonry, brick, plaster, fibre board)",
+      "washable": null,
+      "washable_note": null,
+      "anti_fungal": true,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": "10–12",
+      "touch_dry": "15 minutes",
+      "recoat": "2 hours",
+      "key_features": [
+        "Better fungus and algae resistance than economy paint",
+        "Good hiding of imperfections",
+        "Fast drying",
+        "No added lead or mercury"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/matex-gold/"
+      ]
+    },
+    "NPN-CC-EASYWASH": {
+      "finish": "Smooth matt",
+      "best_for": "Busy interior areas: living rooms, kids' rooms, kitchens, dining",
+      "washable": true,
+      "washable_note": "Wipes clean with damp cloth; resists coffee, lipstick, pencil marks; avoid abrasives",
+      "anti_fungal": true,
+      "low_odour": true,
+      "low_voc_or_green_label": "Low VOC; Singapore Green Label",
+      "coverage_m2_per_l": "9–11",
+      "touch_dry": "30 minutes",
+      "recoat": "2 hours",
+      "key_features": [
+        "Anti-stain technology",
+        "Microblock anti-fungal/anti-bacterial protection",
+        "Hi-build coverage",
+        "Colour care technology"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/easywash/"
+      ]
+    },
+    "NPN-CC-Q-GLO": {
+      "finish": "Mid sheen (satin)",
+      "best_for": "Interior walls wanting elegant satin, washable finish",
+      "washable": true,
+      "washable_note": "Good washability; stains wipe off",
+      "anti_fungal": true,
+      "low_odour": true,
+      "low_voc_or_green_label": "Low VOC",
+      "coverage_m2_per_l": "8–10",
+      "touch_dry": "30 minutes",
+      "recoat": "3–4 hours",
+      "key_features": [
+        "Satin look between matt and gloss",
+        "Good washability",
+        "Good hiding, smooth finish",
+        "Fungus-resistant for humid areas"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/q-glo/"
+      ]
+    },
+    "NPN-CC-Q-MATT": {
+      "finish": "Matt",
+      "best_for": "Interior walls (masonry, brick, plaster, fibre board)",
+      "washable": null,
+      "washable_note": null,
+      "anti_fungal": true,
+      "low_odour": true,
+      "low_voc_or_green_label": "Low VOC",
+      "coverage_m2_per_l": "9–11",
+      "touch_dry": "15 minutes",
+      "recoat": "2 hours",
+      "key_features": [
+        "Good hiding and levelling",
+        "Smooth finish",
+        "Fungus-resistant",
+        "Low odour, low VOC"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/q-matt-classic/"
+      ]
+    },
+    "NPN-CC-3-IN-1": {
+      "finish": "Smooth (sheen level not stated)",
+      "best_for": "Interior masonry walls",
+      "washable": true,
+      "washable_note": "Page claims excellent washability",
+      "anti_fungal": null,
+      "low_odour": null,
+      "low_voc_or_green_label": null,
+      "coverage_m2_per_l": null,
+      "touch_dry": null,
+      "recoat": null,
+      "key_features": [
+        "Waterborne acrylic elastomeric",
+        "Covers hairline cracks",
+        "Good water resistance",
+        "Excellent washability"
+      ],
+      "source_urls": [
+        "https://professional.nipponpaint.com.my/products/3-In-1"
+      ]
+    },
+    "NPN-CC-AIRCARE-SHEEN": {
+      "finish": "Sheen",
+      "best_for": "Interior walls",
+      "washable": true,
+      "washable_note": "Good washability; anti-stain tech; withstands repeated wiping",
+      "anti_fungal": true,
+      "low_odour": true,
+      "low_voc_or_green_label": "Near-zero VOC; Singapore Green Label, SIRIM Eco-Label, French VOC A+",
+      "coverage_m2_per_l": "9–11",
+      "touch_dry": "about 30 minutes",
+      "recoat": "about 2 hours",
+      "key_features": [
+        "Converts formaldehyde (AirGuard)",
+        "Scuff and scratch resistant",
+        "Anti-fungal, anti-bacterial (Microblock)",
+        "Fade-resistant colour care"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/odour-less-aircare-sheen/",
+        "https://www.nipponpaint.com.my/wp-content/uploads/2024/11/odour-less-aircare.pdf"
+      ]
+    },
+    "NPN-CC-AIRCARE-MATT": {
+      "finish": "Matt",
+      "best_for": "Interior walls",
+      "washable": true,
+      "washable_note": "Good washability; anti-stain tech",
+      "anti_fungal": true,
+      "low_odour": true,
+      "low_voc_or_green_label": "Near-zero VOC; Singapore Green Label, SIRIM Eco-Label, French VOC A+",
+      "coverage_m2_per_l": "9–11",
+      "touch_dry": "about 30 minutes",
+      "recoat": "about 2 hours",
+      "key_features": [
+        "Converts formaldehyde (AirGuard)",
+        "Scuff and scratch resistant",
+        "Anti-fungal, anti-bacterial (Microblock)",
+        "Hides hairline cracks (Hi-Build)"
+      ],
+      "source_urls": [
+        "https://www.nipponpaint.com.my/product/odour-less-aircare-matt/",
+        "https://www.nipponpaint.com.my/wp-content/uploads/2024/11/odour-less-aircare.pdf"
+      ]
+    }
+  }
+}
