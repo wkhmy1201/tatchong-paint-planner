@@ -40,6 +40,7 @@ const state = {
   config: null,
   products: [], // all catalogue products (used by the catalogue views)
   plannableProducts: [], // price_status === "range" only
+  wallProducts: [], // priced Interior Wall paints for the room dropdown
   colours: [],
   rooms: [], // {el, name, type, length, width, height, doors, windows, includeCeiling, condition, coats, productId, colourCode}
   quoteText: "",
@@ -127,8 +128,8 @@ function validateRoom(room) {
 function recommendedProductId(type) {
   const category = CATEGORY_BY_ROOM_TYPE[type] || "Interior Wall";
   const match =
-    state.plannableProducts.find((p) => p.category === category) ||
-    state.plannableProducts[0];
+    state.wallProducts.find((p) => p.category === category) ||
+    state.wallProducts[0];
   return match ? match.id : "";
 }
 
@@ -154,9 +155,11 @@ function renderRoom(room) {
   const conditionOptions = WALL_CONDITIONS.map(
     (c) => `<option value="${c.value}" ${c.value === room.condition ? "selected" : ""}>${c.label}</option>`,
   ).join("");
-  const productOptions = state.plannableProducts.map(
-    (p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.brand} · ${p.name}</option>`,
-  ).join("");
+  // Room walls take wall paint: only priced Interior Wall products are
+  // offered, shown by name alone (the name already carries the brand).
+  const productOptions = state.wallProducts
+    .map((p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.name}</option>`)
+    .join("");
 
   el.className = "room-card";
   el.innerHTML = `
@@ -583,6 +586,7 @@ async function init() {
       fetchJson("data/colours.json"),
     ]);
     state.plannableProducts = state.products.filter((p) => p.price_status === "range");
+    state.wallProducts = state.plannableProducts.filter((p) => p.category === "Interior Wall");
     $("#shop-name").textContent = state.config.shop_name || "Tatchong Hardware";
     document.title = `${state.config.shop_name || "Tatchong Hardware"} — Paint Planner`;
     $("#sample-note").hidden = state.config.prices_are_sample !== true;

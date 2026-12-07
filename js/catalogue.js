@@ -54,6 +54,11 @@ function hasRealNumber(rawNumber) {
   return digits !== "" && !/X/i.test(String(rawNumber || ""));
 }
 
+/** Internal shop-system notes ("Software lists it under …") never show. */
+function isInternalNote(note) {
+  return /software/i.test(String(note || ""));
+}
+
 export function initCatalogue({ config, products }) {
   const section = document.getElementById("catalogue");
   if (!section) return { show: () => {} };
@@ -79,16 +84,16 @@ export function initCatalogue({ config, products }) {
   };
   if (!els.body || !els.title) return { show: () => {} };
 
-  document.title = `${config.shop_name || "Tatchong Hardware"} — Paint Catalogue`;
-
   function showPlannerView() {
     section.hidden = true;
     for (const el of plannerSections) el.hidden = false;
+    document.title = `${config.shop_name || "Tatchong Hardware"} — Paint Planner`;
   }
 
   function showCatalogueView() {
     for (const el of plannerSections) el.hidden = true;
     section.hidden = false;
+    document.title = `${config.shop_name || "Tatchong Hardware"} — Paint Catalogue`;
   }
 
   // ---------- list view ----------
@@ -130,9 +135,10 @@ export function initCatalogue({ config, products }) {
     const sizesHtml = sizes
       ? `<p class="product-sizes">${escapeHtml(STRINGS.catalogue.sizesLabel)}: ${escapeHtml(sizes)}</p>`
       : "";
-    const noteHtml = product.note
-      ? `<p class="product-note">${escapeHtml(product.note)}</p>`
-      : "";
+    const noteHtml =
+      product.note && !isInternalNote(product.note)
+        ? `<p class="product-note">${escapeHtml(product.note)}</p>`
+        : "";
     return `
       <a class="product-card" href="#/paints/${encodeURIComponent(product.id)}">
         ${PAINT_CAN_SVG}
@@ -278,9 +284,10 @@ export function initCatalogue({ config, products }) {
         </div>`
       : `<p class="product-price-enquiry">${escapeHtml(STRINGS.price.onEnquiry)}</p>`;
 
-    const noteHtml = product.note
-      ? `<p class="product-note"><strong>${escapeHtml(STRINGS.product.notePrefix)}:</strong> ${escapeHtml(product.note)}</p>`
-      : "";
+    const noteHtml =
+      product.note && !isInternalNote(product.note)
+        ? `<p class="product-note"><strong>${escapeHtml(STRINGS.product.notePrefix)}:</strong> ${escapeHtml(product.note)}</p>`
+        : "";
 
     // WhatsApp message template from the shop's spec; sizes give the
     // customer a per-size enquiry button.
