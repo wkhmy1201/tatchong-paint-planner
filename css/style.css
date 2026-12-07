@@ -1248,6 +1248,12 @@ input[type="range"] {
   outline-offset: 3px;
 }
 
+/* Product photos reuse the can slot at the same size, contained. */
+img.paint-can {
+  object-fit: contain;
+  display: block;
+}
+
 .product-card .paint-can {
   width: 44px;
   height: 44px;

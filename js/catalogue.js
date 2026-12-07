@@ -39,6 +39,21 @@ const PAINT_CAN_SVG = `
   <rect x="26" y="12" width="12" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
 </svg>`;
 
+/** Product photos where we have them; everything else keeps the can SVG. */
+const PRODUCT_IMAGES = {
+  "JTN-ESSENCE-C-PLUS-MATT-MY": "images/products/jotun-essence-c-plus-matt.webp",
+  "JTN-ESSENCE-C-PLUS-SHEEN-MY": "images/products/jotun-essence-c-plus-sheen.png",
+};
+
+/** The can visual for a product: photo when available, SVG otherwise. */
+function productVisual(productId, productName) {
+  const src = PRODUCT_IMAGES[productId];
+  if (src) {
+    return `<img class="paint-can" src="${src}" alt="${escapeHtml(productName)} can" loading="lazy" />`;
+  }
+  return PAINT_CAN_SVG;
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -174,7 +189,7 @@ export function initCatalogue({ config, products }) {
     const sizeLabel = picked ? `${formatSizeL(state.sizeL)}: ` : "";
     return `
       <a class="product-card" href="#/paints/${encodeURIComponent(product.id)}">
-        ${PAINT_CAN_SVG}
+        ${productVisual(product.id, product.name)}
         <div class="product-card-info">
           <p class="product-brand">${escapeHtml(product.brand)}</p>
           <h3 class="product-name">${escapeHtml(product.name)}</h3>
@@ -361,7 +376,7 @@ export function initCatalogue({ config, products }) {
     els.body.innerHTML = `
       <a class="btn btn-small catalogue-back" href="#/paints">${escapeHtml(STRINGS.catalogue.backToCatalogue)}</a>
       <div class="product-detail">
-        ${PAINT_CAN_SVG}
+        ${productVisual(product.id, product.name)}
         <div class="product-detail-info">
           <p class="product-brand">${escapeHtml(product.brand)}</p>
           <h2 class="product-name">${escapeHtml(product.name)}</h2>
