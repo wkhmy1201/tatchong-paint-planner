@@ -9,31 +9,84 @@
 </head>
 <body>
   <header class="site-header">
-    <h1 id="shop-name">Tatchong Hardware</h1>
-    <p class="tagline">Buy exactly the paint you need — no over-buying.</p>
+    <div class="topbar-inner">
+      <div class="wordmark-group">
+        <span id="shop-name" class="wordmark">Tatchong Hardware</span>
+        <span class="wordmark-sub">Paint Planner</span>
+      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#rooms">Plan</a>
+        <a href="#wall-preview">Preview</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="intro">
-      <p>
-        Enter your rooms to get the paint quantity, the tins to buy at the
-        lowest total price, and the total cost. You can also
-        <a href="#wall-preview">preview a colour on your own wall</a>.
-        Everything is worked out right here in your browser.
-      </p>
+    <section class="hero">
+      <p class="eyebrow">Tatchong Hardware · Kepong · since 1982</p>
+      <h1>Buy exactly the paint you need.</h1>
+      <p class="lead">Measure your rooms, get the cheapest mix of tins, and see the colour on your own wall — before you buy.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rooms">Plan my rooms</a>
+        <a class="btn btn-ghost" href="#wall-preview">Preview on my wall</a>
+      </div>
+      <div class="swatch-strip" aria-hidden="true">
+        <span style="background-color: #EEEFE8"></span>
+        <span style="background-color: #D6D5CD"></span>
+        <span style="background-color: #838A65"></span>
+        <span style="background-color: #67A0C1"></span>
+        <span style="background-color: #A38061"></span>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <p class="fact-strong">Cheapest tin mix</p>
+          <p class="fact-sub">never over-buy</p>
+        </div>
+        <div class="fact">
+          <p class="fact-strong">1,497 colours</p>
+          <p class="fact-sub">Dulux &amp; Jotun</p>
+        </div>
+        <div class="fact">
+          <p class="fact-strong">On-device</p>
+          <p class="fact-sub">photos stay on your phone</p>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="rooms-heading" id="rooms">
       <div class="section-head">
-        <h2 id="rooms-heading">Your rooms</h2>
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2 id="rooms-heading">Your rooms</h2>
+        </div>
         <button type="button" class="btn btn-primary" id="add-room">+ Add room</button>
       </div>
       <p id="rooms-empty" class="empty-note">No rooms yet — tap “Add room” to start.</p>
       <div id="room-list"></div>
     </section>
 
+    <section aria-labelledby="result-heading" id="result" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Step 2</p>
+          <h2 id="result-heading">Your paint plan</h2>
+        </div>
+      </div>
+      <div id="result-body"></div>
+      <div class="quote-actions" id="quote-actions" hidden>
+        <a class="btn btn-primary" data-role="whatsapp-quote" target="_blank" rel="noopener">Send quote on WhatsApp</a>
+        <button type="button" class="btn" data-role="copy-quote">Copy quote</button>
+        <p class="quote-status" data-role="quote-status" aria-live="polite" hidden>Quote copied</p>
+      </div>
+    </section>
+
     <section aria-labelledby="preview-heading" id="wall-preview">
-      <h2 id="preview-heading">Preview a colour on your wall</h2>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Step 3</p>
+          <h2 id="preview-heading">Preview a colour on your wall</h2>
+        </div>
+      </div>
       <p class="preview-intro">Take a photo, tap your wall, and see the colour before you buy. <a href="#rooms">Need to work out how much paint? Start with the room calculator.</a></p>
 
       <div class="preview-controls">
@@ -93,16 +146,6 @@
         </div>
 
         <p class="preview-note">Colours on screen are approximate — confirm with a physical colour card in store.</p>
-      </div>
-    </section>
-
-    <section aria-labelledby="result-heading" id="result" hidden>
-      <h2 id="result-heading">Your paint plan</h2>
-      <div id="result-body"></div>
-      <div class="quote-actions" id="quote-actions" hidden>
-        <a class="btn btn-primary" data-role="whatsapp-quote" target="_blank" rel="noopener">Send quote on WhatsApp</a>
-        <button type="button" class="btn" data-role="copy-quote">Copy quote</button>
-        <p class="quote-status" data-role="quote-status" aria-live="polite" hidden>Quote copied</p>
       </div>
     </section>
   </main>
