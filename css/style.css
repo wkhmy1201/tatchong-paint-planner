@@ -103,6 +103,7 @@ a:hover {
   align-items: baseline;
   gap: 6px;
   flex-wrap: wrap;
+  white-space: nowrap;
 }
 
 .wordmark {
@@ -134,6 +135,13 @@ a:hover {
 .topnav a:hover {
   color: var(--ink);
   text-decoration: none;
+}
+
+/* On phones the hero already says "Paint Planner"; keep the bar to one line. */
+@media (max-width: 429px) {
+  .wordmark-sub {
+    display: none;
+  }
 }
 
 /* ---------- full-bleed layout ---------- */
@@ -1082,6 +1090,12 @@ input[type="range"] {
 
 .site-footer p {
   margin: 0 0 8px;
+}
+
+/* The footer note reuses the dark-section muted colour by default;
+   on parchment it needs the lighter-section caption colour. */
+.site-footer .privacy-note {
+  color: var(--ink-48);
 }
 
 .site-footer p:last-child {
