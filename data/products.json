@@ -1,149 +1,1214 @@
 [
   {
-    "id": "interior-matt-a",
-    "name": "Interior Matt (SAMPLE)",
+    "id": "JTN-ESSENCE-C-PLUS-MATT-MY",
     "brand": "Jotun",
-    "finish": "matt",
-    "use": [
-      "living",
-      "bedroom"
-    ],
-    "coverage_m2_per_litre_per_coat": 10,
-    "tins": [
+    "name": "Jotun Essence C Plus Matt",
+    "software_name": "ESSENCE C PLUS MATT (MY)",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 45
+        "size_l": 1,
+        "price_min": 44.48,
+        "price_max": 50.55,
+        "samples": 4
       },
       {
-        "litres": 5,
-        "price_rm": 180
+        "size_l": 5,
+        "price_min": 158.28,
+        "price_max": 189.43,
+        "samples": 4
       },
       {
-        "litres": 18,
-        "price_rm": 550
+        "size_l": 15,
+        "price_min": 373.61,
+        "price_max": 448.01,
+        "samples": 4
+      },
+      {
+        "size_l": 20,
+        "price_min": 475.66,
+        "price_max": 574.85,
+        "samples": 4
       }
-    ]
+    ],
+    "note": ""
   },
   {
-    "id": "interior-sheen-a",
-    "name": "Interior Sheen (SAMPLE)",
+    "id": "JTN-ESSENCE-C-PLUS-SHEEN-MY",
     "brand": "Jotun",
-    "finish": "sheen",
-    "use": [
-      "kitchen",
-      "bathroom"
-    ],
-    "coverage_m2_per_litre_per_coat": 11,
-    "tins": [
+    "name": "Jotun Essence C Plus Sheen",
+    "software_name": "ESSENCE C PLUS SHEEN (MY)",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 48
+        "size_l": 1,
+        "price_min": 44.48,
+        "price_max": 50.55,
+        "samples": 4
       },
       {
-        "litres": 5,
-        "price_rm": 195
+        "size_l": 5,
+        "price_min": 158.28,
+        "price_max": 189.43,
+        "samples": 4
       },
       {
-        "litres": 18,
-        "price_rm": 600
+        "size_l": 15,
+        "price_min": 373.61,
+        "price_max": 448.01,
+        "samples": 4
+      },
+      {
+        "size_l": 20,
+        "price_min": 475.66,
+        "price_max": 574.85,
+        "samples": 4
       }
-    ]
+    ],
+    "note": ""
   },
   {
-    "id": "ceiling-matt-a",
-    "name": "Ceiling Matt (SAMPLE)",
+    "id": "JTN-ESSENCE-PRO-MATT-MY",
     "brand": "Jotun",
-    "finish": "matt",
-    "use": [
-      "ceiling"
-    ],
-    "coverage_m2_per_litre_per_coat": 12,
-    "tins": [
+    "name": "Jotun Essence Pro Matt",
+    "software_name": "ESSENCE PRO MATT (MY)",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 42
+        "size_l": 5,
+        "price_min": 118.42,
+        "price_max": 118.42,
+        "samples": 1
       },
       {
-        "litres": 5,
-        "price_rm": 165
-      },
-      {
-        "litres": 18,
-        "price_rm": 500
+        "size_l": 15,
+        "price_min": 260.72,
+        "price_max": 260.72,
+        "samples": 1
       }
-    ]
+    ],
+    "note": "Only 5L and 15L are sold"
   },
   {
-    "id": "gloss-a",
-    "name": "Door & Frame Gloss (SAMPLE)",
+    "id": "JTN-MAJESTIC-PURE-COLOR",
     "brand": "Jotun",
-    "finish": "gloss",
-    "use": [
-      "doors",
-      "frames"
-    ],
-    "coverage_m2_per_litre_per_coat": 12,
-    "tins": [
+    "name": "Jotun Majestic Pure Color",
+    "software_name": "MAJESTIC PURE COLOR",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 55
+        "size_l": 1,
+        "price_min": 67.23,
+        "price_max": 73.05,
+        "samples": 4
       },
       {
-        "litres": 5,
-        "price_rm": 220
+        "size_l": 5,
+        "price_min": 253.58,
+        "price_max": 282.59,
+        "samples": 4
       },
       {
-        "litres": 18,
-        "price_rm": 680
+        "size_l": 15,
+        "price_min": 612.13,
+        "price_max": 686.52,
+        "samples": 4
+      },
+      {
+        "size_l": 20,
+        "price_min": 638.49,
+        "price_max": 766.03,
+        "samples": 4
       }
-    ]
+    ],
+    "note": ""
   },
   {
-    "id": "exterior-a",
-    "name": "Exterior Weatherguard (SAMPLE)",
+    "id": "JTN-MAJESTIC-SENSE",
     "brand": "Jotun",
-    "finish": "exterior",
-    "use": [
-      "exterior"
-    ],
-    "coverage_m2_per_litre_per_coat": 9,
-    "tins": [
+    "name": "Jotun Majestic Sense",
+    "software_name": "MAJESTIC SENSE",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 52
+        "size_l": 1,
+        "price_min": 60.98,
+        "price_max": 66.05,
+        "samples": 4
       },
       {
-        "litres": 5,
-        "price_rm": 210
+        "size_l": 5,
+        "price_min": 229.72,
+        "price_max": 255.9,
+        "samples": 4
       },
       {
-        "litres": 18,
-        "price_rm": 640
+        "size_l": 15,
+        "price_min": 555.43,
+        "price_max": 629.83,
+        "samples": 4
+      },
+      {
+        "size_l": 20,
+        "price_min": 580.3,
+        "price_max": 694.73,
+        "samples": 4
       }
-    ]
+    ],
+    "note": ""
   },
   {
-    "id": "primer-a",
-    "name": "Alkaline-Resisting Primer (SAMPLE)",
+    "id": "JTN-MAJESTIC-T-BEAUTY-MATT-NEW",
     "brand": "Jotun",
-    "finish": "primer",
-    "use": [
-      "primer"
-    ],
-    "coverage_m2_per_litre_per_coat": 12,
-    "tins": [
+    "name": "Jotun Majestic True Beauty Matt",
+    "software_name": "MAJESTIC T. BEAUTY MATT (NEW)",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
       {
-        "litres": 1,
-        "price_rm": 38
+        "size_l": 1,
+        "price_min": 52.1,
+        "price_max": 57.06,
+        "samples": 4
       },
       {
-        "litres": 5,
-        "price_rm": 150
+        "size_l": 5,
+        "price_min": 201.67,
+        "price_max": 226.47,
+        "samples": 4
       },
       {
-        "litres": 18,
-        "price_rm": 460
+        "size_l": 15,
+        "price_min": 530.35,
+        "price_max": 534.96,
+        "samples": 2
+      },
+      {
+        "size_l": 20,
+        "price_min": 605.09,
+        "price_max": 611.31,
+        "samples": 3
       }
-    ]
+    ],
+    "note": ""
+  },
+  {
+    "id": "JTN-MAJESTIC-T-BEAUTY-SHEEN-NEW",
+    "brand": "Jotun",
+    "name": "Jotun Majestic True Beauty Sheen",
+    "software_name": "MAJESTIC T. BEAUTY SHEEN (NEW)",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 52.1,
+        "price_max": 57.06,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 201.67,
+        "price_max": 226.47,
+        "samples": 4
+      },
+      {
+        "size_l": 15,
+        "price_min": 530.35,
+        "price_max": 534.96,
+        "samples": 2
+      },
+      {
+        "size_l": 20,
+        "price_min": 605.09,
+        "price_max": 611.31,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "JTN-GARDEX-PREMIUM-GLOSS",
+    "brand": "Jotun",
+    "name": "Jotun Gardex Premium Gloss",
+    "software_name": "GARDEX PREMIUM GLOSS",
+    "category": "Wood & Metal",
+    "category_source": "inferred",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 60.53,
+        "price_max": 65.05,
+        "samples": 5
+      },
+      {
+        "size_l": 5,
+        "price_min": 231.28,
+        "price_max": 246.01,
+        "samples": 5
+      },
+      {
+        "size_l": 20,
+        "price_min": 726.93,
+        "price_max": 809.15,
+        "samples": 5
+      }
+    ],
+    "note": "Software lists it under Interior"
+  },
+  {
+    "id": "JTN-GARDEX-PREMIUM-SEMIGL",
+    "brand": "Jotun",
+    "name": "Jotun Gardex Premium Semi Gloss",
+    "software_name": "GARDEX PREMIUM SEMIGL.",
+    "category": "Wood & Metal",
+    "category_source": "inferred",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 60.53,
+        "price_max": 65.05,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 231.28,
+        "price_max": 246.01,
+        "samples": 4
+      },
+      {
+        "size_l": 20,
+        "price_min": 726.93,
+        "price_max": 809.15,
+        "samples": 4
+      }
+    ],
+    "note": "Software lists it under Interior; full name shown as 'SEMIGL.'"
+  },
+  {
+    "id": "JTN-ESSENCE-HI-GLOSS",
+    "brand": "Jotun",
+    "name": "Jotun Essence Hi-Gloss",
+    "software_name": "JOTUN ESSENCE HI-GLOSS",
+    "category": "Wood & Metal",
+    "category_source": "inferred",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 38.38,
+        "price_max": 43.94,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 149.57,
+        "price_max": 172.52,
+        "samples": 4
+      }
+    ],
+    "note": "20L also sold; price not available yet"
+  },
+  {
+    "id": "JTN-MAJESTIC-SF-W-METAL-GLOSS",
+    "brand": "Jotun",
+    "name": "Jotun Majestic SF Gloss (Wood & Metal)",
+    "software_name": "MAJESTIC SF (W&METAL) GLOSS",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 69.78,
+        "price_max": 75.8,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 248.5,
+        "price_max": 263.23,
+        "samples": 4
+      }
+    ],
+    "note": "20L also sold; price not available yet"
+  },
+  {
+    "id": "JTN-MAJESTIC-SF-W-METAL-S-MATT",
+    "brand": "Jotun",
+    "name": "Jotun Majestic SF Semi Matt (Wood & Metal)",
+    "software_name": "MAJESTIC SF (W&METAL) S.MATT",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 69.78,
+        "price_max": 75.8,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 248.5,
+        "price_max": 263.23,
+        "samples": 4
+      }
+    ],
+    "note": "20L also sold; price not available yet"
+  },
+  {
+    "id": "NPN-CC-EASYWASH",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Easywash",
+    "software_name": "NIPPON CC EASYWASH",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 50.6,
+        "price_max": 52.5,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 187.4,
+        "price_max": 193,
+        "samples": 3
+      },
+      {
+        "size_l": 15,
+        "price_min": 457.6,
+        "price_max": 471.6,
+        "samples": 3
+      },
+      {
+        "size_l": 18,
+        "price_min": 484.2,
+        "price_max": 502.2,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-Q-GLO",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Q-Glo",
+    "software_name": "NIPPON CC Q-GLO",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 49.6,
+        "price_max": 51.6,
+        "samples": 2
+      },
+      {
+        "size_l": 5,
+        "price_min": 190.3,
+        "price_max": 202.3,
+        "samples": 2
+      },
+      {
+        "size_l": 15,
+        "price_min": 505.7,
+        "price_max": 545.7,
+        "samples": 2
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-Q-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Q-Matt",
+    "software_name": "NIPPON CC Q-MATT",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 50.2,
+        "price_max": 52.2,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 194.4,
+        "price_max": 206.4,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-3-IN-1",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 3-in-1",
+    "software_name": "NIPPON CC 3-IN-1",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 61.5,
+        "price_max": 65.5,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 237.9,
+        "price_max": 261.9,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-AIRCARE-SHEEN",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Odour-less Aircare Sheen",
+    "software_name": "NIPPON CC AIRCARE SHEEN",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 79.4,
+        "price_max": 86.4,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 304.4,
+        "price_max": 336.4,
+        "samples": 4
+      },
+      {
+        "size_l": 15,
+        "price_min": 719.6,
+        "price_max": 819.6,
+        "samples": 4
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-AIRCARE-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Odour-less Aircare Matt",
+    "software_name": "NIPPON CC AIRCARE MATT",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 83.4,
+        "price_max": 83.4,
+        "samples": 1
+      },
+      {
+        "size_l": 5,
+        "price_min": 320.4,
+        "price_max": 320.4,
+        "samples": 1
+      },
+      {
+        "size_l": 15,
+        "price_min": 769.6,
+        "price_max": 769.6,
+        "samples": 1
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-MATEX-GOLD",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Matex Gold",
+    "software_name": "NIPPON CC MATEX GOLD",
+    "category": "Interior Wall",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 41.3,
+        "price_max": 43.3,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 166.7,
+        "price_max": 178.7,
+        "samples": 3
+      },
+      {
+        "size_l": 15,
+        "price_min": 454.5,
+        "price_max": 494.5,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-Q-LAC",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Q-Lac",
+    "software_name": "NIPPON CC Q-LAC",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 56.5,
+        "price_max": 57,
+        "samples": 2
+      },
+      {
+        "size_l": 5,
+        "price_min": 214.3,
+        "price_max": 214.3,
+        "samples": 2
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-TIMBERSHADE",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Timbershade",
+    "software_name": "NIPPON CC TIMBERSHADE",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 63.1,
+        "price_max": 63.1,
+        "samples": 1
+      },
+      {
+        "size_l": 5,
+        "price_min": 253.6,
+        "price_max": 253.6,
+        "samples": 1
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-HYDRO-GLOSS",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Hydro Finish Gloss",
+    "software_name": "NIPPON CC HYDRO GLOSS",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 83.9,
+        "price_max": 89.9,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 321.3,
+        "price_max": 353.3,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-HYDRO-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Hydro Finish Matt",
+    "software_name": "NIPPON CC HYDRO MATT",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 85.9,
+        "price_max": 88.9,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 329.3,
+        "price_max": 345.3,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-ODOURLITE-GLOSS-FINISH",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Odourlite Gloss Finish",
+    "software_name": "NIPPON CC ODOURLITE GLOSS FINISH",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 75.1,
+        "price_max": 75.1,
+        "samples": 1
+      },
+      {
+        "size_l": 5,
+        "price_min": 288.3,
+        "price_max": 288.3,
+        "samples": 1
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-ODOURLITE-SOFT-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Odourlite Soft Matt",
+    "software_name": "NIPPON CC ODOURLITE SOFT MATT",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 76.1,
+        "price_max": 80.1,
+        "samples": 3
+      },
+      {
+        "size_l": 5,
+        "price_min": 296.3,
+        "price_max": 316.3,
+        "samples": 3
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-9000-GLOSS-FINISH",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 9000 Gloss Finish",
+    "software_name": "NIPPON CC 9000 GLOSS FINISH",
+    "category": "Wood & Metal",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 68.8,
+        "price_max": 70.8,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 259.4,
+        "price_max": 267.4,
+        "samples": 4
+      },
+      {
+        "size_l": 15,
+        "price_min": 654.9,
+        "price_max": 674.9,
+        "samples": 4
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CCP-MIO",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Micaceous Iron Oxide (MIO)",
+    "software_name": "NP CCP MIO",
+    "category": "Wood & Metal",
+    "category_source": "inferred",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 56.4,
+        "price_max": 56.4,
+        "samples": 1
+      },
+      {
+        "size_l": 5,
+        "price_min": 231.1,
+        "price_max": 231.1,
+        "samples": 1
+      },
+      {
+        "size_l": 15,
+        "price_min": 614.7,
+        "price_max": 614.7,
+        "samples": 1
+      }
+    ],
+    "note": "Metal protective coating; software category 'Conventional'"
+  },
+  {
+    "id": "NPN-CC-FIBERCOTE",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Fibercote",
+    "software_name": "NIPPON CC FIBERCOTE",
+    "category": "Wood",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 56.8,
+        "price_max": 59.8,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 210.4,
+        "price_max": 225.4,
+        "samples": 4
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-HYDRO-WOOD-SATIN",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Hydro Wood Satin",
+    "software_name": "NIPPON CC HYDRO WOOD SATIN",
+    "category": "Wood",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 54.6,
+        "price_max": 54.6,
+        "samples": 1
+      },
+      {
+        "size_l": 5,
+        "price_min": 218.3,
+        "price_max": 218.3,
+        "samples": 1
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-FLOOR-COATING",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Floor Coating",
+    "software_name": "NIPPON CC FLOOR COATING",
+    "category": "Floor",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 5,
+        "price_min": 279.4,
+        "price_max": 295.4,
+        "samples": 2
+      },
+      {
+        "size_l": 15,
+        "price_min": 657.3,
+        "price_max": 697.3,
+        "samples": 2
+      }
+    ],
+    "note": "Only 5L and 15L are sold"
+  },
+  {
+    "id": "NPN-CC-AQUA-EPOXY",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Aqua Epoxy",
+    "software_name": "NIPPON CC AQUA EPOXY",
+    "category": "Floor",
+    "category_source": "inferred",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 5,
+        "price_min": 381.4,
+        "price_max": 411.8,
+        "samples": 3
+      }
+    ],
+    "note": "Software category 'Misc'; only 5L sold"
+  },
+  {
+    "id": "NPN-CC-HYDRO-METALLIC",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Hydro Metallic",
+    "software_name": "NIPPON CC HYDRO METALLIC",
+    "category": "Special Effect",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 47,
+        "price_max": 57.5,
+        "samples": 4
+      },
+      {
+        "size_l": 5,
+        "price_min": 176.2,
+        "price_max": 231.2,
+        "samples": 4
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "NPN-CC-MOMENTO",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Momento",
+    "software_name": "NIPPON CC MOMENTO",
+    "category": "Special Effect",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 177.6,
+        "price_max": 208.1,
+        "samples": 3
+      }
+    ],
+    "note": "Decorative special-effect paint; 1L only"
+  },
+  {
+    "id": "NPN-CC-MM-CEMENTO-PRIMER",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Momento Cemento Primer",
+    "software_name": "NIPPON CC MM CEMENTO PRIMER",
+    "category": "Special Effect",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 39.1,
+        "price_max": 39.6,
+        "samples": 2
+      }
+    ],
+    "note": "1L only"
+  },
+  {
+    "id": "NPN-CC-MM-CEMENTO-TEXTURE",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Momento Cemento Texture",
+    "software_name": "NIPPON CC MM CEMENTO TEXTURE",
+    "category": "Special Effect",
+    "category_source": "software",
+    "price_status": "range",
+    "sizes": [
+      {
+        "size_l": 1,
+        "price_min": 159.9,
+        "price_max": 159.9,
+        "samples": 1
+      }
+    ],
+    "note": "1L only"
+  },
+  {
+    "id": "NPN-CC-WEATHERBOND",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weatherbond",
+    "software_name": "NIPPON CC WEATHERBOND",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-ODOUR-LESS-ALL-IN-1",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Odour-less All-in-1",
+    "software_name": "NIPPON CC ODOUR-LESS ALL-IN-1",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-SPOT-LESS-PLUS-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Spot-less Plus Matt",
+    "software_name": "NIPPON CC SPOT-LESS PLUS MATT",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-PLATONE-NIF",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Platone NIF",
+    "software_name": "NIPPON CC PLATONE NIF",
+    "category": "Other",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-SPOT-LESS-PLUS-SHEEN",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Spot-less Plus Sheen",
+    "software_name": "NIPPON CC SPOT-LESS PLUS SHEEN",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-Q-SHIELD-EXTRA",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Q-Shield Extra",
+    "software_name": "NIPPON CC Q-SHIELD EXTRA",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-ROOFCOATING",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Roof Coating",
+    "software_name": "NIPPON CC ROOFCOATING",
+    "category": "Roof",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-SATIN-GLO",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Satin Glo",
+    "software_name": "NIPPON CC SATIN GLO",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-SUPER-MATEX",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Super Matex",
+    "software_name": "NIPPON CC SUPER MATEX",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-SOLAROOF",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Solaroof",
+    "software_name": "NIPPON CC SOLAROOF",
+    "category": "Roof",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-TIMBER-FINISH",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Timber Finish",
+    "software_name": "NIPPON CC TIMBER FINISH",
+    "category": "Wood",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-1-PACK-PU-TIMBERCOAT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 1 Pack PU Timbercoat",
+    "software_name": "NIPPON CC 1 PACK PU TIMBERCOAT",
+    "category": "Wood",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-TIMBER-FINISH-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Timber Finish Matt",
+    "software_name": "NIPPON CC TIMBER FINISH MATT",
+    "category": "Wood",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-1-PACK-PU-TIMBERCOAT-MATT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 1 Pack PU Timbercoat Matt",
+    "software_name": "NIPPON CC 1 PACK PU TIMBERCOAT MATT",
+    "category": "Wood",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-WEATHERBOND-ULTIMATE-ANTI-DIRT",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weatherbond Ultimate Anti-Dirt",
+    "software_name": "NIPPON CC WEATHERBOND ULTIMATE ANTI-DIRT",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-VIRUSGUARD",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint VirusGuard",
+    "software_name": "NIPPON CC VIRUSGUARD",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-VINILEX-FRESH-PLUS",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Vinilex Fresh Plus",
+    "software_name": "NIPPON CC VINILEX FRESH PLUS",
+    "category": "Interior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-WEATHERBOND-SOLAREFLECT-EXTREME",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weatherbond Solareflect Extreme",
+    "software_name": "NIPPON CC WEATHERBOND SOLAREFLECT EXTREME",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-WEATHERGOLD",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weathergold",
+    "software_name": "NIPPON CC WEATHERGOLD",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-WEATHERBOND-HI-GLOSS",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weatherbond Hi-Gloss",
+    "software_name": "NIPPON CC WEATHERBOND HI-GLOSS",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-WEATHERBOND-ULTIMATE",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Weatherbond Ultimate",
+    "software_name": "NIPPON CC WEATHERBOND ULTIMATE",
+    "category": "Exterior Wall",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-8100-WEATHERBOND-SEALER-COLOUR-ENHANCER",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 8100 Weatherbond Sealer Colour Enhancer",
+    "software_name": "8100 WEATHERBOND SEALER COLOUR ENHANCER",
+    "category": "Primer & Sealer",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-CC-FLOORSPORTS-1K-EPOXY-HYBRID",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint Floorsports 1K Epoxy Hybrid",
+    "software_name": "NIPPON CC FLOORSPORTS 1K EPOXY HYBRID",
+    "category": "Floor",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
+  },
+  {
+    "id": "NPN-8200-PREMIUM-INTERIOR-SEALER-COLOUR-ENHANCER",
+    "brand": "Nippon Paint",
+    "name": "Nippon Paint 8200 Premium Interior Sealer Colour Enhancer",
+    "software_name": "8200 PREMIUM INTERIOR SEALER COLOUR ENHANCER",
+    "category": "Primer & Sealer",
+    "category_source": "inferred",
+    "price_status": "enquire",
+    "sizes": [],
+    "note": "Listed in shop's tinting software; price not collected yet"
   }
 ]

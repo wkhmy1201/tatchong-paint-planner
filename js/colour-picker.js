@@ -16,14 +16,28 @@ export function colourKey(colour) {
 }
 
 /**
- * A colour is available for a product when the brands match; a colour's
- * "products" array (when present) further restricts availability.
+ * The colour dataset labels Nippon colours "Nippon" while the product
+ * catalogue uses "Nippon Paint" — one and the same brand. Comparisons go
+ * through this canonical key so no data file needs editing.
+ */
+const BRAND_ALIASES = new Map([["Nippon", "Nippon Paint"]]);
+
+/** Canonical brand key for cross-dataset comparison. */
+export function brandKey(brand) {
+  return BRAND_ALIASES.get(brand) || brand;
+}
+
+/**
+ * A colour is available for a product when the brands match (by canonical
+ * key); a colour's "products" array (when present) further restricts
+ * availability.
  * Returns [] when product is null (no product chosen → no colours offered).
  */
 export function coloursForProduct(allColours, product) {
   if (!product) return [];
+  const productBrand = brandKey(product.brand);
   return allColours.filter((c) => {
-    if (c.brand !== product.brand) return false;
+    if (brandKey(c.brand) !== productBrand) return false;
     if (Array.isArray(c.products) && c.products.length > 0 && !c.products.includes(product.id)) {
       return false;
     }
@@ -67,6 +81,10 @@ export function createColourPicker(container, { allColours, product = null, scop
       <div class="family-chips" data-role="families" role="group" aria-label="Filter by colour family"></div>
       <div class="colour-picker-grid" data-role="grid"></div>
       <p class="colour-picker-empty" data-role="empty" hidden></p>
+      <div class="match-suggestions" data-role="match-suggestions" hidden>
+        <p class="match-suggestions-label">Similar colours in other brands — similar series (inferred)</p>
+        <div class="match-suggestions-row" data-role="match-row" role="group" aria-label="Similar colours in other brands"></div>
+      </div>
       <div class="colour-picker-footer">
         <button type="button" class="btn btn-small" data-role="clear">Clear colour</button>
         <button type="button" class="btn btn-small" data-role="show-more" hidden>Show more</button>
@@ -85,6 +103,8 @@ export function createColourPicker(container, { allColours, product = null, scop
     families: container.querySelector('[data-role="families"]'),
     grid: container.querySelector('[data-role="grid"]'),
     empty: container.querySelector('[data-role="empty"]'),
+    matchSuggestions: container.querySelector('[data-role="match-suggestions"]'),
+    matchRow: container.querySelector('[data-role="match-row"]'),
     clear: container.querySelector('[data-role="clear"]'),
     showMore: container.querySelector('[data-role="show-more"]'),
     close: container.querySelector('[data-role="close"]'),
@@ -192,6 +212,50 @@ export function createColourPicker(container, { allColours, product = null, scop
     renderBrandChips();
     renderFamilies();
     renderGrid();
+    renderMatchSuggestions();
+  }
+
+  /**
+   * Stored cross-brand matches for the currently selected colour, offered
+   * as tappable swatches. Labeled "inferred" — never an official series.
+   */
+  function renderMatchSuggestions() {
+    const colour = state.selected
+      ? state.allColours.find((c) => colourKey(c) === state.selected)
+      : null;
+    const matches = (colour && Array.isArray(colour.matches) ? colour.matches : [])
+      .map((m) => {
+        const target = state.allColours.find((c) => c.id === m.id && c.brand === m.brand);
+        return target ? { ...m, target } : null;
+      })
+      .filter(Boolean);
+
+    if (matches.length === 0) {
+      els.matchSuggestions.hidden = true;
+      els.matchRow.innerHTML = "";
+      return;
+    }
+    els.matchSuggestions.hidden = false;
+    els.matchRow.innerHTML = matches
+      .map((m) => {
+        const key = colourKey(m.target);
+        const label = `${m.target.brand} ${m.target.code} ${m.target.name} (${m.level}, ΔE ${m.deltaE})`;
+        return `<button type="button" class="colour-swatch-btn" data-match-key="${key}"` +
+          ` style="background-color:${m.target.hex}" title="${label}" aria-label="${label}"></button>`;
+      })
+      .join("");
+    for (const btn of els.matchRow.querySelectorAll("[data-match-key]")) {
+      btn.addEventListener("click", () => {
+        const target = state.allColours.find((c) => colourKey(c) === btn.dataset.matchKey);
+        if (target) {
+          // The picker owns its selection display so every caller gets it.
+          state.selected = colourKey(target);
+          updateTrigger();
+          renderMatchSuggestions();
+          onSelect(target);
+        }
+      });
+    }
   }
 
   function updateTrigger() {
@@ -206,6 +270,7 @@ export function createColourPicker(container, { allColours, product = null, scop
       els.triggerLabel.textContent = "Choose colour";
       els.triggerSwatch.style.backgroundColor = "transparent";
     }
+    renderMatchSuggestions();
   }
 
   function open() {
@@ -213,6 +278,7 @@ export function createColourPicker(container, { allColours, product = null, scop
     els.panel.hidden = false;
     els.trigger.setAttribute("aria-expanded", "true");
     render();
+    renderMatchSuggestions();
     els.search.focus();
   }
 
@@ -243,6 +309,7 @@ export function createColourPicker(container, { allColours, product = null, scop
     state.selected = "";
     updateTrigger();
     renderGrid(); // no swatch stays pressed
+    renderMatchSuggestions();
     onSelect(null);
     close();
   });

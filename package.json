@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Tatchong Hardware paint quantity planner and wall colour preview",
   "scripts": {
-    "test": "node tests/data.test.js && node tests/calc.test.js && node tests/preview.test.js && node tests/quote.test.js"
+    "test": "node tests/data.test.js && node tests/pricing.test.js && node tests/calc.test.js && node tests/preview.test.js && node tests/quote.test.js"
   }
 }

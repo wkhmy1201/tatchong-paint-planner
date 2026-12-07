@@ -1,9 +1,12 @@
 {
   "shop_name": "Tatchong Hardware",
-  "whatsapp_number": "",
-  "prices_are_sample": true,
+  "whatsapp_number": "+60 12-702 0878",
+  "maps_link": "#",
+  "prices_are_sample": false,
   "wastage_percent": 10,
   "default_coats": 2,
+  "default_coverage_m2_per_l": 10,
+  "coverage_note": "placeholder – shop to confirm",
   "door_area_m2": 1.9,
   "window_area_m2": 1.5
 }

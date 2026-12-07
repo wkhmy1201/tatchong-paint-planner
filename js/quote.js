@@ -4,7 +4,8 @@
 // is never logged anywhere — it only becomes a link the customer taps.
 
 import { colourKey } from "./colour-picker.js";
-import { formatRm, formatTins } from "./ui.js";
+import { formatRm, formatTins, formatM2 } from "./ui.js";
+import { STRINGS } from "./strings.js";
 
 /**
  * Build the plain-text quote for a paint plan.
@@ -40,27 +41,38 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
 
   parts.push("Paint to buy:");
   for (const line of plan.lines) {
+    // Enquiry lines (e.g. exterior walls with no priced exterior paint)
+    // carry no product and no cost — state them as an enquiry, nothing more.
+    if (line.enquiry) {
+      parts.push(`- Exterior paint (${formatM2(line.area_m2)}): price on enquiry, please advise`);
+      continue;
+    }
     const product = productById.get(line.productId);
     const brand = product?.brand ? `${product.brand} ` : "";
     const name = line.productName || product?.name || "Paint";
-    const isPrimer = line.finish === "primer" || product?.finish === "primer";
+    const isPrimer = product?.category === "Primer & Sealer";
     const primerTag = isPrimer ? " (Primer)" : "";
-    // Ceiling paint has no colour picker in the UI, so a ceiling line never
-    // says "colour not chosen yet" — only wall paint does.
-    const isCeiling = (product?.use || []).includes("ceiling");
     const colour = line.colourCode ? colourByKey.get(line.colourCode) : null;
     const colourPart = colour
       ? ` — ${colour.brand} (${colour.code}) ${colour.name}`
-      : isPrimer || isCeiling ? "" : " — colour not chosen yet";
+      : isPrimer ? "" : " — colour not chosen yet";
     const tins = line.tins?.length ? formatTins(line.tins) : "";
-    const price = Number.isFinite(line.totalPriceRm) ? formatRm(line.totalPriceRm) : "";
+    const price =
+      Number.isFinite(line.costMinRm) && Number.isFinite(line.costMaxRm)
+        ? `${formatRm(line.costMinRm)} – ${formatRm(line.costMaxRm)}`
+        : "";
     const body = [tins, price].filter(Boolean).join(" — ");
     parts.push(`- ${brand}${name}${primerTag}${colourPart}${body ? `: ${body}` : ""}`);
   }
 
-  if (Number.isFinite(plan.totalRm)) {
-    parts.push(`Total: ${formatRm(plan.totalRm)}`);
+  // Only a real cost range gets a total; an enquiry-only plan never says
+  // "Total: RM 0.00 – RM 0.00" (that would look like a fake price).
+  const hasPricedLines = plan.lines.some((l) => !l.enquiry && Number.isFinite(l.costMinRm));
+  if (hasPricedLines && Number.isFinite(plan.totalMinRm) && Number.isFinite(plan.totalMaxRm)) {
+    parts.push(`Total: ${formatRm(plan.totalMinRm)} – ${formatRm(plan.totalMaxRm)} (estimated)`);
   }
+
+  parts.push(STRINGS.price.disclaimer);
 
   if (config.prices_are_sample === true) {
     parts.push("(Sample prices – please confirm the real price.)");
@@ -78,17 +90,20 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
  * WhatsApp click-to-chat URL for a quote.
  *
  * The number is stripped to digits; a leading 0 becomes 60 (Malaysian
- * mobile numbers like 012-345 6789 → 60123456789). An empty number returns
- * a URL without one, so WhatsApp lets the customer pick the chat.
+ * mobile numbers like 012-345 6789 → 60123456789). An empty number — or
+ * the shop's placeholder "+60XXXXXXXXX" — returns a URL without one, so
+ * WhatsApp lets the customer pick the chat.
  */
 export function buildWhatsAppUrl(text, rawNumber) {
-  const digits = String(rawNumber || "").replace(/\D+/g, "");
+  const raw = String(rawNumber || "");
+  const isPlaceholder = /X/i.test(raw);
+  const digits = raw.replace(/\D+/g, "");
   let number = digits;
   if (number.startsWith("0")) {
     number = `60${number.slice(1)}`;
   }
   const encoded = encodeURIComponent(text);
-  if (!number) {
+  if (!number || isPlaceholder) {
     return `https://wa.me/?text=${encoded}`;
   }
   return `https://wa.me/${number}?text=${encoded}`;

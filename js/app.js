@@ -3,6 +3,8 @@ import { setFieldError, formatRm, formatLitres, formatM2, formatTins } from "./u
 import { createColourPicker, colourKey } from "./colour-picker.js";
 import { buildQuoteText, buildWhatsAppUrl } from "./quote.js";
 import { initWallPreview } from "./preview-ui.js";
+import { initCatalogue } from "./catalogue.js";
+import { STRINGS } from "./strings.js";
 import {
   wallArea,
   ceilingArea,
@@ -24,9 +26,20 @@ const WALL_CONDITIONS = [
   { value: "stains", label: "Has stains or cracks (primer recommended)" },
 ];
 
+// Room types map to catalogue categories; only priced products can be
+// planned (enquiry products have nothing to estimate).
+const CATEGORY_BY_ROOM_TYPE = {
+  living: "Interior Wall",
+  bedroom: "Interior Wall",
+  kitchen: "Interior Wall",
+  bathroom: "Interior Wall",
+  exterior: "Exterior Wall",
+};
+
 const state = {
   config: null,
-  products: [],
+  products: [], // all catalogue products (used by the catalogue views)
+  plannableProducts: [], // price_status === "range" only
   colours: [],
   rooms: [], // {el, name, type, length, width, height, doors, windows, includeCeiling, condition, coats, productId, colourCode}
   quoteText: "",
@@ -112,19 +125,11 @@ function validateRoom(room) {
 // ---------- room form ----------
 
 function recommendedProductId(type) {
-  const finish =
-    type === "kitchen" || type === "bathroom" ? "sheen" :
-    type === "exterior" ? "exterior" :
-    "matt";
-  // Prefer an interior wall product (not the ceiling-specific one).
+  const category = CATEGORY_BY_ROOM_TYPE[type] || "Interior Wall";
   const match =
-    state.products.find(
-      (p) => p.finish === finish && (p.use || []).includes(type) && !(p.use || []).includes("ceiling"),
-    ) ||
-    state.products.find(
-      (p) => p.finish === finish && !(p.use || []).includes("ceiling"),
-    );
-  return match ? match.id : (state.products[0] || {}).id;
+    state.plannableProducts.find((p) => p.category === category) ||
+    state.plannableProducts[0];
+  return match ? match.id : "";
 }
 
 function productById(productId) {
@@ -149,8 +154,8 @@ function renderRoom(room) {
   const conditionOptions = WALL_CONDITIONS.map(
     (c) => `<option value="${c.value}" ${c.value === room.condition ? "selected" : ""}>${c.label}</option>`,
   ).join("");
-  const productOptions = state.products.map(
-    (p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.name}</option>`,
+  const productOptions = state.plannableProducts.map(
+    (p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.brand} · ${p.name}</option>`,
   ).join("");
 
   el.className = "room-card";
@@ -403,7 +408,7 @@ function recalculate() {
     return;
   }
 
-  const plan = planProject(validRooms, state.products, state.config);
+  const plan = planProject(validRooms, state.plannableProducts, state.config);
 
   const incompleteRooms = state.rooms.filter((room) => !room.valid);
   const incompleteNote = incompleteRooms.length
@@ -435,7 +440,7 @@ function updateQuoteActions(plan, validRooms) {
     colours: state.colours,
     config: state.config,
   });
-  const hasNumber = String(state.config.whatsapp_number || "").trim() !== "";
+  const hasNumber = String(state.config.whatsapp_number || "").trim() !== "" && !/X/i.test(state.config.whatsapp_number);
   whatsappLink.href = buildWhatsAppUrl(state.quoteText, state.config.whatsapp_number);
   whatsappLink.textContent = hasNumber ? "Send quote on WhatsApp" : "Share quote on WhatsApp";
   quoteActions.hidden = false;
@@ -476,17 +481,28 @@ async function copyQuote() {
 function renderPlan(plan) {
   const rows = plan.lines
     .map((line) => {
-      const primerTag = line.finish === "primer" ? `<span class="primer-tag">Primer</span>` : "";
+      // Enquiry line (e.g. exterior walls with no priced exterior paint):
+      // no cost maths, just a WhatsApp link — never a fake price.
+      if (line.enquiry) {
+        const message = `Hi Tatchong, I need exterior paint for about ${formatM2(line.area_m2)} (${line.coats} coat${line.coats > 1 ? "s" : ""}). Please advise on paint and price.`;
+        return `
+      <div class="result-row result-row-enquiry">
+        <div class="result-row-head">
+          <span class="result-product">${escapeHtmlLocal(STRINGS.price.exteriorEnquiry)}</span>
+          <span class="result-sub">${formatM2(line.area_m2)} · ${line.coats} coat${line.coats > 1 ? "s" : ""}</span>
+        </div>
+        <div class="result-row-body">
+          <a class="btn btn-small" href="${buildWhatsAppUrl(message, state.config.whatsapp_number)}" target="_blank" rel="noopener">${escapeHtmlLocal(STRINGS.price.exteriorAsk)}</a>
+        </div>
+      </div>`;
+      }
+      const primerTag = line.category === "Primer & Sealer" ? `<span class="primer-tag">Primer</span>` : "";
       const colourEntry = findColour(line.colourCode);
       const colour = colourEntry
         ? ` · <span class="colour-chip"><span class="swatch swatch-small" style="background-color:${colourEntry.hex}" aria-hidden="true"></span>` +
           `<span class="mono">${colourEntry.brand} (${colourEntry.code})</span> ${colourEntry.name}</span>`
         : "";
       const coatsLabel = line.coats === "mixed" ? "mixed coats" : `${line.coats} coat${line.coats > 1 ? "s" : ""}`;
-      const saving =
-        line.savingRm > 0
-          ? `<p class="saving">You save ${formatRm(line.savingRm)} vs buying one tin size only</p>`
-          : "";
       return `
       <div class="result-row">
         <div class="result-row-head">
@@ -496,26 +512,33 @@ function renderPlan(plan) {
         <div class="result-row-body">
           <span>Buy: <strong>${formatTins(line.tins)}</strong></span>
           <span>Leftover: ${formatLitres(line.leftoverLitres)}</span>
-          <span class="result-price">${formatRm(line.totalPriceRm)}</span>
+          <span class="result-price">${escapeHtmlLocal(STRINGS.price.range(formatRm(line.costMinRm).replace("RM ", ""), formatRm(line.costMaxRm).replace("RM ", "")))}</span>
         </div>
-        ${saving}
       </div>`;
     })
     .join("");
 
-  // Driven only by the config flag — never by product-name text checks.
-  const sampleNotice =
-    state.config && state.config.prices_are_sample === true
-      ? `<div class="sample-price-notice" role="note">Sample prices – not real Tatchong Hardware prices yet.</div>`
-      : "";
+  // No priced lines → no total row (an enquiry-only plan has no cost to sum;
+  // showing "RM 0.00 – RM 0.00" would look like a fake price).
+  const hasPricedLines = plan.lines.some((l) => !l.enquiry && Number.isFinite(l.costMinRm));
+  const totalHtml = hasPricedLines
+    ? `<div class="result-total">
+        <span>Total (estimated)</span>
+        <span>${escapeHtmlLocal(STRINGS.price.range(formatRm(plan.totalMinRm).replace("RM ", ""), formatRm(plan.totalMaxRm).replace("RM ", "")))}</span>
+      </div>`
+    : "";
 
   return `
-    ${sampleNotice}
     ${rows}
-    <div class="result-total">
-      <span>Total</span>
-      <span>${formatRm(plan.totalRm)}</span>
-    </div>`;
+    ${totalHtml}
+    <p class="price-disclaimer">${escapeHtmlLocal(STRINGS.price.disclaimer)}</p>`;
+}
+
+function escapeHtmlLocal(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 // ---------- init ----------
@@ -527,6 +550,7 @@ async function init() {
       fetchJson("data/products.json"),
       fetchJson("data/colours.json"),
     ]);
+    state.plannableProducts = state.products.filter((p) => p.price_status === "range");
     $("#shop-name").textContent = state.config.shop_name || "Tatchong Hardware";
     document.title = `${state.config.shop_name || "Tatchong Hardware"} — Paint Planner`;
     $("#sample-note").hidden = state.config.prices_are_sample !== true;
@@ -536,6 +560,8 @@ async function init() {
     main.innerHTML = `<p class="load-error" role="alert">Could not load shop data. Please refresh.</p>`;
     return;
   }
+
+  initCatalogue({ config: state.config, products: state.products });
 
   $("#add-room").addEventListener("click", addRoom);
   document.querySelector("[data-role='copy-quote']").addEventListener("click", copyQuote);

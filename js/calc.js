@@ -1,5 +1,7 @@
-// F1–F4 pure calculation functions (room areas, litres, tin combinations).
+// F1–F4 pure calculation functions (room areas, litres, can combinations).
 // Kept free of DOM access so they can be unit-tested in Node.
+
+import { cheapestCans } from "./pricing.js";
 
 // ---------- F1: room areas ----------
 
@@ -36,133 +38,25 @@ export function ceilingArea(room) {
 /**
  * Paint litres needed for an area.
  * litres = area × coats ÷ coverage × (1 + wastage%)
+ *
+ * Coverage is a single placeholder constant from config
+ * (default_coverage_m2_per_l) — real per-product coverage is not in the
+ * shop's data yet and must never be shown as a product spec.
  */
 export function litresNeeded(area, coats, coverage, wastagePercent) {
   return (area * coats / coverage) * (1 + wastagePercent / 100);
 }
 
-// ---------- F4: cheapest tin combination ----------
-
-function gcd(a, b) {
-  while (b) {
-    const t = a % b;
-    a = b;
-    b = t;
-  }
-  return a;
-}
+// ---------- F4: cheapest can combination ----------
 
 /**
- * Cheapest combination of tin sizes whose total litres ≥ requiredLitres.
- * Tie-break: least leftover litres, then fewest tins.
- *
- * `naivePriceRm` is the cheapest way to buy using ONE tin size only: for each
- * tin size, ceil(need / size) tins at that size's price, then the minimum
- * across sizes. `savingRm` = naivePriceRm − totalPriceRm, clamped at 0 (never
- * negative, since the optimal combination is at least as cheap as any
- * single-size purchase).
- *
- * All arithmetic is done in integers (millilitres and sen, prices rounded to
- * sen with Math.round(x * 100)) and converted back only in the return value.
- * Returns null when the product has no usable tins.
- *
- * @returns {{tins: {litres: number, count: number}[], totalLitres: number,
- *   totalPriceRm: number, leftoverLitres: number, naivePriceRm: number,
- *   savingRm: number}}
+ * Cheapest combination of can sizes covering requiredLitres, priced as a
+ * range (sum of price_min and price_max). Lowest minimum price wins; on a
+ * tie, fewer tins, then less leftover. Never under-supplies.
+ * Returns null when the product has no usable priced sizes.
  */
-export function bestTinCombination(product, requiredLitres) {
-  if (!(requiredLitres > 0)) {
-    return { tins: [], totalLitres: 0, totalPriceRm: 0, leftoverLitres: 0, naivePriceRm: 0, savingRm: 0 };
-  }
-
-  const tinSpecs = (product.tins || [])
-    .map((t) => ({ ml: Math.round(t.litres * 1000), sen: Math.round(t.price_rm * 100) }))
-    .filter((t) => t.ml > 0 && t.sen >= 0);
-  if (tinSpecs.length === 0) return null;
-
-  // Work in units of the gcd of the tin sizes so the DP state count stays
-  // small (e.g. 1 L units when tins are 1/5/18 L, even for a 2000 L need).
-  let unit = tinSpecs[0].ml;
-  for (const t of tinSpecs) unit = gcd(unit, t.ml);
-  const sizes = tinSpecs.map((t) => t.ml / unit);
-
-  const needMl = Math.ceil(requiredLitres * 1000 - 1e-6);
-  const n = Math.ceil(needMl / unit); // multiples of `unit` cover ≥ needMl
-
-  // dp over "remaining need" in units. Each state keeps the lexicographic
-  // best (price in sen, leftover in units, tin count). Leftover and count are
-  // additive under extending a combination with a common tin; the first entry
-  // (price) dominates, so DP minimisation is exact for the tie-break chain
-  // price → leftover → count.
-  const price = new Float64Array(n + 1);
-  price.fill(Infinity);
-  price[0] = 0;
-  const left = new Int32Array(n + 1);
-  const count = new Int32Array(n + 1);
-  const prev = new Int32Array(n + 1);
-  const choice = new Int32Array(n + 1);
-
-  for (let r = 1; r <= n; r++) {
-    let bestI = -1;
-    let bestPrev = 0;
-    let bestP = Infinity;
-    let bestL = 0;
-    let bestC = 0;
-    for (let i = 0; i < sizes.length; i++) {
-      const s = sizes[i];
-      const pr = s <= r ? r - s : 0;
-      if (price[pr] === Infinity) continue;
-      const p = price[pr] + tinSpecs[i].sen;
-      if (p > bestP) continue;
-      const l = left[pr] + (s > r ? s - r : 0);
-      const c = count[pr] + 1;
-      if (
-        bestI === -1 ||
-        p < bestP ||
-        (p === bestP && (l < bestL || (l === bestL && c < bestC)))
-      ) {
-        bestP = p;
-        bestL = l;
-        bestC = c;
-        bestI = i;
-        bestPrev = pr;
-      }
-    }
-    price[r] = bestP;
-    left[r] = bestL;
-    count[r] = bestC;
-    prev[r] = bestPrev;
-    choice[r] = bestI;
-  }
-
-  const counts = new Array(tinSpecs.length).fill(0);
-  for (let r = n; r > 0; r = prev[r]) {
-    counts[choice[r]] += 1;
-  }
-
-  let totalMl = 0;
-  let totalSen = 0;
-  for (let i = 0; i < tinSpecs.length; i++) {
-    totalMl += tinSpecs[i].ml * counts[i];
-    totalSen += tinSpecs[i].sen * counts[i];
-  }
-
-  let naiveSen = Infinity;
-  for (const t of tinSpecs) {
-    naiveSen = Math.min(naiveSen, Math.ceil(needMl / t.ml) * t.sen);
-  }
-
-  const savingSen = Math.max(0, naiveSen - totalSen);
-  return {
-    tins: counts
-      .map((c, i) => ({ litres: tinSpecs[i].ml / 1000, count: c }))
-      .filter((t) => t.count > 0),
-    totalLitres: totalMl / 1000,
-    totalPriceRm: totalSen / 100,
-    leftoverLitres: (totalMl - needMl) / 1000,
-    naivePriceRm: naiveSen / 100,
-    savingRm: savingSen / 100,
-  };
+export function bestCanCombination(product, requiredLitres) {
+  return cheapestCans(product, requiredLitres);
 }
 
 // ---------- project plan (F1 + F3 + F4 together) ----------
@@ -172,29 +66,30 @@ export function bestTinCombination(product, requiredLitres) {
  *
  * Line items are grouped by (productId + colourCode):
  * - Walls use the room's selected product and coats.
- * - If includeCeiling, the ceiling area becomes a separate line on the first
- *   product whose "use" includes "ceiling" and whose finish is "matt",
- *   with the same coats as the walls. If no such product exists, the ceiling
- *   falls back to the room's own wall product instead of being dropped.
- * - Wall condition "new" or "stains" adds a primer line (finish "primer")
- *   for the wall area plus the ceiling area if included, at 1 coat.
+ * - If includeCeiling, the ceiling area joins the same product/colour line
+ *   (no separate ceiling-specific product exists in the shop's data).
+ * - Primer: only priced primer products produce a primer line; the shop's
+ *   primers are all "price on enquiry" for now, so no primer line appears
+ *   until one is priced.
  *
  * Rooms merged into one line may use different coats, so the bucket
  * accumulates coat-area (area × coats) and litres = coatArea ÷ coverage ×
  * (1 + wastage). The line's `coats` is the shared coat count, or the string
  * "mixed" when the rooms differ.
  *
+ * Every money value is a RANGE (costMinRm / costMaxRm): tinted paint has
+ * no exact price, so nothing here may emit a single-point total.
+ *
  * @param rooms validated room values (numbers, not input strings)
- * @returns {{lines: object[], totalRm: number, totalSavingRm: number}}
+ * @returns {{lines: object[], totalMinRm: number, totalMaxRm: number}}
  */
 export function planProject(rooms, products, config) {
   const byId = new Map(products.map((p) => [p.id, p]));
-  const primerProduct = products.find((p) => p.finish === "primer") || null;
-  const ceilingProduct =
-    products.find((p) => p.finish === "matt" && (p.use || []).includes("ceiling")) || null;
   const wastage = config.wastage_percent ?? 10;
+  const coverage = config.default_coverage_m2_per_l ?? 10;
 
   const buckets = new Map();
+  const enquiryLines = []; // rooms whose paint cannot be priced yet
   const addCoatArea = (product, colourCode, area, coats) => {
     if (!(area > 0)) return;
     const key = `${product.id}|${colourCode ?? ""}`;
@@ -205,50 +100,101 @@ export function planProject(rooms, products, config) {
     buckets.set(key, bucket);
   };
 
+  const pricedExteriorProduct = () =>
+    products.find((p) => p.category === "Exterior Wall" && p.price_status === "range") || null;
+
   for (const room of rooms) {
-    const product = byId.get(room.productId);
+    let product = byId.get(room.productId);
     if (!product) throw new Error(`Unknown product: ${room.productId}`);
     const wall = wallArea(room, config);
     const ceiling = room.includeCeiling ? ceilingArea(room) : 0;
 
-    addCoatArea(product, room.colourCode ?? null, wall, room.coats);
-
-    if (room.includeCeiling) {
-      const ceilingPaint = ceilingProduct || product;
-      // The room's colour only carries over when the ceiling uses the very
-      // same product; otherwise we cannot assume it is stocked in that colour.
-      const colour = ceilingPaint.id === product.id ? (room.colourCode ?? null) : null;
-      addCoatArea(ceilingPaint, colour, ceiling, room.coats);
+    // Exterior walls must never get interior paint. When no priced Exterior
+    // Wall product exists, the room becomes an enquiry line (no cost maths).
+    if (room.type === "exterior") {
+      const exterior = pricedExteriorProduct();
+      if (!exterior) {
+        enquiryLines.push({
+          roomTitle: room.title,
+          roomName: room.name,
+          category: "Exterior Wall",
+          area_m2: wall,
+          coats: room.coats,
+          colourCode: room.colourCode ?? null,
+        });
+        continue;
+      }
+      if (product.category !== "Exterior Wall") {
+        product = exterior; // never fall back to interior paint
+        room.productId = exterior.id;
+      }
     }
 
-    if ((room.condition === "new" || room.condition === "stains") && primerProduct) {
-      addCoatArea(primerProduct, null, wall + ceiling, 1);
+    // Wall and ceiling share the room's product (and colour when chosen);
+    // a room's ceiling paint is simply more of the same paint.
+    addCoatArea(product, room.colourCode ?? null, wall + ceiling, room.coats);
+
+    // A primer line only when the condition calls for it AND a priced
+    // primer product exists — enquiry-only primers cannot be estimated.
+    if (room.condition === "new" || room.condition === "stains") {
+      const primerProduct = products.find(
+        (p) => p.category === "Primer & Sealer" && p.price_status === "range",
+      );
+      if (primerProduct) {
+        addCoatArea(primerProduct, null, wall + ceiling, 1);
+      }
     }
   }
 
-  const empty = { tins: [], totalLitres: 0, totalPriceRm: 0, leftoverLitres: 0, naivePriceRm: 0, savingRm: 0 };
+  const empty = { tins: [], totalLitres: 0, totalMin: 0, totalMax: 0 };
   const lines = [];
-  let totalRm = 0;
-  let totalSavingRm = 0;
+  let totalMin = 0;
+  let totalMax = 0;
   for (const b of buckets.values()) {
-    const litres = (b.coatArea / b.product.coverage_m2_per_litre_per_coat) * (1 + wastage / 100);
-    const combo = bestTinCombination(b.product, litres) || empty;
+    const litres = (b.coatArea / coverage) * (1 + wastage / 100);
+    const combo = bestCanCombination(b.product, litres) || empty;
     lines.push({
       productId: b.product.id,
       productName: b.product.name,
       finish: b.product.finish,
+      category: b.product.category,
       colourCode: b.colourCode,
       coats: b.coatsSet.size === 1 ? [...b.coatsSet][0] : "mixed",
       area_m2: b.area,
       litres,
-      tins: combo.tins,
-      totalPriceRm: combo.totalPriceRm,
-      leftoverLitres: combo.leftoverLitres,
-      savingRm: combo.savingRm,
+      tins: combo.tins.map((t) => ({ litres: t.size.size_l, count: t.count })),
+      costMinRm: combo.totalMin,
+      costMaxRm: combo.totalMax,
+      leftoverLitres: Math.max(0, combo.totalLitres - litres),
     });
-    totalRm += combo.totalPriceRm;
-    totalSavingRm += combo.savingRm;
+    totalMin += combo.totalMin;
+    totalMax += combo.totalMax;
   }
 
-  return { lines, totalRm, totalSavingRm };
+  // Enquiry lines: no cost maths, never a fake price.
+  for (const e of enquiryLines) {
+    lines.push({
+      productId: null,
+      productName: null,
+      category: e.category,
+      enquiry: true,
+      roomTitle: e.roomTitle,
+      roomName: e.roomName,
+      colourCode: e.colourCode,
+      coats: e.coats,
+      area_m2: e.area_m2,
+      litres: null,
+      tins: [],
+      costMinRm: NaN,
+      costMaxRm: NaN,
+      leftoverLitres: 0,
+    });
+  }
+
+  return {
+    lines,
+    totalMinRm: Math.round(totalMin * 100) / 100,
+    totalMaxRm: Math.round(totalMax * 100) / 100,
+    hasEnquiry: enquiryLines.length > 0,
+  };
 }

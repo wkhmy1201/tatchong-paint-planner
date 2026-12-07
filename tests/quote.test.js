@@ -1,6 +1,7 @@
 // Tests for js/quote.js: quote text and WhatsApp URL. Run with: node tests/quote.test.js
 import { buildQuoteText, buildWhatsAppUrl } from "../js/quote.js";
 import { planProject } from "../js/calc.js";
+import { STRINGS } from "../js/strings.js";
 
 let failures = 0;
 let checks = 0;
@@ -15,46 +16,29 @@ function check(label, condition, detail = "") {
   }
 }
 
-// ---------- fixtures (sample data shapes) ----------
+// ---------- fixtures (real catalogue schema) ----------
 
 const products = [
   {
     id: "interior-matt-a",
-    name: "Interior Matt (SAMPLE)",
+    name: "Interior Matt (TEST)",
     brand: "Jotun",
-    finish: "matt",
-    use: ["living", "bedroom"],
-    coverage_m2_per_litre_per_coat: 10,
-    tins: [
-      { litres: 1, price_rm: 45 },
-      { litres: 5, price_rm: 180 },
-      { litres: 18, price_rm: 550 },
-    ],
-  },
-  {
-    id: "ceiling-matt-a",
-    name: "Ceiling Matt (SAMPLE)",
-    brand: "Jotun",
-    finish: "matt",
-    use: ["ceiling"],
-    coverage_m2_per_litre_per_coat: 12,
-    tins: [
-      { litres: 1, price_rm: 42 },
-      { litres: 5, price_rm: 165 },
-      { litres: 18, price_rm: 500 },
+    category: "Interior Wall",
+    price_status: "range",
+    sizes: [
+      { size_l: 1, price_min: 44.48, price_max: 50.55, samples: 4 },
+      { size_l: 5, price_min: 158.28, price_max: 189.43, samples: 4 },
     ],
   },
   {
     id: "primer-a",
-    name: "Alkaline-Resisting Primer (SAMPLE)",
-    brand: "Jotun",
-    finish: "primer",
-    use: ["primer"],
-    coverage_m2_per_litre_per_coat: 12,
-    tins: [
-      { litres: 1, price_rm: 38 },
-      { litres: 5, price_rm: 150 },
-      { litres: 18, price_rm: 460 },
+    name: "Primer (TEST)",
+    brand: "Nippon Paint",
+    category: "Primer & Sealer",
+    price_status: "range",
+    sizes: [
+      { size_l: 1, price_min: 38, price_max: 42, samples: 2 },
+      { size_l: 5, price_min: 150, price_max: 160, samples: 2 },
     ],
   },
 ];
@@ -69,7 +53,8 @@ const baseConfig = {
   whatsapp_number: "012-345 6789",
   wastage_percent: 10,
   default_coats: 2,
-  prices_are_sample: true,
+  default_coverage_m2_per_l: 10,
+  prices_are_sample: false,
 };
 
 function baseRoom(overrides) {
@@ -113,37 +98,47 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
   const ceilingPlan = planProject([withCeiling], products, baseConfig);
   const ceilingQuote = buildQuoteText({ plan: ceilingPlan, rooms: [withCeiling], products, colours, config: baseConfig });
   check("ceiling rooms say \", + ceiling\"", ceilingQuote.includes("- Room 1: 4 × 3 × 2.7 m, 2 coats, + ceiling"));
-  check("unnamed rooms fall back to \"Room N\"", ceilingQuote.includes("Room 1"));
+  check("ceiling joins the wall line (no separate ceiling line)", ceilingPlan.lines.length === 1, `${ceilingPlan.lines.length} lines`);
 }
 
 {
-  // Every line's tins and price appear in the text, and the total.
+  // Every line's tins and price RANGE appear in the text, and the total.
   for (const line of plan.lines) {
     const tinsText = line.tins.map((t) => `${t.count} × ${t.litres} L`).join(" + ");
     check(`line "${line.productName}" tins present`, quote.includes(tinsText), tinsText);
-    check(`line "${line.productName}" price present`, quote.includes(`RM ${line.totalPriceRm.toFixed(2)}`));
+    check(
+      `line "${line.productName}" price range present`,
+      quote.includes(`RM ${line.costMinRm.toFixed(2)} – RM ${line.costMaxRm.toFixed(2)}`),
+      `RM ${line.costMinRm.toFixed(2)} – RM ${line.costMaxRm.toFixed(2)}`,
+    );
   }
-  check("total present", quote.includes(`Total: RM ${plan.totalRm.toFixed(2)}`));
+  check(
+    "total range present, marked estimated",
+    quote.includes(`Total: RM ${plan.totalMinRm.toFixed(2)} – RM ${plan.totalMaxRm.toFixed(2)} (estimated)`),
+  );
+  check("colour disclaimer present", quote.includes(STRINGS.price.disclaimer));
+  check("no single-point total (never 'Total: RM' followed by one number)",
+    !/Total: RM \d+\.\d\d\n/.test(quote));
 }
 
 {
   // Sample note only when prices_are_sample is true.
-  check("sample note present when prices_are_sample", quote.includes("(Sample prices – please confirm the real price.)"));
-  const realConfig = { ...baseConfig, prices_are_sample: false };
-  const realQuote = buildQuoteText({ plan, rooms, products, colours, config: realConfig });
-  check("sample note absent when prices are real", !realQuote.includes("Sample prices"));
+  const sampleConfig = { ...baseConfig, prices_are_sample: true };
+  const sampleQuote = buildQuoteText({ plan, rooms, products, colours, config: sampleConfig });
+  check("sample note present when prices_are_sample", sampleQuote.includes("(Sample prices – please confirm the real price.)"));
+  check("sample note absent when prices are real", !quote.includes("Sample prices"));
 }
 
 {
   // Colours: a line with a colour shows brand (code) name; a line without
-  // says "colour not chosen yet" (not a primer line).
+  // says "colour not chosen yet" (never on a primer line).
   const withColour = plan.lines.find((l) => l.colourCode);
   check("colour lines show brand (code) name", withColour && quote.includes("— Jotun (1024) Timeless"));
   const noColourRooms = [baseRoom({ name: "Plain" })];
   const noColourPlan = planProject(noColourRooms, products, baseConfig);
   const noColourQuote = buildQuoteText({ plan: noColourPlan, rooms: noColourRooms, products, colours, config: baseConfig });
-  check("no-colour paint line says colour not chosen yet", noColourQuote.includes("Interior Matt (SAMPLE) — colour not chosen yet:"));
-  check("no-colour line still shows the product", noColourQuote.includes("- Jotun Interior Matt (SAMPLE)"));
+  check("no-colour paint line says colour not chosen yet", noColourQuote.includes("Interior Matt (TEST) — colour not chosen yet:"));
+  check("no-colour line still shows the product", noColourQuote.includes("- Jotun Interior Matt (TEST)"));
 }
 
 {
@@ -151,28 +146,12 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
   const primerRooms = [baseRoom({ name: "New wall", condition: "new" })];
   const primerPlan = planProject(primerRooms, products, baseConfig);
   const primerQuote = buildQuoteText({ plan: primerPlan, rooms: primerRooms, products, colours, config: baseConfig });
-  check("primer line has no colour note", !primerQuote.includes("Primer (SAMPLE) (Primer) — colour not chosen yet"));
-  check("primer line is still marked (Primer)", primerQuote.includes("Primer (SAMPLE) (Primer):"));
+  check("primer line has no colour note", !primerQuote.includes("Primer (TEST) (Primer) — colour not chosen yet"));
+  check("primer line is still marked (Primer)", primerQuote.includes("Primer (TEST) (Primer):"));
 }
 
 {
-  // Ceiling paint has no colour picker in the UI, so a ceiling line never
-  // says "colour not chosen yet" — even when the room HAS a colour, which
-  // the wall line must still show.
-  const ceilingRooms = [baseRoom({ name: "Living room", includeCeiling: true, colourCode: "Jotun|1024" })];
-  const ceilingPlan = planProject(ceilingRooms, products, baseConfig);
-  const ceilingQuote = buildQuoteText({ plan: ceilingPlan, rooms: ceilingRooms, products, colours, config: baseConfig });
-  check(
-    "ceiling line has no colour reminder",
-    ceilingQuote.includes("Ceiling Matt (SAMPLE):") && !ceilingQuote.includes("Ceiling Matt (SAMPLE) — colour not chosen yet"),
-    ceilingQuote.split("\n").find((l) => l.includes("Ceiling Matt")) || "(no ceiling line)",
-  );
-  check("wall line still shows the colour", ceilingQuote.includes("Interior Matt (SAMPLE) — Jotun (1024) Timeless:"));
-}
-
-{
-  // Room labels match the room cards: an unnamed room with card title
-  // "Room 2" first in the list is "Room 2", not "Room 1".
+  // Room labels match the room cards.
   const titledRooms = [
     baseRoom({ name: "", title: "Room 2", colourCode: "Jotun|1024" }),
     baseRoom({ name: "Kids' room & study", title: "Room 5", includeCeiling: true, condition: "new" }),
@@ -181,12 +160,11 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
   const titledQuote = buildQuoteText({ plan: titledPlan, rooms: titledRooms, products, colours, config: baseConfig });
   check("unnamed room uses its card title (Room 2)", titledQuote.includes("- Room 2: 4 × 3 × 2.7 m, 2 coats"));
   check("no fallback to list position (not Room 1)", !titledQuote.includes("- Room 1:"));
-  check("named room still uses its name", titledQuote.includes("- Kids' room & study: 4 × 3 × 2.7 m, 2 coats, + ceiling"));
+  check("named room still uses its name", titledQuote.includes("- Kids' room & study: 4 × 3 × 2.7 m, 2 coats"));
 }
 
 {
-  // Each room's colour appears in the Rooms list so the shop knows which
-  // room gets which colour.
+  // Each room's colour appears in the Rooms list.
   const colourRooms = [
     baseRoom({ name: "Living room", colourCode: "Jotun|1024" }),
     baseRoom({ name: "Bedroom", length: 3.5, width: 3, condition: "new" }),
@@ -198,30 +176,25 @@ const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfi
 }
 
 {
-  // Primer lines are marked.
-  const primerLine = plan.lines.find((l) => l.finish === "primer");
-  check("primer line is marked (Primer)", primerLine && quote.includes("(Primer)"));
-}
-
-{
   // Robustness: never undefined/null/NaN anywhere.
   const brokenPlan = {
     lines: [
       {
         productId: "missing-product",
-        productName: "Interior Matt (SAMPLE)",
-        finish: "matt",
+        productName: "Interior Matt (TEST)",
+        category: "Interior Wall",
         colourCode: "Jotun|4964",
         coats: 2,
         area_m2: 32.9,
         litres: 7.238,
         tins: [{ litres: 5, count: 1 }, { litres: 1, count: 3 }],
-        totalPriceRm: 315,
+        costMinRm: 315,
+        costMaxRm: 341.9,
         leftoverLitres: 1.762,
-        savingRm: 0,
       },
     ],
-    totalRm: 315,
+    totalMinRm: 315,
+    totalMaxRm: 341.9,
   };
   const brokenQuote = buildQuoteText({ plan: brokenPlan, rooms: [baseRoom({})], products, colours, config: baseConfig });
   check(
@@ -243,6 +216,12 @@ console.log("buildWhatsAppUrl");
 {
   const url = buildWhatsAppUrl("hello", "");
   check("empty number → no number in URL", url === `https://wa.me/?text=${encodeURIComponent("hello")}`, url);
+}
+
+{
+  // The shop's documented placeholder must behave like "no number yet".
+  const url = buildWhatsAppUrl("hello", "+60XXXXXXXXX");
+  check("placeholder +60XXXXXXXXX → no number in URL", url === `https://wa.me/?text=${encodeURIComponent("hello")}`, url);
 }
 
 {
