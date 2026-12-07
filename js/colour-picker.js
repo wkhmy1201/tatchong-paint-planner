@@ -178,6 +178,9 @@ export function createColourPicker(container, { allColours, product = null, scop
       btn.addEventListener("click", () => {
         const colour = state.allColours.find((c) => colourKey(c) === btn.dataset.key);
         if (colour) {
+          // The picker owns its selection display so every caller gets it.
+          state.selected = colourKey(colour);
+          updateTrigger();
           onSelect(colour);
           close();
         }
@@ -237,7 +240,11 @@ export function createColourPicker(container, { allColours, product = null, scop
   });
 
   els.clear.addEventListener("click", () => {
+    state.selected = "";
+    updateTrigger();
+    renderGrid(); // no swatch stays pressed
     onSelect(null);
+    close();
   });
 
   els.close.addEventListener("click", close);

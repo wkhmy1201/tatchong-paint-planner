@@ -24,7 +24,7 @@ import {
 const DEFAULT_TOLERANCE = 12;
 const TAP_SLOP_PX = 10; // pointer must move less than this to count as a tap
 
-export function initWallPreview({ colours }) {
+export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
   const section = document.getElementById("wall-preview");
   if (!section) return;
 
@@ -53,6 +53,9 @@ export function initWallPreview({ colours }) {
     undo: section.querySelector("[data-role='undo']"),
     clear: section.querySelector("[data-role='clear']"),
     save: section.querySelector("[data-role='save']"),
+    currentColour: section.querySelector("[data-role='current-colour']"),
+    currentColourSwatch: section.querySelector("[data-role='current-colour-swatch']"),
+    currentColourLabel: section.querySelector("[data-role='current-colour-label']"),
   };
 
   const state = {
@@ -400,10 +403,22 @@ export function initWallPreview({ colours }) {
     onSelect: (colour) => {
       state.target = colour;
       state.targetRgb = colour ? hexToRgb(colour.hex) : null;
+      updateCurrentColourLine();
       // Colour change only: the mask and its soft-edge alpha are unchanged.
       drawResult();
     },
   });
+
+  /** The chosen colour stays visible while the customer scrolls the photo. */
+  function updateCurrentColourLine() {
+    if (state.target) {
+      els.currentColourSwatch.style.backgroundColor = state.target.hex;
+      els.currentColourLabel.textContent = `${state.target.brand} ${state.target.code} ${state.target.name}`;
+      els.currentColour.hidden = false;
+    } else {
+      els.currentColour.hidden = true;
+    }
+  }
 
   // ---------- modes ----------
 
@@ -461,12 +476,74 @@ export function initWallPreview({ colours }) {
     drawResult();
   });
 
-  // ---------- save (full recoloured image) ----------
+  // ---------- save (full recoloured image + colour strip) ----------
+
+  /**
+   * Build the export canvas: the recoloured photo, and — when a colour is
+   * chosen — a white bottom strip (~6% of the height, ≥ 48 px) with a
+   * swatch square, "Brand Code Name" and the shop name.
+   */
+  function buildExportCanvas() {
+    const { width, height } = state.photo;
+    const stripHeight = state.target
+      ? Math.max(48, Math.round(height * 0.06))
+      : 0;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height + stripHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(els.canvasTop, 0, 0);
+
+    if (state.target && stripHeight > 0) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, height, width, stripHeight);
+      ctx.fillStyle = "#2b2b28";
+
+      // Swatch square, then text, sized to the strip.
+      const swatchSize = Math.round(stripHeight * 0.6);
+      const padding = Math.round(stripHeight * 0.2);
+      const swatchY = height + Math.round((stripHeight - swatchSize) / 2);
+      ctx.fillStyle = state.target.hex;
+      ctx.fillRect(padding, swatchY, swatchSize, swatchSize);
+      ctx.strokeStyle = "#e4e0d6";
+      ctx.strokeRect(padding, swatchY, swatchSize, swatchSize);
+
+      const colourText = `${state.target.brand} ${state.target.code} ${state.target.name}`;
+      const shopText = shopName;
+      const textX = padding + swatchSize + padding;
+      const baseFont = Math.round(stripHeight * 0.4);
+      const baseline = height + stripHeight / 2;
+      if (width > 900) {
+        // Wide enough for both texts on one line, shop name right-aligned.
+        ctx.fillStyle = "#2b2b28";
+        ctx.font = `600 ${baseFont}px system-ui, sans-serif`;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText(colourText, textX, baseline);
+        ctx.font = `${Math.round(baseFont * 0.85)}px system-ui, sans-serif`;
+        ctx.fillStyle = "#5c5a54";
+        ctx.textAlign = "right";
+        ctx.fillText(shopText, width - padding, baseline);
+      } else {
+        // Narrow exports stack the two lines.
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#2b2b28";
+        ctx.font = `600 ${baseFont}px system-ui, sans-serif`;
+        ctx.fillText(colourText, textX, baseline - baseFont * 0.6);
+        ctx.fillStyle = "#5c5a54";
+        ctx.font = `${Math.round(baseFont * 0.8)}px system-ui, sans-serif`;
+        ctx.fillText(shopText, textX, baseline + baseFont * 0.6);
+      }
+    }
+    return canvas;
+  }
 
   els.save.addEventListener("click", () => {
     if (!state.photo) return;
+    const exportCanvas = buildExportCanvas();
     // Synchronous data URL → Blob (no fetch on the data URL, per iOS).
-    const dataUrl = els.canvasTop.toDataURL("image/jpeg", 0.9);
+    const dataUrl = exportCanvas.toDataURL("image/jpeg", 0.9);
     const comma = dataUrl.indexOf(",");
     const binary = atob(dataUrl.slice(comma + 1));
     const bytes = new Uint8Array(binary.length);

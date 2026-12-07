@@ -480,7 +480,7 @@ async function init() {
   // The preview must never break the calculator: if it fails to start,
   // hide only the preview section.
   try {
-    initWallPreview({ colours: state.colours });
+    initWallPreview({ colours: state.colours, shopName: state.config.shop_name });
   } catch (error) {
     console.error("Wall preview failed to start:", error);
     const previewSection = document.getElementById("wall-preview");
