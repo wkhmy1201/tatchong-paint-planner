@@ -1177,6 +1177,10 @@ input[type="range"] {
   background: var(--canvas);
   padding-top: 56px;
   padding-bottom: 72px;
+  /* Sits outside <main>, so give it the same centred 980px column as
+     main > section: 20px on phones, aligned with .topbar-inner on desktop. */
+  padding-left: max(20px, calc((100% - 980px) / 2 + 20px));
+  padding-right: max(20px, calc((100% - 980px) / 2 + 20px));
 }
 
 #catalogue .lead {
