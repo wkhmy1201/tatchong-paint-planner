@@ -32,6 +32,7 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
   const els = {
     status: section.querySelector("[data-role='preview-status']"),
     message: section.querySelector("[data-role='preview-message']"),
+    photoLoadStatus: section.querySelector("[data-role='photo-load-status']"),
     privacy: section.querySelector("[data-role='preview-privacy']"),
     wrapper: section.querySelector("[data-role='canvas-wrapper']"),
     canvasBase: section.querySelector("[data-role='canvas-base']"),
@@ -102,13 +103,19 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
 
   // ---------- photo loading ----------
 
+  /** Load feedback lives outside the hidden stage so it is always visible. */
+  function setLoadStatus(text, isError) {
+    els.photoLoadStatus.hidden = !text;
+    els.photoLoadStatus.textContent = text || "";
+    els.photoLoadStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
   async function loadPhoto(file) {
     if (!file || !file.type.startsWith("image/")) {
-      showMessage("That file is not an image. Please choose a photo.");
+      setLoadStatus("That file is not an image. Please choose a photo.", true);
       return;
     }
-    els.status.hidden = false;
-    els.status.textContent = "Loading photo…";
+    setLoadStatus("Loading photo…", false);
     hideMessage();
     try {
       const photo = await loadImageDownscaled(file);
@@ -129,11 +136,13 @@ export function initWallPreview({ colours, shopName = "Tatchong Hardware" }) {
       setupCanvases();
       resetDivider();
       drawResult();
-      els.status.hidden = true;
+      setLoadStatus("", false);
       showMessage("Choose a colour, then tap the wall you want to paint.", 4000);
     } catch (error) {
-      els.status.hidden = true;
-      showMessage("Could not load this photo. Please try another one.");
+      setLoadStatus(
+        "Could not open this photo. If it is an iPhone HEIC photo, open this page on the iPhone itself, or choose a JPG or PNG.",
+        true,
+      );
     }
   }
 

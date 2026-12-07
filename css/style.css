@@ -943,16 +943,39 @@ input[type="range"] {
   min-height: 44px;
 }
 
-.preview-status,
-.preview-message {
+.preview-status {
   margin: 8px 0;
   font-size: 14px;
   color: var(--on-dark-muted);
 }
 
-/* Amber warnings stay readable on the dark background. */
-.preview-message {
+/* Load feedback lives outside the hidden stage, under the photo buttons. */
+.photo-load-status {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--on-dark-muted);
+}
+
+.photo-load-status.is-error {
   color: #ffd79a;
+}
+
+/* Hints overlay the photo as a toast (never moves the canvas). */
+.preview-message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 30; /* above the divider */
 }
 
 .canvas-wrapper {

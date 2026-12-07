@@ -96,6 +96,7 @@
         <input type="file" accept="image/*" data-role="file-gallery" hidden />
       </div>
       <p class="photo-tips">For the best preview: daylight, the normal 1× camera (not 0.5×), the wall filling most of the photo, and no lamp shining straight at the camera.</p>
+      <p class="photo-load-status" data-role="photo-load-status" role="status" aria-live="polite" hidden></p>
 
       <div data-role="preview-stage" hidden>
         <p class="privacy-note" data-role="preview-privacy">🔒 Your photo never leaves your device.</p>
@@ -123,7 +124,6 @@
         </div>
 
         <p class="preview-status" data-role="preview-status" hidden></p>
-        <p class="preview-message" data-role="preview-message" role="status" aria-live="polite" hidden></p>
 
         <div class="canvas-wrapper" data-role="canvas-wrapper">
           <canvas data-role="canvas-base" aria-hidden="true"></canvas>
@@ -131,6 +131,7 @@
           <div class="divider" data-role="divider" hidden>
             <button type="button" class="divider-handle" data-role="divider-handle" aria-label="Drag to compare before and after" hidden></button>
           </div>
+          <p class="preview-message" data-role="preview-message" role="status" aria-live="polite" hidden></p>
         </div>
 
         <p class="current-colour" data-role="current-colour" aria-live="polite" hidden>
