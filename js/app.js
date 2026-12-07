@@ -418,8 +418,21 @@ function recalculate() {
     : "";
 
   resultSection.hidden = false;
-  resultBody.innerHTML = renderPlan(plan) + incompleteNote;
+  resultBody.innerHTML = renderPlan(plan, validRooms) + incompleteNote;
   updateQuoteActions(plan, validRooms);
+}
+
+/**
+ * Rooms whose wall condition needs primer while no priced "Primer & Sealer"
+ * product exists — the primer is then "price on enquiry". calc.js cannot
+ * emit a line for that, so this mirrors its room + price-status logic.
+ */
+function roomsNeedingPrimerEnquiry(validRooms) {
+  const hasPricedPrimer = state.plannableProducts.some(
+    (p) => p.category === "Primer & Sealer" && p.price_status === "range",
+  );
+  if (hasPricedPrimer) return [];
+  return validRooms.filter((room) => room.condition === "new" || room.condition === "stains");
 }
 
 // ---------- quote (F7) ----------
@@ -478,7 +491,7 @@ async function copyQuote() {
   }
 }
 
-function renderPlan(plan) {
+function renderPlan(plan, validRooms) {
   const rows = plan.lines
     .map((line) => {
       // Enquiry line (e.g. exterior walls with no priced exterior paint):
@@ -518,6 +531,24 @@ function renderPlan(plan) {
     })
     .join("");
 
+  // Primer needed but only "price on enquiry" primers stocked: one line per
+  // room, styled like the exterior enquiry row with its own WhatsApp ask.
+  const primerRows = roomsNeedingPrimerEnquiry(validRooms || [])
+    .map((room) => {
+      const message = `Hi Tatchong, I need primer / sealer for "${room.name?.trim() || room.title}" (about ${formatM2(wallArea(room, state.config))}, 1 coat). Please advise on primer and price.`;
+      return `
+      <div class="result-row result-row-enquiry">
+        <div class="result-row-head">
+          <span class="result-product">${escapeHtmlLocal(STRINGS.price.primerEnquiry)}</span>
+          <span class="result-sub">${room.name?.trim() || room.title} · 1 coat</span>
+        </div>
+        <div class="result-row-body">
+          <a class="btn btn-small" href="${buildWhatsAppUrl(message, state.config.whatsapp_number)}" target="_blank" rel="noopener">${escapeHtmlLocal(STRINGS.price.exteriorAsk)}</a>
+        </div>
+      </div>`;
+    })
+    .join("");
+
   // No priced lines → no total row (an enquiry-only plan has no cost to sum;
   // showing "RM 0.00 – RM 0.00" would look like a fake price).
   const hasPricedLines = plan.lines.some((l) => !l.enquiry && Number.isFinite(l.costMinRm));
@@ -530,6 +561,7 @@ function renderPlan(plan) {
 
   return `
     ${rows}
+    ${primerRows}
     ${totalHtml}
     <p class="price-disclaimer">${escapeHtmlLocal(STRINGS.price.disclaimer)}</p>`;
 }

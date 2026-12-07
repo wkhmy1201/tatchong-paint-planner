@@ -12,6 +12,7 @@ export const STRINGS = {
     estimatedCost: (min, max) => `Estimated cost: RM ${min} – RM ${max}`,
     exteriorEnquiry: "Exterior paint: price on enquiry, ask the shop",
     exteriorAsk: "Ask the shop on WhatsApp",
+    primerEnquiry: "Primer / sealer: 1 coat needed, price on enquiry, ask the shop",
   },
 
   // Catalogue page (#/paints)

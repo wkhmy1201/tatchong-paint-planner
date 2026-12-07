@@ -7,6 +7,10 @@ import { colourKey } from "./colour-picker.js";
 import { formatRm, formatTins, formatM2 } from "./ui.js";
 import { STRINGS } from "./strings.js";
 
+// Mirrors STRINGS.price.primerEnquiry so the quote text matches the result
+// card exactly (strings.js has no plain-sentence export for it).
+const PRIMER_ENQUIRY_SENTENCE = "Primer / sealer: 1 coat needed, price on enquiry, ask the shop";
+
 /**
  * Build the plain-text quote for a paint plan.
  *
@@ -26,6 +30,11 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
 
   parts.push("Rooms:");
   const colourByKey = new Map(colours.map((c) => [colourKey(c), c]));
+  // Rooms needing primer with only "price on enquiry" primers stocked get
+  // the same sentence as the planner's enquiry row.
+  const hasPricedPrimer = products.some(
+    (p) => p.category === "Primer & Sealer" && p.price_status === "range",
+  );
   for (const [index, room] of rooms.entries()) {
     // Labels match the room cards: name, else the card's title, else position.
     const label = room.name?.trim() || room.title || `Room ${index + 1}`;
@@ -35,6 +44,9 @@ export function buildQuoteText({ plan, rooms, products, colours, config }) {
     const roomColour = room.colourCode ? colourByKey.get(room.colourCode) : null;
     const colourPart = roomColour ? `, ${roomColour.brand} (${roomColour.code}) ${roomColour.name}` : "";
     parts.push(`- ${label}: ${size}, ${coats}${ceiling}${colourPart}`);
+    if (!hasPricedPrimer && (room.condition === "new" || room.condition === "stains")) {
+      parts.push(`  ${label}: ${PRIMER_ENQUIRY_SENTENCE}`);
+    }
   }
 
   const productById = new Map(products.map((p) => [p.id, p]));

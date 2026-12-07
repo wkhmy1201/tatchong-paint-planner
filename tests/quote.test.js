@@ -237,6 +237,30 @@ console.log("buildWhatsAppUrl");
   check("& encodes as %26", multi.includes("%26%20more") || multi.includes("%26more"), multi);
 }
 
+{
+  // Primer on enquiry: when no priced "Primer & Sealer" product exists,
+  // each primer-needing room's line is followed by the enquiry sentence.
+  const enquirePrimers = products.map((p) =>
+    p.category === "Primer & Sealer" ? { ...p, price_status: "enquire", sizes: [] } : p,
+  );
+  const primerRooms = [
+    baseRoom({ name: "Living room", condition: "new" }),
+    baseRoom({ name: "", title: "Room 3", condition: "stains", length: 3.5, width: 3 }),
+    baseRoom({ name: "Bedroom", condition: "painted" }),
+  ];
+  const enquiryPlan = planProject(primerRooms, enquirePrimers, baseConfig);
+  const enquiryQuote = buildQuoteText({ plan: enquiryPlan, rooms: primerRooms, products: enquirePrimers, colours, config: baseConfig });
+  check(
+    "primer-needing rooms get the enquiry sentence",
+    enquiryQuote.includes("  Living room: Primer / sealer: 1 coat needed, price on enquiry, ask the shop") &&
+      enquiryQuote.includes("  Room 3: Primer / sealer: 1 coat needed, price on enquiry, ask the shop"),
+    enquiryQuote.split("\n").slice(1, 8).join(" | "),
+  );
+  check("rooms without a primer condition get no enquiry sentence", !enquiryQuote.includes("  Bedroom: Primer"));
+  // With a priced primer stocked, no enquiry sentence appears anywhere.
+  check("priced primer → no enquiry sentence", !quote.includes("Primer / sealer: 1 coat needed"));
+}
+
 if (failures > 0) {
   console.error(`\n${failures} of ${checks} checks failed.`);
   process.exit(1);
