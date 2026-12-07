@@ -573,7 +573,7 @@ main {
   top: 0;
   bottom: 0;
   width: 44px;
-  margin-left: -22px;
+  transform: translateX(-50%); /* centre line on the boundary */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -587,6 +587,7 @@ main {
   bottom: 0;
   left: 50%;
   width: 2px;
+  margin-left: -1px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
 }
@@ -636,4 +637,10 @@ main {
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Text inputs inside the preview must stay typeable (colour search). */
+#wall-preview input {
+  -webkit-user-select: text;
+  user-select: text;
 }

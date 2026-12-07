@@ -111,11 +111,17 @@ export function initWallPreview({ colours }) {
       state.edits = [];
       state.mask = new Uint8Array(photo.width * photo.height);
       state.resultData = new Uint8ClampedArray(photo.data);
+      // Unhide before setupCanvases/resetDivider: the handle needs a
+      // non-zero wrapper width to position itself.
+      const stage = els.wrapper.closest("[data-role='preview-stage']");
+      if (stage) stage.hidden = false;
+      els.divider.hidden = false;
+      els.dividerHandle.hidden = false;
       setupCanvases();
       resetDivider();
       drawResult();
       els.status.hidden = true;
-      showMessage("Tap the wall you want to paint.", 4000);
+      showMessage("Choose a colour, then tap the wall you want to paint.", 4000);
     } catch (error) {
       els.status.hidden = true;
       showMessage("Could not load this photo. Please try another one.");
@@ -130,9 +136,11 @@ export function initWallPreview({ colours }) {
     }
     const baseCtx = els.canvasBase.getContext("2d");
     baseCtx.putImageData(new ImageData(new Uint8ClampedArray(state.photo.data), width, height), 0, 0);
-    // Canvas display: width 100%, max-height 70vh, aspect preserved.
-    const aspect = width / height;
+    // Box always matches the photo's aspect: when the 70vh height cap
+    // binds, shrink the width instead of stretching the canvas.
     els.wrapper.style.aspectRatio = `${width} / ${height}`;
+    els.wrapper.style.maxWidth = `calc(70vh * ${width} / ${height})`;
+    els.wrapper.style.marginInline = "auto";
   }
 
   // ---------- mask pipeline ----------
@@ -171,6 +179,8 @@ export function initWallPreview({ colours }) {
 
   let drawing = false;
   let strokePoints = null;
+  let strokeRadius = 0;
+  let strokeValue = 1;
   let downPoint = null;
   let cancelled = false;
 
@@ -185,14 +195,14 @@ export function initWallPreview({ colours }) {
       // Nothing yet — the tap registers on pointerup if it didn't move.
       return;
     }
-    // Brush / eraser.
+    // Brush / eraser: capture radius and value for the whole stroke.
     e.preventDefault();
     els.wrapper.setPointerCapture(e.pointerId);
     drawing = true;
     strokePoints = [p];
-    if (!state.target) return;
-    const value = state.mode === "brush" ? 1 : 0;
-    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, state.brushRadius, value);
+    strokeRadius = state.brushRadius;
+    strokeValue = state.mode === "brush" ? 1 : 0;
+    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, strokeRadius, strokeValue);
     scheduleDrawResult();
   });
 
@@ -200,36 +210,54 @@ export function initWallPreview({ colours }) {
     if (!drawing || !state.photo) return;
     const p = pointerToCanvas(e);
     strokePoints.push(p);
-    const value = state.mode === "brush" ? 1 : 0;
-    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, state.brushRadius, value);
+    paintBrush(state.mask, state.photo.width, state.photo.height, p.x, p.y, strokeRadius, strokeValue);
     scheduleDrawResult();
   });
 
-  function finishStroke(e) {
+  function finishStroke() {
     if (!drawing) return;
     drawing = false;
+    // Record the stroke so tolerance replays and Undo keep it.
+    if (strokePoints && strokePoints.length > 0) {
+      state.edits.push({ type: "stroke", points: strokePoints, radius: strokeRadius, value: strokeValue });
+      if (!state.target) {
+        showMessage("Now choose a colour to see it on your wall.", 3000);
+      }
+    }
     strokePoints = null;
-    try {
-      els.wrapper.releasePointerCapture(e.pointerId);
-    } catch { /* already released */ }
   }
 
   els.wrapper.addEventListener("pointerup", (e) => {
-    finishStroke(e);
-    if (!state.photo || cancelled || !downPoint) return;
+    const wasDrawing = drawing;
+    const strokeEvent = e;
+    finishStroke();
+    if (wasDrawing) {
+      try {
+        els.wrapper.releasePointerCapture(strokeEvent.pointerId);
+      } catch { /* already released */ }
+    }
+    if (!state.photo || cancelled) {
+      downPoint = null;
+      return;
+    }
 
-    if (state.mode === "tap") {
+    if (state.mode === "tap" && downPoint) {
       const moved = Math.hypot(e.clientX - downPoint.clientX, e.clientY - downPoint.clientY);
+      downPoint = null;
       if (moved >= TAP_SLOP_PX) return; // a drag, not a tap
       const p = pointerToCanvas(e);
       handleTap(p.x, p.y);
+      return;
     }
     downPoint = null;
   });
 
   els.wrapper.addEventListener("pointercancel", (e) => {
     cancelled = true;
-    finishStroke(e);
+    finishStroke();
+    try {
+      els.wrapper.releasePointerCapture(e.pointerId);
+    } catch { /* already released */ }
     downPoint = null;
   });
 
@@ -240,12 +268,20 @@ export function initWallPreview({ colours }) {
       showMessage("Tap a bit further from the edge", 3000);
       return;
     }
+    if (result !== true) {
+      // false: the fill added nothing (already selected / out of range);
+      // null: bad seed. Neither is worth an undo step.
+      return;
+    }
     const indices = [];
     for (let i = 0; i < state.mask.length; i++) {
       if (state.mask[i] && !before[i]) indices.push(i);
     }
     cleanMask(state.mask, state.edgeMap, state.photo.width, state.photo.height, indices);
     state.edits.push({ type: "tap", x, y });
+    if (!state.target) {
+      showMessage("Now choose a colour to see it on your wall.", 3000);
+    }
     drawResult();
   }
 
@@ -267,24 +303,25 @@ export function initWallPreview({ colours }) {
 
   function setDivider(fraction) {
     state.dividerX = Math.min(1, Math.max(0, fraction));
-    // Reveal the result from the left up to the divider.
-    els.canvasTop.style.clipPath = `inset(0 ${(1 - state.dividerX) * 100}% 0 0)`;
+    // Original LEFT of the divider, result RIGHT: clip the result canvas
+    // from the left up to the boundary. dividerX = 0 → full result.
+    els.canvasTop.style.clipPath = `inset(0 0 0 ${state.dividerX * 100}%)`;
     positionHandle();
   }
 
   function positionHandle() {
-    // Keep the handle's touch area ≥ 24 px from the wrapper's edges so the
-    // iOS edge-swipe back gesture is never triggered.
+    // The white line sits exactly at dividerX × width. The round handle is
+    // clamped to stay ≥ 24 px (touch area) from both wrapper edges; the
+    // line itself is never clamped.
     const rect = els.wrapper.getBoundingClientRect();
     if (rect.width === 0) return;
-    const handleWidth = 44;
-    const margin = 24;
-    const minLeft = margin;
-    const maxLeft = rect.width - margin - handleWidth;
-    const raw = state.dividerX * (rect.width - handleWidth);
-    const left = Math.min(maxLeft, Math.max(minLeft, raw));
-    els.divider.style.left = `${left}px`;
-    // The visual line sits at the clip position; the handle is clamped.
+    els.divider.style.left = `${state.dividerX * rect.width}px`;
+    const half = 22; // half the 44px handle
+    const centreMin = 46; // half + 24px edge margin
+    const centreMax = rect.width - 46;
+    const rawCentre = state.dividerX * rect.width;
+    const centre = Math.min(centreMax, Math.max(centreMin, rawCentre));
+    els.dividerHandle.style.transform = `translateX(${centre - rawCentre}px)`;
     els.divider.dataset.fraction = String(state.dividerX);
   }
 
@@ -372,6 +409,8 @@ export function initWallPreview({ colours }) {
 
   els.brushSize.addEventListener("input", (e) => {
     state.brushRadius = Number(e.target.value);
+    const label = els.brushSize.parentElement.querySelector("#brush-size-value");
+    if (label) label.textContent = e.target.value;
   });
 
   // ---------- tolerance (debounced replay) ----------

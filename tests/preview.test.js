@@ -148,6 +148,50 @@ console.log("floodFillMask");
   check("all-edge image → null (tap a bit further from the edge)", result === null);
 }
 
+{
+  // Fill must not leak into furniture: grey wall with gentle shading and
+  // noise, plus a dark textured sofa rectangle touching it. One tap on the
+  // wall at tolerance 12 must paint nothing > 6 px inside the sofa — the
+  // hole-search in cleanMask must not mistake part of the sofa for a small
+  // enclosed hole (regression for the early-stop leak).
+  let seed = 42;
+  const rand = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const W = 1280;
+  const H = 960;
+  const img = makeImage(W, H, (x, y) => {
+    const sofa = x >= 500 && x < 1000 && y >= 500 && y < 960;
+    if (sofa) {
+      const n = (rand() - 0.5) * 60;
+      return [60 + n, 70 + n, 110 + n];
+    }
+    const shade = 1 - (x / W) * 0.15;
+    const n = (rand() - 0.5) * 8;
+    return [200 * shade + n, 200 * shade + n, 195 * shade + n];
+  });
+  const lab = buildLabBuffer(img);
+  const edges = buildEdgeMap(img);
+  const mask = new Uint8Array(W * H);
+
+  const start = performance.now();
+  floodFillMask(lab, edges, W, H, 200, 300, 12, mask);
+  const indices = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) indices.push(i);
+  cleanMask(mask, edges, W, H, indices);
+  const tapMs = performance.now() - start;
+
+  let leaks = 0;
+  for (let y = 506; y < H - 6; y++) {
+    for (let x = 506; x < 1000 - 6; x++) {
+      if (mask[y * W + x]) leaks++;
+    }
+  }
+  check("fill + clean do not leak into the sofa (> 6 px inside)", leaks === 0, `${leaks} leaked pixels`);
+  let filled = 0;
+  for (let i = 0; i < mask.length; i++) if (mask[i]) filled++;
+  check("the wall itself is substantially filled", filled > 0.5 * W * H, `${filled} px`);
+  check("tap budget stays under 150 ms with the sofa scene", tapMs < 150, `${tapMs.toFixed(1)} ms`);
+}
+
 // ---------- accumulation / brush / replay ----------
 
 console.log("accumulation, brush, replay");

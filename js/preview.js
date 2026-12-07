@@ -277,18 +277,22 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
       if (hx < 0 || hy < 0 || hx >= width || hy >= height) continue;
       const hIdx = hy * width + hx;
       if (mask[hIdx] === 1 || seen[hIdx]) continue;
-      // BFS this unfilled component.
+      // BFS this unfilled component. Walk the WHOLE component even when it
+      // grows past maxHoleSize: stopping early would leave part of it
+      // unseen, and a later scan would mistake the leftover for a small
+      // enclosed hole and fill it. Oversized components are marked seen
+      // and left unfilled.
       const component = [];
       let enclosed = true;
+      let tooBig = false;
       const holeQueue = [hIdx];
       seen[hIdx] = 1;
       while (holeQueue.length > 0) {
         const ci = holeQueue.pop();
         component.push(ci);
         if (component.length > maxHoleSize) {
-          enclosed = false;
-          holeQueue.length = 0;
-          break;
+          tooBig = true;
+          // Keep walking: mark the rest seen so it is never re-examined.
         }
         const cx = ci % width;
         const cy = (ci - cx) / width;
@@ -307,7 +311,7 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
         check(cx, cy + 1);
         check(cx, cy - 1);
       }
-      if (enclosed && component.length <= maxHoleSize) {
+      if (enclosed && !tooBig && component.length <= maxHoleSize) {
         for (const ci of component) mask[ci] = 1;
       }
     }
