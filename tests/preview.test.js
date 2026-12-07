@@ -146,6 +146,32 @@ console.log("floodFillMask");
 }
 
 {
+  // Hysteresis edges: a corner line that is strong along most of its length
+  // but only weak-level contrast along one 10 px section must still stop the
+  // fill — faint wall/ceiling corners are exactly where the single-threshold
+  // map leaked (814 pixels crossed with the old buildEdgeMap).
+  const W = 44;
+  const H = 40;
+  const img = makeImage(W, H, (x, y) => {
+    if (x === 20 || x === 21) {
+      // y 15–24: faint section — blurred Sobel magnitude lands between the
+      // weak (7) and strong (14) thresholds; the rest is strong.
+      return y >= 15 && y < 25 ? [168, 168, 168] : [150, 150, 150];
+    }
+    return [185, 185, 185];
+  });
+  const lab = buildLabBuffer(img);
+  const edges = buildEdgeMap(img);
+  const mask = new Uint8Array(W * H);
+  floodFillMask(lab, edges, W, H, 5, 20, 12, mask);
+  let right = 0;
+  for (let i = 0; i < mask.length; i++) {
+    if (mask[i] && i % W >= 22) right++;
+  }
+  check("fill stops at a corner line with a faint 10 px section", right === 0, `${right} leaked pixels`);
+}
+
+{
   // Seed on an edge pixel moves to the nearest non-edge pixel; an
   // all-edge image returns null.
   const img = makeImage(10, 10, () => [128, 128, 128]);

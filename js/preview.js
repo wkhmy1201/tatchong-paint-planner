@@ -8,7 +8,8 @@
 import { rgbToLab, buildShadingTable } from "./colour.js";
 
 const MAX_EDGE = 1280; // longest side of the working photo
-const SOBEL_THRESHOLD = 14; // gradient magnitude on L (0–100 scale)
+const EDGE_STRONG = 14; // Sobel gradient (Lab-L scale) that definitely is an edge
+const EDGE_WEAK = 7; // gradient that might be an edge (needs hysteresis support)
 const HOLE_FRACTION = 0.0005; // fill enclosed holes smaller than 0.05% of pixels
 const SEED_SEARCH_RADIUS = 6; // px around the tap to find a non-edge pixel
 
@@ -60,8 +61,13 @@ export function buildLabBuffer(imageData) {
 }
 
 /**
- * Sobel edges on lightness, after a light 3×3 blur so photo noise does not
- * create speckles. Returns a Uint8Array (1 = edge).
+ * Sobel edges on lightness (after a light 3×3 blur so photo noise does not
+ * create speckles), with Canny-style hysteresis: a pixel above the strong
+ * threshold is always an edge; a pixel above the weak threshold is an edge
+ * only when it is 8-connected, directly or through other weak pixels, to a
+ * strong one. This closes small gaps in faint wall/ceiling corner lines
+ * that would otherwise let one tap flood across.
+ * Returns a Uint8Array (1 = edge).
  */
 export function buildEdgeMap(imageData) {
   const { width, height, data } = imageData;
@@ -93,20 +99,57 @@ export function buildEdgeMap(imageData) {
     }
   }
 
-  // Sobel on the blurred lightness.
-  const edges = new Uint8Array(n);
+  // Sobel on the blurred lightness, split into strong (2) / weak (1).
+  // Border pixels get a one-sided Sobel from the available neighbours —
+  // without it, a vertical edge that reaches the photo border would leave
+  // a 1 px gap for the fill to slip around.
+  const strong = 255 / 100; // Lab-L scale → 0–255 scale
+  const graded = new Uint8Array(n); // 0 = none, 1 = weak, 2 = strong
   const at = (x, y) => blurred[y * width + x];
-  for (let y = 1; y < height - 1; y++) {
-    for (let x = 1; x < width - 1; x++) {
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const x0 = Math.max(0, x - 1);
+      const x1 = Math.min(width - 1, x + 1);
+      const y0 = Math.max(0, y - 1);
+      const y1 = Math.min(height - 1, y + 1);
       const gx =
-        -at(x - 1, y - 1) + at(x + 1, y - 1) -
-        2 * at(x - 1, y) + 2 * at(x + 1, y) -
-        at(x - 1, y + 1) + at(x + 1, y + 1);
+        -at(x0, y0) + at(x1, y0) -
+        2 * at(x0, y) + 2 * at(x1, y) -
+        at(x0, y1) + at(x1, y1);
       const gy =
-        -at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1) +
-        at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1);
+        -at(x0, y0) - 2 * at(x, y0) - at(x1, y0) +
+        at(x0, y1) + 2 * at(x, y1) + at(x1, y1);
       const magnitude = Math.hypot(gx, gy);
-      if (magnitude > SOBEL_THRESHOLD * 255 / 100) edges[y * width + x] = 1;
+      if (magnitude > EDGE_STRONG * strong) graded[y * width + x] = 2;
+      else if (magnitude > EDGE_WEAK * strong) graded[y * width + x] = 1;
+    }
+  }
+
+  // Hysteresis: keep weak pixels 8-connected (directly or through other
+  // weak pixels) to a strong one. One BFS pass over the strong seeds.
+  const edges = new Uint8Array(n);
+  const queue = new Int32Array(n);
+  let head = 0;
+  let tail = 0;
+  for (let i = 0; i < n; i++) {
+    if (graded[i] === 2) {
+      edges[i] = 1;
+      queue[tail++] = i;
+    }
+  }
+  const NEIGHBOURS = [-1, 1, -width, width, -width - 1, -width + 1, width - 1, width + 1];
+  while (head < tail) {
+    const idx = queue[head++];
+    const x = idx % width;
+    for (let k = 0; k < 8; k++) {
+      const ni = idx + NEIGHBOURS[k];
+      if (ni < 0 || ni >= n) continue;
+      // 8-connected but never wrap around a row.
+      const nx = ni % width;
+      if (Math.abs(nx - x) > 1) continue;
+      if (edges[ni] || graded[ni] !== 1) continue;
+      edges[ni] = 1;
+      queue[tail++] = ni;
     }
   }
   return edges;
