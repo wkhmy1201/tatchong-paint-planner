@@ -85,6 +85,51 @@ export function buildLToRgbTable(a, b) {
   return table;
 }
 
+/** "#RRGGBB" → {r, g, b} (0–255). */
+export function hexToRgb(hex) {
+  return {
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16),
+  };
+}
+
+/**
+ * Relative luminance Y (0–1) from CIELAB L — the inverse of the f() branch
+ * used in rgbToLab's XYZ → Lab step.
+ */
+export function labLToY(L) {
+  return L > 8 ? Math.pow((L + 16) / 116, 3) : L / 903.3;
+}
+
+/**
+ * Shading table for realistic recolouring: real paint keeps its hue and
+ * saturation in light and shade, only the amount of light changes. So each
+ * target channel is scaled by the pixel's luminance relative to the
+ * reference (median) luminance — multiplicative shading in linear light,
+ * capped at 3× so highlights roll off instead of clipping to pure colour.
+ *
+ * A pixel at the reference brightness shows exactly the chosen swatch.
+ *
+ * @param {{r:number,g:number,b:number}} targetRgb the swatch's sRGB colour
+ * @param {number} Lref reference Lab L (the masked median)
+ * @returns {Uint8Array} 401 sRGB triples, indexed by round(L × 4)
+ */
+export function buildShadingTable(targetRgb, Lref) {
+  const Yref = Math.max(labLToY(Lref), 0.01);
+  const tr = srgbToLinear(targetRgb.r);
+  const tg = srgbToLinear(targetRgb.g);
+  const tb = srgbToLinear(targetRgb.b);
+  const table = new Uint8Array(3 * 401);
+  for (let i = 0; i <= 400; i++) {
+    const scale = Math.min(labLToY(i / 4) / Yref, 3);
+    table[3 * i] = linearToSrgb(tr * scale);
+    table[3 * i + 1] = linearToSrgb(tg * scale);
+    table[3 * i + 2] = linearToSrgb(tb * scale);
+  }
+  return table;
+}
+
 /** CIEDE2000 colour difference between two CIELAB colours. */
 export function deltaE2000(lab1, lab2) {
   const { L: L1, a: a1, b: b1 } = lab1;

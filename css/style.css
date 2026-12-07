@@ -11,6 +11,9 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute must win over display: flex/grid on classes. */
+[hidden] { display: none !important; }
+
 button, input, select {
   font: inherit;
   color: inherit;
@@ -504,6 +507,12 @@ main {
 .preview-controls .btn-primary {
   background: var(--accent);
   border: none;
+}
+
+.photo-tips {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
 }
 
 .preview-picker-row {

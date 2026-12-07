@@ -1,10 +1,11 @@
 // Tests for js/colour.js additions, js/preview.js pipeline, and the
 // colour-picker scoping logic. Run with: node tests/preview.test.js
-import { rgbToLab, labToRgb, hexToLab, buildLToRgbTable } from "../js/colour.js";
+import { rgbToLab, labToRgb, hexToLab, hexToRgb, labLToY, buildShadingTable } from "../js/colour.js";
 import { coloursForProduct } from "../js/colour-picker.js";
 import {
   buildLabBuffer,
   buildEdgeMap,
+  buildAlpha,
   floodFillMask,
   cleanMask,
   recolourMasked,
@@ -79,9 +80,16 @@ console.log("labToRgb / hexToLab");
 }
 
 {
-  const table = buildLToRgbTable(0, 0);
+  const swatch = { r: 0x90, g: 0xbe, b: 0xe2 };
+  const table = buildShadingTable(swatch, 53.5); // Lref near the swatch's own L
   const { r, g, b } = { r: table[3 * 400], g: table[3 * 400 + 1], b: table[3 * 400 + 2] };
-  check("L→RGB table at L=100 is near-neutral bright", r > 99 && Math.abs(r - g) <= 2 && Math.abs(g - b) <= 2, `${r},${g},${b}`);
+  check("shading table at L=100 scales up but stays proportional", r >= 0x90 && g >= 0xbe && b >= 0xe2 && r < 256 && g < 256, `${r},${g},${b}`);
+}
+
+{
+  // labLToY is the inverse of the f() branch: Y < 6/29³ ↔ L ≤ 8.
+  check("labLToY at L=8 is ~0.008856 (CIE knee)", approx(labLToY(8), 0.008856, 1e-6), `${labLToY(8)}`);
+  check("labLToY at L=100 is 1.0", approx(labLToY(100), 1, 1e-9), `${labLToY(100)}`);
 }
 
 // ---------- flood fill ----------
@@ -277,42 +285,134 @@ console.log("cleanMask");
 
 // ---------- recolour ----------
 
-console.log("recolourMasked");
+console.log("recolourMasked (linear-light shading)");
 
-{
-  // Two masked pixels, one darker than the other: after recolouring, the
-  // darker stays darker with roughly 0.9× the original Lab separation;
-  // unmasked pixels are unchanged.
-  const img = makeImage(4, 1, (x) => (x === 0 ? [100, 100, 100] : [200, 200, 200]));
-  const lab = buildLabBuffer(img);
-  const mask = new Uint8Array(4); // pixels 0 and 1 masked
-  mask[0] = 1;
-  mask[1] = 1;
-  const target = { L: 70, a: 5, b: -8 };
-  const out = new Uint8ClampedArray(img.data);
-  recolourMasked(img, lab, mask, target, out);
-  const l0 = lab[0];
-  const l1 = lab[3];
-  const outLab0 = rgbToLab(out[0], out[1], out[2]);
-  const outLab1 = rgbToLab(out[4], out[5], out[6]);
-  check("darker pixel stays darker after recolour", outLab0.L < outLab1.L, `${outLab0.L} vs ${outLab1.L}`);
-  const expectedDiff = 0.9 * (l1 - l0);
-  check(
-    "relative lightness scaled by 0.9 (in Lab)",
-    Math.abs((outLab1.L - outLab0.L) - expectedDiff) < 1,
-    `${outLab1.L - outLab0.L} vs ${expectedDiff.toFixed(2)}`,
-  );
-  check("unmasked pixels unchanged", out[4 * 2] === 200 && out[4 * 3] === 200, `${out[4 * 2]},${out[4 * 3]}`);
+// sRGB → HSV (h 0–360, s 0–1, v 0–1) for the saturation/hue checks.
+function rgbToHsv(r, g, b) {
+  const rr = r / 255;
+  const gg = g / 255;
+  const bb = b / 255;
+  const max = Math.max(rr, gg, bb);
+  const min = Math.min(rr, gg, bb);
+  const d = max - min;
+  let h = 0;
+  if (d !== 0) {
+    if (max === rr) h = 60 * (((gg - bb) / d) % 6);
+    else if (max === gg) h = 60 * ((bb - rr) / d + 2);
+    else h = 60 * ((rr - gg) / d + 4);
+  }
+  if (h < 0) h += 360;
+  return { h, s: max === 0 ? 0 : d / max, v: max };
+}
+
+function hueDiff(a, b) {
+  const d = Math.abs(a - b);
+  return Math.min(d, 360 - d);
 }
 
 {
-  // Empty mask is a no-op.
-  const img = makeImage(2, 1, () => [50, 100, 150]);
+  // A masked pixel at the median brightness shows exactly the swatch.
+  const img = makeImage(3, 1, (x) => (x === 0 ? [100, 100, 100] : x === 1 ? [160, 160, 160] : [220, 220, 220]));
   const lab = buildLabBuffer(img);
-  const mask = new Uint8Array(2);
+  const mask = new Uint8Array(3);
+  mask[0] = mask[1] = mask[2] = 1;
+  const target = hexToRgb("#2F6B4F");
   const out = new Uint8ClampedArray(img.data);
-  recolourMasked(img, lab, mask, { L: 50, a: 0, b: 0 }, out);
-  check("empty mask leaves the image unchanged", out[0] === 50 && out[1] === 100 && out[2] === 150);
+  recolourMasked(img, lab, mask, target, out);
+  // Median input brightness is pixel 1 (L of [160,160,160]).
+  check(
+    "median-brightness pixel shows the swatch within ±2 per channel",
+    Math.abs(out[4] - 0x2f) <= 2 && Math.abs(out[5] - 0x6b) <= 2 && Math.abs(out[6] - 0x4f) <= 2,
+    `${out[4]},${out[5]},${out[6]} vs 47,107,79`,
+  );
+}
+
+{
+  // Real paint keeps hue and saturation in light and shade: swatch #2F6B4F
+  // over a range of wall brightnesses.
+  const wallPixels = [
+    [120, 118, 112],
+    [165, 162, 155],
+    [205, 202, 195],
+    [235, 232, 226],
+    [255, 255, 252],
+  ];
+  const img = makeImage(wallPixels.length, 1, (x) => wallPixels[x]);
+  const lab = buildLabBuffer(img);
+  const mask = new Uint8Array(wallPixels.length).fill(1);
+  const target = hexToRgb("#2F6B4F");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out);
+
+  const swatch = rgbToHsv(0x2f, 0x6b, 0x4f);
+  let huesOk = true;
+  let satOk = true;
+  let noZero = true;
+  let orderOk = true;
+  let lastV = -1;
+  const details = [];
+  for (let i = 0; i < wallPixels.length; i++) {
+    const r = out[4 * i];
+    const g = out[4 * i + 1];
+    const b = out[4 * i + 2];
+    const hsv = rgbToHsv(r, g, b);
+    if (hueDiff(hsv.h, swatch.h) > 4) huesOk = false;
+    if (Math.abs(hsv.s - swatch.s) * 100 > 8) satOk = false;
+    if (r === 0 || g === 0 || b === 0) noZero = false;
+    if (hsv.v <= lastV) orderOk = false;
+    lastV = hsv.v;
+    details.push(`${r},${g},${b} h=${hsv.h.toFixed(0)} s=${(hsv.s * 100).toFixed(0)}`);
+  }
+  check("hue within ±4° of the swatch hue everywhere", huesOk, details.join(" | "));
+  check("saturation within ±8 points of the swatch saturation", satOk, details.join(" | "));
+  check("no output channel is 0 (no clipped shadows)", noZero, details.join(" | "));
+  check("brightness order matches the input order", orderOk, details.join(" | "));
+}
+
+{
+  // buildAlpha: interior 255, far outside 0, boundary strictly between.
+  const W = 30;
+  const H = 20;
+  const mask = new Uint8Array(W * H);
+  // Filled rectangle x 5–24, y 5–14.
+  for (let y = 5; y <= 14; y++) {
+    for (let x = 5; x <= 24; x++) mask[y * W + x] = 1;
+  }
+  const alpha = buildAlpha(mask, W, H);
+  check("alpha interior is 255", alpha[10 * W + 15] === 255, `${alpha[10 * W + 15]}`);
+  check("alpha far outside is 0", alpha[1 * W + 1] === 0 && alpha[18 * W + 28] === 0, `${alpha[1 * W + 1]},${alpha[18 * W + 28]}`);
+  // A pixel 1px outside the rectangle edge is on the blurred boundary.
+  const boundary = alpha[10 * W + 4]; // x=4, just left of the filled x=5
+  check("alpha on the boundary is strictly between 0 and 255", boundary > 0 && boundary < 255, `${boundary}`);
+  // And 1px inside the edge is also transitional (not full 255).
+  const innerEdge = alpha[10 * W + 5];
+  check("alpha 1px inside the edge is transitional", innerEdge > 0 && innerEdge < 255, `${innerEdge}`);
+}
+
+{
+  // Alpha-0 pixels are untouched; empty mask is a no-op.
+  const img = makeImage(4, 1, (x) => [50 + x * 40, 100, 150]);
+  const lab = buildLabBuffer(img);
+  const mask = new Uint8Array(4); // all zero → alpha all zero
+  const alpha = buildAlpha(mask, 4, 1);
+  const target = hexToRgb("#2F6B4F");
+  const out = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, mask, target, out, alpha);
+  let unchanged = true;
+  for (let i = 0; i < 4; i++) {
+    if (out[4 * i] !== img.data[4 * i] || out[4 * i + 1] !== img.data[4 * i + 1] || out[4 * i + 2] !== img.data[4 * i + 2]) {
+      unchanged = false;
+    }
+  }
+  check("alpha-0 pixels are unchanged", unchanged);
+
+  const out2 = new Uint8ClampedArray(img.data);
+  recolourMasked(img, lab, new Uint8Array(4), target, out2);
+  let unchanged2 = true;
+  for (let i = 0; i < 4; i++) {
+    if (out2[4 * i] !== img.data[4 * i]) unchanged2 = false;
+  }
+  check("empty mask leaves the image unchanged", unchanged2);
 }
 
 // ---------- colour-picker scopes ----------
@@ -367,6 +467,7 @@ console.log("performance @ 1280×960");
   });
   check(`photo prep (lab buffer + edge map) < 300 ms`, prepMs < 300, `${prepMs.toFixed(1)} ms`);
 
+  const target = hexToRgb("#2F6B4F");
   let mask = new Uint8Array(W * H);
   const tapMs = timeBest(() => {
     mask = new Uint8Array(W * H);
@@ -374,16 +475,18 @@ console.log("performance @ 1280×960");
     const indices = [];
     for (let i = 0; i < mask.length; i++) if (mask[i]) indices.push(i);
     cleanMask(mask, edges, W, H, indices);
+    const alpha = buildAlpha(mask, W, H);
     const out = new Uint8ClampedArray(img.data);
-    recolourMasked(img, lab, mask, { L: 70, a: 5, b: -8 }, out);
+    recolourMasked(img, lab, mask, target, out, alpha);
   });
-  check(`one tap (fill + clean + recolour) < 150 ms`, tapMs < 150, `${tapMs.toFixed(1)} ms`);
+  check(`one tap (fill + clean + buildAlpha + recolour) < 150 ms`, tapMs < 150, `${tapMs.toFixed(1)} ms`);
 
+  const alpha = buildAlpha(mask, W, H);
   const out = new Uint8ClampedArray(img.data);
   const recolourMs = timeBest(() => {
-    recolourMasked(img, lab, mask, { L: 70, a: 5, b: -8 }, out);
+    recolourMasked(img, lab, mask, target, out, alpha);
   });
-  check(`colour change (recolour only) < 100 ms`, recolourMs < 100, `${recolourMs.toFixed(1)} ms`);
+  check(`colour change (recolour only, incl. alpha blend) < 100 ms`, recolourMs < 100, `${recolourMs.toFixed(1)} ms`);
 }
 
 if (failures > 0) {

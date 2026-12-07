@@ -8,11 +8,12 @@
 // hit-testing on the canvases themselves).
 
 import { createColourPicker, colourKey } from "./colour-picker.js";
-import { hexToLab } from "./colour.js";
+import { hexToRgb } from "./colour.js";
 import {
   loadImageDownscaled,
   buildLabBuffer,
   buildEdgeMap,
+  buildAlpha,
   floodFillMask,
   cleanMask,
   recolourMasked,
@@ -60,8 +61,9 @@ export function initWallPreview({ colours }) {
     edgeMap: null,
     edits: [], // ordered: taps {type,x,y} and strokes {type,points,radius,value}
     mask: null,
+    alpha: null, // soft-edge alpha, recomputed only when the mask changes
     target: null, // colour object
-    targetLab: null,
+    targetRgb: null,
     tolerance: DEFAULT_TOLERANCE,
     mode: "tap",
     brushRadius: 24,
@@ -110,6 +112,7 @@ export function initWallPreview({ colours }) {
       state.edgeMap = buildEdgeMap(photo);
       state.edits = [];
       state.mask = new Uint8Array(photo.width * photo.height);
+      state.alpha = new Uint8Array(photo.width * photo.height);
       state.resultData = new Uint8ClampedArray(photo.data);
       // Unhide before setupCanvases/resetDivider: the handle needs a
       // non-zero wrapper width to position itself.
@@ -145,14 +148,17 @@ export function initWallPreview({ colours }) {
 
   // ---------- mask pipeline ----------
 
+  /** Recompute the soft-edge alpha — only needed when the mask changes. */
+  function refreshAlpha() {
+    if (!state.photo) return;
+    state.alpha = buildAlpha(state.mask, state.photo.width, state.photo.height);
+  }
+
   function drawResult() {
     if (!state.photo) return;
-    if (!state.target || !state.targetLab) {
-      // No colour chosen yet: the "result" equals the original.
-      state.resultData = new Uint8ClampedArray(state.photo.data);
-    } else {
-      state.resultData = new Uint8ClampedArray(state.photo.data);
-      recolourMasked(state.photo, state.labBuffer, state.mask, state.targetLab, state.resultData);
+    state.resultData = new Uint8ClampedArray(state.photo.data);
+    if (state.target && state.targetRgb) {
+      recolourMasked(state.photo, state.labBuffer, state.mask, state.targetRgb, state.resultData, state.alpha);
     }
     const ctx = els.canvasTop.getContext("2d");
     ctx.putImageData(new ImageData(state.resultData, state.photo.width, state.photo.height), 0, 0);
@@ -162,6 +168,7 @@ export function initWallPreview({ colours }) {
     if (!state.photo) return;
     const { mask } = rebuildMask(state.photo, state.labBuffer, state.edgeMap, state.edits, state.tolerance);
     state.mask = mask;
+    refreshAlpha();
     drawResult();
   }
 
@@ -225,6 +232,9 @@ export function initWallPreview({ colours }) {
       }
     }
     strokePoints = null;
+    // The stroke changed the mask, so the soft edges need one rebuild.
+    refreshAlpha();
+    drawResult();
   }
 
   els.wrapper.addEventListener("pointerup", (e) => {
@@ -279,18 +289,22 @@ export function initWallPreview({ colours }) {
     }
     cleanMask(state.mask, state.edgeMap, state.photo.width, state.photo.height, indices);
     state.edits.push({ type: "tap", x, y });
+    refreshAlpha();
     if (!state.target) {
       showMessage("Now choose a colour to see it on your wall.", 3000);
     }
     drawResult();
   }
 
-  // rAF-throttled redraw while brushing.
+  // rAF-throttled redraw while brushing. While a stroke is active the mask
+  // is changing, so each frame refreshes the alpha too (cheap separable
+  // blur; the final rebuild happens once in finishStroke).
   function scheduleDrawResult() {
     if (state.rafPending) return;
     state.rafPending = true;
     requestAnimationFrame(() => {
       state.rafPending = false;
+      if (drawing) refreshAlpha();
       drawResult();
     });
   }
@@ -385,7 +399,8 @@ export function initWallPreview({ colours }) {
     selected: "",
     onSelect: (colour) => {
       state.target = colour;
-      state.targetLab = colour ? hexToLab(colour.hex) : null;
+      state.targetRgb = colour ? hexToRgb(colour.hex) : null;
+      // Colour change only: the mask and its soft-edge alpha are unchanged.
       drawResult();
     },
   });
@@ -442,6 +457,7 @@ export function initWallPreview({ colours }) {
     if (!state.photo) return;
     state.edits = [];
     state.mask = new Uint8Array(state.photo.width * state.photo.height);
+    refreshAlpha();
     drawResult();
   });
 

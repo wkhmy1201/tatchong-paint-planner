@@ -5,7 +5,7 @@
 // itself is only ever handled by the browser (canvas + <img>), never sent
 // anywhere.
 
-import { rgbToLab, buildLToRgbTable } from "./colour.js";
+import { rgbToLab, buildShadingTable } from "./colour.js";
 
 const MAX_EDGE = 1280; // longest side of the working photo
 const SOBEL_THRESHOLD = 14; // gradient magnitude on L (0–100 scale)
@@ -322,42 +322,115 @@ export function cleanMask(mask, edgeMap, width, height, indices) {
  * Grow-during-fill helper not needed separately; cleanMask covers growth.
  */
 
+// ---------- soft mask edges ----------
+
+/**
+ * Blur the 0/1 mask into a 0–255 alpha (Uint8Array) with a separable box
+ * blur, so the recolour blends softly at the wall's boundary instead of
+ * cutting a hard pixel edge.
+ */
+export function buildAlpha(mask, width, height, radius = 2) {
+  const n = width * height;
+  const window = 2 * radius + 1;
+  const alpha = new Uint8Array(n);
+
+  // Horizontal pass into 16-bit accumulators (max value 255 × window < 2^16).
+  const horiz = new Uint16Array(n);
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    let sum = 0;
+    // Prime the window for x = 0 (values left of 0 count as 0).
+    for (let dx = -radius; dx <= radius; dx++) {
+      const xx = Math.min(width - 1, Math.max(0, dx));
+      sum += mask[row + xx] ? 255 : 0;
+    }
+    for (let x = 0; x < width; x++) {
+      horiz[row + x] = sum / window;
+      const outX = Math.min(width - 1, Math.max(0, x - radius));
+      const inX = Math.min(width - 1, Math.max(0, x + radius + 1));
+      sum += (mask[row + inX] ? 255 : 0) - (mask[row + outX] ? 255 : 0);
+    }
+  }
+
+  // Vertical pass.
+  for (let x = 0; x < width; x++) {
+    let sum = 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      const yy = Math.min(height - 1, Math.max(0, dy));
+      sum += horiz[yy * width + x];
+    }
+    for (let y = 0; y < height; y++) {
+      alpha[y * width + x] = sum / window;
+      const outY = Math.min(height - 1, Math.max(0, y - radius));
+      const inY = Math.min(height - 1, Math.max(0, y + radius + 1));
+      sum += horiz[inY * width + x] - horiz[outY * width + x];
+    }
+  }
+  return alpha;
+}
+
 // ---------- recolour ----------
 
 /**
- * Recolour masked pixels, keeping the original shading.
- * L_new = targetL + (L_pixel − meanL_of_masked) × 0.9, clamped to 0–100.
- * a/b come from the target colour. Unmasked pixels are copied from source.
- * Writes into `out` (a copy of source's raw data is expected).
+ * Recolour masked pixels with realistic shading: real paint keeps its hue
+ * and saturation in light and shade, so each pixel's colour is the target
+ * sRGB scaled by its luminance relative to the masked median (see
+ * buildShadingTable). Soft mask edges: `alpha` (from buildAlpha) blends the
+ * shaded colour over the source; alpha = 0 pixels are copied unchanged.
+ *
+ * The reference L is the MEDIAN of the masked pixels' Lab L (401-bin
+ * histogram, no sorting). A pixel at the median brightness shows exactly
+ * the chosen swatch.
+ *
+ * @param {{r,g,b}} targetRgb the swatch's sRGB colour
+ * @param {Uint8Array|null} alpha soft-edge alpha; null → treat mask as hard
  */
-export function recolourMasked(source, labBuffer, mask, targetLab, out) {
+export function recolourMasked(source, labBuffer, mask, targetRgb, out, alpha = null) {
   const n = mask.length;
   const src = source.data;
 
-  let meanL = 0;
+  // Median L of masked pixels via a 401-bin histogram (L in 0.25 steps).
+  const histogram = new Int32Array(401);
   let count = 0;
   for (let i = 0; i < n; i++) {
     if (mask[i]) {
-      meanL += labBuffer[3 * i];
+      const bin = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4)));
+      histogram[bin]++;
       count++;
     }
   }
   if (count === 0) return;
-  meanL /= count;
+  const half = (count + 1) >> 1;
+  let cumulative = 0;
+  let medianBin = 0;
+  for (let bin = 0; bin <= 400; bin++) {
+    cumulative += histogram[bin];
+    if (cumulative >= half) {
+      medianBin = bin;
+      break;
+    }
+  }
+  const Lref = medianBin / 4;
 
-  const table = buildLToRgbTable(targetLab.a, targetLab.b);
+  const table = buildShadingTable(targetRgb, Lref);
   for (let i = 0; i < n; i++) {
-    if (mask[i]) {
-      const L = Math.min(100, Math.max(0, targetLab.L + (labBuffer[3 * i] - meanL) * 0.9));
-      const ti = Math.min(400, Math.max(0, Math.round(L * 4))) * 3;
-      out[4 * i] = table[ti];
-      out[4 * i + 1] = table[ti + 1];
-      out[4 * i + 2] = table[ti + 2];
-    } else {
-      const j = 4 * i;
+    const j = 4 * i;
+    const a = alpha ? alpha[i] : (mask[i] ? 255 : 0);
+    if (a === 0) {
       out[j] = src[j];
       out[j + 1] = src[j + 1];
       out[j + 2] = src[j + 2];
+      continue;
+    }
+    const ti = Math.min(400, Math.max(0, Math.round(labBuffer[3 * i] * 4))) * 3;
+    if (a === 255) {
+      out[j] = table[ti];
+      out[j + 1] = table[ti + 1];
+      out[j + 2] = table[ti + 2];
+    } else {
+      out[j] = src[j] + ((table[ti] - src[j]) * a) / 255;
+      out[j + 1] = src[j + 1] + ((table[ti + 1] - src[j + 1]) * a) / 255;
+      out[j + 2] = src[j + 2] + ((table[ti + 2] - src[j + 2]) * a) / 255;
     }
   }
 }
