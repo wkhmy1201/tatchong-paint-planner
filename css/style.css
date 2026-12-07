@@ -1303,6 +1303,15 @@ input[type="range"] {
   margin-top: 2px;
 }
 
+/* The picked can size's label sits with the price, e.g. "5L: RM 158 – 189". */
+.product-size-tag {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-top: 4px;
+  color: var(--ink-48);
+}
+
 .product-price-enquiry {
   color: var(--ink-48);
   font-weight: 500;

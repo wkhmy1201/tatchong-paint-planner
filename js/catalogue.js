@@ -59,6 +59,11 @@ function isInternalNote(note) {
   return /software/i.test(String(note || ""));
 }
 
+/** A product's priced entry for one can size, or null. */
+function sizeEntry(product, sizeL) {
+  return (product.sizes || []).find((s) => s.size_l === sizeL) || null;
+}
+
 export function initCatalogue({ config, products }) {
   const section = document.getElementById("catalogue");
   if (!section) return { show: () => {} };
@@ -76,6 +81,7 @@ export function initCatalogue({ config, products }) {
     pricedOnly: false,
     query: "",
     sort: "name-az",
+    sizeL: 0, // 0 = all sizes
   };
 
   const els = {
@@ -105,8 +111,26 @@ export function initCatalogue({ config, products }) {
       if (state.category && p.category !== state.category) return false;
       if (state.pricedOnly && p.price_status !== "range") return false;
       if (needle && !p.name.toLowerCase().includes(needle)) return false;
+      // A picked size shows only products with that size priced; products
+      // without it (and price-on-enquiry ones) are hidden entirely.
+      if (state.sizeL > 0) {
+        if (p.price_status !== "range") return false;
+        if (!sizeEntry(p, state.sizeL)) return false;
+      }
       return true;
     });
+
+    // A picked size sorts by that size's price_min (tie: price_max, name);
+    // enquiry items cannot exist in that mode.
+    if (state.sizeL > 0) {
+      return list.slice().sort((a, b) => {
+        const sa = sizeEntry(a, state.sizeL);
+        const sb = sizeEntry(b, state.sizeL);
+        if (sa.price_min !== sb.price_min) return sa.price_min - sb.price_min;
+        if (sa.price_max !== sb.price_max) return sa.price_max - sb.price_max;
+        return a.name.localeCompare(b.name);
+      });
+    }
 
     // Enquiry items always sort last; within each group, the chosen sort.
     const priced = list.filter((p) => p.price_status === "range");
@@ -127,10 +151,18 @@ export function initCatalogue({ config, products }) {
   }
 
   function productCard(product) {
-    const start = startingPrice(product);
-    const priceHtml = start !== null
-      ? `<strong class="product-price">${escapeHtml(STRINGS.price.from(formatRm(start).replace("RM ", "")))}</strong>`
-      : `<strong class="product-price product-price-enquiry">${escapeHtml(STRINGS.price.onEnquiry)}</strong>`;
+    const picked = state.sizeL > 0 ? sizeEntry(product, state.sizeL) : null;
+    const priceHtml = picked
+      ? `<strong class="product-price">${escapeHtml(STRINGS.price.range(
+          formatRm(picked.price_min).replace("RM ", ""),
+          formatRm(picked.price_max).replace("RM ", ""),
+        ))}</strong>`
+      : (() => {
+          const start = startingPrice(product);
+          return start !== null
+            ? `<strong class="product-price">${escapeHtml(STRINGS.price.from(formatRm(start).replace("RM ", "")))}</strong>`
+            : `<strong class="product-price product-price-enquiry">${escapeHtml(STRINGS.price.onEnquiry)}</strong>`;
+        })();
     const sizes = (product.sizes || []).map((s) => formatSizeL(s.size_l)).join(" · ");
     const sizesHtml = sizes
       ? `<p class="product-sizes">${escapeHtml(STRINGS.catalogue.sizesLabel)}: ${escapeHtml(sizes)}</p>`
@@ -139,6 +171,7 @@ export function initCatalogue({ config, products }) {
       product.note && !isInternalNote(product.note)
         ? `<p class="product-note">${escapeHtml(product.note)}</p>`
         : "";
+    const sizeLabel = picked ? `${formatSizeL(state.sizeL)}: ` : "";
     return `
       <a class="product-card" href="#/paints/${encodeURIComponent(product.id)}">
         ${PAINT_CAN_SVG}
@@ -149,7 +182,7 @@ export function initCatalogue({ config, products }) {
           ${sizesHtml}
           ${noteHtml}
         </div>
-        ${priceHtml}
+        <span class="product-size-tag">${escapeHtml(sizeLabel)}</span>${priceHtml}
       </a>`;
   }
 
@@ -177,6 +210,14 @@ export function initCatalogue({ config, products }) {
     const categoryOptions = ["", ...CATEGORIES]
       .map((cat) => `<option value="${escapeHtml(cat)}" ${cat === state.category ? "selected" : ""}>${escapeHtml(cat || STRINGS.catalogue.allCategories)}</option>`)
       .join("");
+    const CAN_SIZES = [1, 5, 15, 18, 20]; // the only sizes in products.json
+    const sizeChips = [0, ...CAN_SIZES]
+      .map((sizeL) => {
+        const label = sizeL === 0 ? "All sizes" : formatSizeL(sizeL);
+        const pressed = state.sizeL === sizeL ? "true" : "false";
+        return `<button type="button" class="family-chip" data-size="${sizeL}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
+      })
+      .join("");
 
     els.body.innerHTML = `
       <p class="lead">${escapeHtml(STRINGS.catalogue.lead)}</p>
@@ -189,6 +230,10 @@ export function initCatalogue({ config, products }) {
         <div class="catalogue-chip-row">
           <span class="field-label-text" id="catalogue-brands-label">${escapeHtml(STRINGS.catalogue.brandFilterLabel)}</span>
           <div class="family-chips" role="group" aria-labelledby="catalogue-brands-label">${brandChips}</div>
+        </div>
+        <div class="catalogue-chip-row">
+          <span class="field-label-text" id="catalogue-sizes-label">Can size</span>
+          <div class="family-chips" role="group" aria-labelledby="catalogue-sizes-label">${sizeChips}</div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -242,6 +287,13 @@ export function initCatalogue({ config, products }) {
     for (const chip of els.body.querySelectorAll("[data-brand]")) {
       chip.addEventListener("click", () => {
         state.brand = state.brand === chip.dataset.brand ? "" : chip.dataset.brand;
+        renderList();
+      });
+    }
+    for (const chip of els.body.querySelectorAll("[data-size]")) {
+      chip.addEventListener("click", () => {
+        const sizeL = Number(chip.dataset.size);
+        state.sizeL = state.sizeL === sizeL ? 0 : sizeL;
         renderList();
       });
     }

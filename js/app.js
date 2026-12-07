@@ -137,6 +137,12 @@ function productById(productId) {
   return state.products.find((p) => p.id === productId) || null;
 }
 
+/** A product's 5L price_min, or null when it has no 5L size. */
+function fiveLitreMin(product) {
+  const fiveL = (product.sizes || []).find((s) => s.size_l === 5);
+  return fiveL ? fiveL.price_min : null;
+}
+
 function findColour(key) {
   return state.colours.find((c) => colourKey(c) === key) || null;
 }
@@ -155,10 +161,14 @@ function renderRoom(room) {
   const conditionOptions = WALL_CONDITIONS.map(
     (c) => `<option value="${c.value}" ${c.value === room.condition ? "selected" : ""}>${c.label}</option>`,
   ).join("");
-  // Room walls take wall paint: only priced Interior Wall products are
-  // offered, shown by name alone (the name already carries the brand).
+  // Room walls take wall paint: priced Interior Wall products only, ordered
+  // by 5L price and labelled with that price as a quick cost cue.
   const productOptions = state.wallProducts
-    .map((p) => `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.name}</option>`)
+    .map((p) => {
+      const fiveL = (p.sizes || []).find((s) => s.size_l === 5);
+      const pricePart = fiveL ? ` — 5L from RM ${fiveL.price_min.toFixed(2)}` : "";
+      return `<option value="${p.id}" ${p.id === room.productId ? "selected" : ""}>${p.name}${pricePart}</option>`;
+    })
     .join("");
 
   el.className = "room-card";
@@ -586,7 +596,16 @@ async function init() {
       fetchJson("data/colours.json"),
     ]);
     state.plannableProducts = state.products.filter((p) => p.price_status === "range");
-    state.wallProducts = state.plannableProducts.filter((p) => p.category === "Interior Wall");
+    // Room wall paints, cheapest 5L first (the dropdown's ordering).
+    state.wallProducts = state.plannableProducts
+      .filter((p) => p.category === "Interior Wall")
+      .slice()
+      .sort((a, b) => {
+        const pa = fiveLitreMin(a);
+        const pb = fiveLitreMin(b);
+        if (pa === pb) return a.name.localeCompare(b.name);
+        return (pa ?? Infinity) - (pb ?? Infinity);
+      });
     $("#shop-name").textContent = state.config.shop_name || "Tatchong Hardware";
     document.title = `${state.config.shop_name || "Tatchong Hardware"} — Paint Planner`;
     $("#sample-note").hidden = state.config.prices_are_sample !== true;
