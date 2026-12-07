@@ -1,6 +1,7 @@
 import { fetchJson, $ } from "./ui.js";
 import { setFieldError, formatRm, formatLitres, formatM2, formatTins } from "./ui.js";
 import { createColourPicker, colourKey } from "./colour-picker.js";
+import { buildQuoteText, buildWhatsAppUrl } from "./quote.js";
 import { initWallPreview } from "./preview-ui.js";
 import {
   wallArea,
@@ -28,6 +29,8 @@ const state = {
   products: [],
   colours: [],
   rooms: [], // {el, name, type, length, width, height, doors, windows, includeCeiling, condition, coats, productId, colourCode}
+  quoteText: "",
+  quoteStatusTimer: null,
 };
 
 let roomSeq = 0;
@@ -384,6 +387,7 @@ function updateRoomsEmptyNote() {
 function recalculate() {
   const resultSection = $("#result");
   const resultBody = $("#result-body");
+  const quoteActions = $("#quote-actions");
 
   // Incomplete rooms are left out of the plan (with a note) instead of
   // blanking the result while the user is still typing.
@@ -394,6 +398,7 @@ function recalculate() {
   if (validRooms.length === 0) {
     resultSection.hidden = true;
     resultBody.innerHTML = "";
+    quoteActions.hidden = true;
     return;
   }
 
@@ -408,6 +413,63 @@ function recalculate() {
 
   resultSection.hidden = false;
   resultBody.innerHTML = renderPlan(plan) + incompleteNote;
+  updateQuoteActions(plan, validRooms);
+}
+
+// ---------- quote (F7) ----------
+
+function updateQuoteActions(plan, validRooms) {
+  const quoteActions = $("#quote-actions");
+  const whatsappLink = document.querySelector("[data-role='whatsapp-quote']");
+
+  if (plan.lines.length === 0) {
+    quoteActions.hidden = true;
+    return;
+  }
+
+  state.quoteText = buildQuoteText({
+    plan,
+    rooms: validRooms,
+    products: state.products,
+    colours: state.colours,
+    config: state.config,
+  });
+  const hasNumber = String(state.config.whatsapp_number || "").trim() !== "";
+  whatsappLink.href = buildWhatsAppUrl(state.quoteText, state.config.whatsapp_number);
+  whatsappLink.textContent = hasNumber ? "Send quote on WhatsApp" : "Share quote on WhatsApp";
+  quoteActions.hidden = false;
+}
+
+async function copyQuote() {
+  if (!state.quoteText) return;
+  const status = document.querySelector("[data-role='quote-status']");
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(state.quoteText);
+    copied = true;
+  } catch {
+    // Clipboard API unavailable (older iOS Safari): textarea fallback.
+    const textarea = document.createElement("textarea");
+    textarea.value = state.quoteText;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    textarea.remove();
+  }
+  if (copied && status) {
+    status.hidden = false;
+    if (state.quoteStatusTimer) clearTimeout(state.quoteStatusTimer);
+    state.quoteStatusTimer = setTimeout(() => {
+      status.hidden = true;
+    }, 2000);
+  }
 }
 
 function renderPlan(plan) {
@@ -475,6 +537,7 @@ async function init() {
   }
 
   $("#add-room").addEventListener("click", addRoom);
+  document.querySelector("[data-role='copy-quote']").addEventListener("click", copyQuote);
   addRoom();
 
   // The preview must never break the calculator: if it fails to start,

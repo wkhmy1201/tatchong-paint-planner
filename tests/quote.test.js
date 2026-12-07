@@ -1,0 +1,209 @@
+// Tests for js/quote.js: quote text and WhatsApp URL. Run with: node tests/quote.test.js
+import { buildQuoteText, buildWhatsAppUrl } from "../js/quote.js";
+import { planProject } from "../js/calc.js";
+
+let failures = 0;
+let checks = 0;
+
+function check(label, condition, detail = "") {
+  checks += 1;
+  if (condition) {
+    console.log(`  ok  ${label}`);
+  } else {
+    failures += 1;
+    console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ""}`);
+  }
+}
+
+// ---------- fixtures (sample data shapes) ----------
+
+const products = [
+  {
+    id: "interior-matt-a",
+    name: "Interior Matt (SAMPLE)",
+    brand: "Jotun",
+    finish: "matt",
+    use: ["living", "bedroom"],
+    coverage_m2_per_litre_per_coat: 10,
+    tins: [
+      { litres: 1, price_rm: 45 },
+      { litres: 5, price_rm: 180 },
+      { litres: 18, price_rm: 550 },
+    ],
+  },
+  {
+    id: "ceiling-matt-a",
+    name: "Ceiling Matt (SAMPLE)",
+    brand: "Jotun",
+    finish: "matt",
+    use: ["ceiling"],
+    coverage_m2_per_litre_per_coat: 12,
+    tins: [
+      { litres: 1, price_rm: 42 },
+      { litres: 5, price_rm: 165 },
+      { litres: 18, price_rm: 500 },
+    ],
+  },
+  {
+    id: "primer-a",
+    name: "Alkaline-Resisting Primer (SAMPLE)",
+    brand: "Jotun",
+    finish: "primer",
+    use: ["primer"],
+    coverage_m2_per_litre_per_coat: 12,
+    tins: [
+      { litres: 1, price_rm: 38 },
+      { litres: 5, price_rm: 150 },
+      { litres: 18, price_rm: 460 },
+    ],
+  },
+];
+
+const colours = [
+  { brand: "Jotun", code: "1024", name: "Timeless", family: "neutral", hex: "#F0EDE4" },
+  { brand: "Jotun", code: "4964", name: "Brisk Blue", family: "blue", hex: "#90BEE2" },
+];
+
+const baseConfig = {
+  shop_name: "Tatchong Hardware",
+  whatsapp_number: "012-345 6789",
+  wastage_percent: 10,
+  default_coats: 2,
+  prices_are_sample: true,
+};
+
+function baseRoom(overrides) {
+  return {
+    name: "",
+    length: 4,
+    width: 3,
+    height: 2.7,
+    doors: 1,
+    windows: 2,
+    includeCeiling: false,
+    condition: "painted",
+    coats: 2,
+    productId: "interior-matt-a",
+    colourCode: "",
+    ...overrides,
+  };
+}
+
+// ---------- buildQuoteText ----------
+
+console.log("buildQuoteText");
+
+const rooms = [
+  baseRoom({ name: "Living room", colourCode: "Jotun|1024" }),
+  baseRoom({ name: "Bedroom", length: 3.5, width: 3, coats: 2, condition: "new" }),
+];
+const plan = planProject(rooms, products, baseConfig);
+const quote = buildQuoteText({ plan, rooms, products, colours, config: baseConfig });
+
+{
+  const lines = quote.split("\n");
+  check("starts with the shop greeting", lines[0] === "Hi Tatchong Hardware, I'd like a quote for:");
+  check("Rooms section lists both rooms", lines.includes("Rooms:") && lines.includes("- Living room: 4 × 3 × 2.7 m, 2 coats") && lines.includes("- Bedroom: 3.5 × 3 × 2.7 m, 2 coats"));
+  const withCeiling = baseRoom({ includeCeiling: true, colourCode: "Jotun|1024" });
+  const ceilingPlan = planProject([withCeiling], products, baseConfig);
+  const ceilingQuote = buildQuoteText({ plan: ceilingPlan, rooms: [withCeiling], products, colours, config: baseConfig });
+  check("ceiling rooms say \", + ceiling\"", ceilingQuote.includes("- Room 1: 4 × 3 × 2.7 m, 2 coats, + ceiling"));
+  check("unnamed rooms fall back to \"Room N\"", ceilingQuote.includes("Room 1"));
+}
+
+{
+  // Every line's tins and price appear in the text, and the total.
+  for (const line of plan.lines) {
+    const tinsText = line.tins.map((t) => `${t.count} × ${t.litres} L`).join(" + ");
+    check(`line "${line.productName}" tins present`, quote.includes(tinsText), tinsText);
+    check(`line "${line.productName}" price present`, quote.includes(`RM ${line.totalPriceRm.toFixed(2)}`));
+  }
+  check("total present", quote.includes(`Total: RM ${plan.totalRm.toFixed(2)}`));
+}
+
+{
+  // Sample note only when prices_are_sample is true.
+  check("sample note present when prices_are_sample", quote.includes("(Sample prices – please confirm the real price.)"));
+  const realConfig = { ...baseConfig, prices_are_sample: false };
+  const realQuote = buildQuoteText({ plan, rooms, products, colours, config: realConfig });
+  check("sample note absent when prices are real", !realQuote.includes("Sample prices"));
+}
+
+{
+  // Colours: a line with a colour shows brand (code) name; a line without
+  // has no colour part.
+  const withColour = plan.lines.find((l) => l.colourCode);
+  check("colour lines show brand (code) name", withColour && quote.includes("— Jotun (1024) Timeless"));
+  const noColourRooms = [baseRoom({ name: "Plain" })];
+  const noColourPlan = planProject(noColourRooms, products, baseConfig);
+  const noColourQuote = buildQuoteText({ plan: noColourPlan, rooms: noColourRooms, products, colours, config: baseConfig });
+  check("no-colour line has no colour part", !noColourQuote.includes("— Jotun ("));
+  check("no-colour line still shows the product", noColourQuote.includes("- Jotun Interior Matt (SAMPLE):"));
+}
+
+{
+  // Primer lines are marked.
+  const primerLine = plan.lines.find((l) => l.finish === "primer");
+  check("primer line is marked (Primer)", primerLine && quote.includes("(Primer)"));
+}
+
+{
+  // Robustness: never undefined/null/NaN anywhere.
+  const brokenPlan = {
+    lines: [
+      {
+        productId: "missing-product",
+        productName: "Interior Matt (SAMPLE)",
+        finish: "matt",
+        colourCode: "Jotun|4964",
+        coats: 2,
+        area_m2: 32.9,
+        litres: 7.238,
+        tins: [{ litres: 5, count: 1 }, { litres: 1, count: 3 }],
+        totalPriceRm: 315,
+        leftoverLitres: 1.762,
+        savingRm: 0,
+      },
+    ],
+    totalRm: 315,
+  };
+  const brokenQuote = buildQuoteText({ plan: brokenPlan, rooms: [baseRoom({})], products, colours, config: baseConfig });
+  check(
+    "output never contains undefined/null/NaN",
+    !/\b(?:undefined|null|NaN)\b/.test(brokenQuote),
+    brokenQuote.split("\n").filter((l) => /undefined|null|NaN/.test(l)).join(" | ") || "(clean)",
+  );
+}
+
+{
+  // Footer.
+  check("ends with the planner footer", quote.endsWith("Sent from Tatchong Paint Planner"));
+}
+
+// ---------- buildWhatsAppUrl ----------
+
+console.log("buildWhatsAppUrl");
+
+{
+  const url = buildWhatsAppUrl("hello", "");
+  check("empty number → no number in URL", url === `https://wa.me/?text=${encodeURIComponent("hello")}`, url);
+}
+
+{
+  const url = buildWhatsAppUrl("hello", "+60 12-345 6789");
+  check("+60 12-345 6789 → 60123456789", url === "https://wa.me/60123456789?text=hello", url);
+  const url2 = buildWhatsAppUrl("hello", "012-345 6789");
+  check("012-345 6789 → 60123456789", url2 === "https://wa.me/60123456789?text=hello", url2);
+}
+
+{
+  const multi = buildWhatsAppUrl("line1\nline2 & more", "");
+  check("newline encodes as %0A", multi.includes("line1%0Aline2"), multi);
+  check("& encodes as %26", multi.includes("%26%20more") || multi.includes("%26more"), multi);
+}
+
+if (failures > 0) {
+  console.error(`\n${failures} of ${checks} checks failed.`);
+  process.exit(1);
+}
+console.log(`\nAll ${checks} checks passed.`);

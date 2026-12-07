@@ -369,6 +369,33 @@ main {
   font-size: 0.85rem;
 }
 
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.quote-actions .btn {
+  background: #fff;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.quote-actions .btn-primary {
+  background: #25d366; /* WhatsApp green */
+  border: none;
+  color: #06331c;
+}
+
+.quote-status {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .load-error {
   background: #fdeceb;
   color: #b3261e;

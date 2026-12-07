@@ -47,6 +47,6 @@ npm test
 ## Status (build week)
 
 - [x] Project skeleton, sample data, homepage
-- [ ] F1 room input · F3 paint quantity · F4 cheapest tin combination
-- [ ] F5 basic wall colour preview (tap-to-fill, recolour, before/after)
-- [ ] F7 quote summary + WhatsApp send
+- [x] F1 room input · F3 paint quantity · F4 cheapest tin combination — the tin optimiser picks the **lowest price → least leftover → fewest tins**
+- [x] F5 basic wall colour preview (tap-to-fill, recolour, before/after)
+- [x] F7 quote summary + WhatsApp send
